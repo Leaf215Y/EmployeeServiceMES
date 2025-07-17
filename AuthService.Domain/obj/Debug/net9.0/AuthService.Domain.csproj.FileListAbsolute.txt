@@ -1,0 +1,11 @@
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\bin\Debug\net9.0\AuthService.Domain.deps.json
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\bin\Debug\net9.0\AuthService.Domain.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\bin\Debug\net9.0\AuthService.Domain.pdb
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.AssemblyInfoInputs.cache
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.AssemblyInfo.cs
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.csproj.CoreCompileInputs.cache
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\refint\AuthService.Domain.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.pdb
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\ref\AuthService.Domain.dll

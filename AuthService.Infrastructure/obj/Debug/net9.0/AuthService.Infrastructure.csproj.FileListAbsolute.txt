@@ -1,0 +1,17 @@
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\bin\Debug\net9.0\AuthService.Infrastructure.deps.json
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\bin\Debug\net9.0\AuthService.Infrastructure.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\bin\Debug\net9.0\AuthService.Infrastructure.pdb
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\bin\Debug\net9.0\AuthService.Application.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\bin\Debug\net9.0\AuthService.Domain.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\bin\Debug\net9.0\AuthService.Domain.pdb
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\bin\Debug\net9.0\AuthService.Application.pdb
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthService.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthService.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthService.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthService.Infrastructure.AssemblyInfo.cs
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthService.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthServ.03063B79.Up2Date
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthService.Infrastructure.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\refint\AuthService.Infrastructure.dll
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\AuthService.Infrastructure.pdb
+C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Infrastructure\obj\Debug\net9.0\ref\AuthService.Infrastructure.dll

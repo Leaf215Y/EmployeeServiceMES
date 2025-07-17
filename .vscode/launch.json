@@ -1,0 +1,46 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "启动 AuthService.Api",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/AuthService.Api/bin/Debug/net9.0/AuthService.Api.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/AuthService.Api",
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "启动 AuthService.Api (生产环境)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/AuthService.Api/bin/Debug/net9.0/AuthService.Api.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/AuthService.Api",
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Production"
+            }
+        },
+        {
+            "name": "附加到进程",
+            "type": "coreclr",
+            "request": "attach"
+        }
+    ]
+}

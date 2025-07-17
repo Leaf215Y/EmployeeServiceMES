@@ -1,0 +1,33 @@
+{
+    "recommendations": [
+        // .NET 开发必备
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.vscode-dotnet-runtime",
+        // 数据库相关
+        "ms-mssql.mssql",
+        "ckolkman.vscode-postgres",
+        // API 开发
+        "humao.rest-client",
+        "42crunch.vscode-openapi",
+        // Git 相关
+        "eamodio.gitlens",
+        "github.vscode-pull-request-github",
+        // 代码质量
+        "sonarsource.sonarlint-vscode",
+        "streetsidesoftware.code-spell-checker",
+        // JSON 和配置文件
+        "redhat.vscode-yaml",
+        "ms-vscode.vscode-json",
+        // Docker 支持
+        "ms-azuretools.vscode-docker",
+        // 主题和图标
+        "pkief.material-icon-theme",
+        "zhuangtongfa.material-theme",
+        // 实用工具
+        "formulahendry.auto-rename-tag",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.powershell",
+        "augment.vscode-augment"
+    ]
+}

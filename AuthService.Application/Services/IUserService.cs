@@ -1,10 +1,9 @@
 using AuthService.Domain.Entities;
-using AuthService.Domain.Repositories;
 
 namespace AuthService.Application.Services;
 
 /// <summary>
-/// 用户服务接口
+/// 用户服务接口（简化版）
 /// 定义用户管理的核心业务逻辑
 /// </summary>
 public interface IUserService
@@ -135,13 +134,7 @@ public interface IUserService
     /// <returns>是否重置成功</returns>
     Task<bool> ResetPasswordAsync(Guid id, string newPassword, string? resetBy = null, CancellationToken cancellationToken = default);
 
-    /// <summary>
-    /// 获取用户统计信息
-    /// </summary>
-    /// <param name="tenantId">租户ID</param>
-    /// <param name="cancellationToken">取消令牌</param>
-    /// <returns>统计信息</returns>
-    Task<UserStatistics> GetUserStatisticsAsync(string? tenantId = null, CancellationToken cancellationToken = default);
+
 
     /// <summary>
     /// 搜索用户

@@ -3,120 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.application\\services\\dynamicapimappingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\services\\dynamicapimappingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\services\\servicediscoveryclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\services\\servicediscoveryclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\services\\consulserviceregistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\services\\consulserviceregistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\services\\consulhostedservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\services\\consulhostedservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\monitoring\\metricscollector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\monitoring\\metricscollector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\monitoring\\metricscollectionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\monitoring\\metricscollectionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\migrations\\002_createdynamicapiendpointstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\migrations\\002_createdynamicapiendpointstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\healthchecks\\databasehealthcheck.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\healthchecks\\databasehealthcheck.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\repositories\\userrepositoryrefactored.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\userrepositoryrefactored.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\repositories\\userrepository.statistics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\userrepository.statistics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.application\\services\\dynamicapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\services\\dynamicapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.application\\middleware\\dynamicroutingmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\middleware\\dynamicroutingmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\valueobjects\\email.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\valueobjects\\email.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\database\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\database\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\migrations\\001_createuserstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\migrations\\001_createuserstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.application\\examples\\baserepositoryusageexamples.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\examples\\baserepositoryusageexamples.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\entities\\dynamicapiendpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\entities\\dynamicapiendpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.api\\authservice.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
-      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\authservice.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\repositories\\ibaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\repositories\\ibaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.application\\services\\userservicesimplified.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\services\\userservicesimplified.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\authservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\authservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -126,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 253,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -137,354 +45,83 @@
               "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "DynamicApiMappingService.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\DynamicApiMappingService.cs",
-              "RelativeDocumentMoniker": "AuthService.Application\\Services\\DynamicApiMappingService.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\DynamicApiMappingService.cs",
-              "RelativeToolTip": "AuthService.Application\\Services\\DynamicApiMappingService.cs",
-              "ViewState": "AgIAAIkAAAAAAAAAAAAIwJQAAABeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-17T02:48:51.924Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "DatabaseHealthCheck.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:31:22.121Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "002_CreateDynamicApiEndpointsTable.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Migrations\\002_CreateDynamicApiEndpointsTable.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Migrations\\002_CreateDynamicApiEndpointsTable.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Migrations\\002_CreateDynamicApiEndpointsTable.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Migrations\\002_CreateDynamicApiEndpointsTable.cs",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAAAEIAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T07:09:26.33Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "MetricsCollectionService.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:31:17.321Z"
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\Program.cs",
-              "RelativeDocumentMoniker": "AuthService.Api\\Program.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\Program.cs",
-              "RelativeToolTip": "AuthService.Api\\Program.cs",
-              "ViewState": "AgIAAG4AAAAAAAAAAAAEwJ4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T02:00:49.075Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ServiceDiscoveryClient.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Services\\ServiceDiscoveryClient.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Services\\ServiceDiscoveryClient.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Services\\ServiceDiscoveryClient.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Services\\ServiceDiscoveryClient.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-17T00:11:40.196Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "MetricsCollector.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Monitoring\\MetricsCollector.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Monitoring\\MetricsCollector.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Monitoring\\MetricsCollector.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Monitoring\\MetricsCollector.cs",
-              "ViewState": "AgIAAEYAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:31:19.849Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ConsulHostedService.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Services\\ConsulHostedService.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Services\\ConsulHostedService.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Services\\ConsulHostedService.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Services\\ConsulHostedService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:21:53.824Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ConsulServiceRegistry.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Services\\ConsulServiceRegistry.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Services\\ConsulServiceRegistry.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Services\\ConsulServiceRegistry.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Services\\ConsulServiceRegistry.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:30:54.108Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ServiceCollectionExtensions.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Extensions\\ServiceCollectionExtensions.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Extensions\\ServiceCollectionExtensions.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Extensions\\ServiceCollectionExtensions.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Extensions\\ServiceCollectionExtensions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:31:24.364Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "UserRepositoryRefactored.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepositoryRefactored.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\UserRepositoryRefactored.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepositoryRefactored.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\UserRepositoryRefactored.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:32:15.807Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\Controllers\\UserController.cs",
-              "RelativeDocumentMoniker": "AuthService.Api\\Controllers\\UserController.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\Controllers\\UserController.cs",
-              "RelativeToolTip": "AuthService.Api\\Controllers\\UserController.cs",
-              "ViewState": "AgIAANMAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:32:37.392Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "UserDto.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\DTOs\\UserDto.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\DTOs\\UserDto.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\DTOs\\UserDto.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\DTOs\\UserDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:31:29.472Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "UserRepository.Statistics.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.Statistics.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\UserRepository.Statistics.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.Statistics.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\UserRepository.Statistics.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGEAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:31:53.27Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\User.cs",
-              "RelativeDocumentMoniker": "AuthService.Domain\\Entities\\User.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\User.cs",
-              "RelativeToolTip": "AuthService.Domain\\Entities\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:32:26.174Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "BaseEntity.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Common\\BaseEntity.cs",
-              "RelativeDocumentMoniker": "AuthService.Domain\\Common\\BaseEntity.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Common\\BaseEntity.cs",
-              "RelativeToolTip": "AuthService.Domain\\Common\\BaseEntity.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T00:36:59.468Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF8AAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T07:06:39.726Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Email.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\ValueObjects\\Email.cs",
-              "RelativeDocumentMoniker": "AuthService.Domain\\ValueObjects\\Email.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\ValueObjects\\Email.cs",
-              "RelativeToolTip": "AuthService.Domain\\ValueObjects\\Email.cs",
-              "ViewState": "AgIAACIAAAAAAAAAAAA5wAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:27:07.206Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "BaseRepository.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
-              "ViewState": "AgIAAD4AAAAAAAAAAAAgwCECAAB0AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T00:17:36.494Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "DynamicApiService.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\DynamicApiService.cs",
-              "RelativeDocumentMoniker": "AuthService.Application\\Services\\DynamicApiService.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\DynamicApiService.cs",
-              "RelativeToolTip": "AuthService.Application\\Services\\DynamicApiService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T03:23:13.899Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "DynamicRoutingMiddleware.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Middleware\\DynamicRoutingMiddleware.cs",
-              "RelativeDocumentMoniker": "AuthService.Application\\Middleware\\DynamicRoutingMiddleware.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Middleware\\DynamicRoutingMiddleware.cs",
-              "RelativeToolTip": "AuthService.Application\\Middleware\\DynamicRoutingMiddleware.cs",
-              "ViewState": "AgIAAOoAAAAAAAAAAAAmwP8AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T03:23:12.927Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "001_CreateUsersTable.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Migrations\\001_CreateUsersTable.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Migrations\\001_CreateUsersTable.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Migrations\\001_CreateUsersTable.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Migrations\\001_CreateUsersTable.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAqwF4AAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T07:09:19.857Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "DatabaseInitializer.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAYwAgAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-16T08:19:21.719Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "BaseRepositoryUsageExamples.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Examples\\BaseRepositoryUsageExamples.cs",
-              "RelativeDocumentMoniker": "AuthService.Application\\Examples\\BaseRepositoryUsageExamples.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Examples\\BaseRepositoryUsageExamples.cs",
-              "RelativeToolTip": "AuthService.Application\\Examples\\BaseRepositoryUsageExamples.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T03:23:11.91Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
               "Title": "DynamicApiEndpoint.cs",
               "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
               "RelativeDocumentMoniker": "AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
               "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
               "RelativeToolTip": "AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwgAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T02:26:56.007Z"
+              "WhenOpened": "2025-07-18T10:38:13.975Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "AuthService.Api.http",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\AuthService.Api.http",
-              "RelativeDocumentMoniker": "AuthService.Api\\AuthService.Api.http",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\AuthService.Api.http",
-              "RelativeToolTip": "AuthService.Api\\AuthService.Api.http",
+              "DocumentIndex": 3,
+              "Title": "UserServiceSimplified.cs",
+              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "RelativeDocumentMoniker": "AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "RelativeToolTip": "AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "ViewState": "AgIAAHgBAAAAAAAAAAArwD4BAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T02:07:43.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\User.cs",
+              "RelativeDocumentMoniker": "AuthService.Domain\\Entities\\User.cs",
+              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\User.cs",
+              "RelativeToolTip": "AuthService.Domain\\Entities\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T02:07:28.898Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IUserRepository.cs",
+              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Repositories\\IUserRepository.cs",
+              "RelativeDocumentMoniker": "AuthService.Domain\\Repositories\\IUserRepository.cs",
+              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Repositories\\IUserRepository.cs",
+              "RelativeToolTip": "AuthService.Domain\\Repositories\\IUserRepository.cs",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAuwJIAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T02:07:19.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AuthService.Domain.csproj",
+              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\AuthService.Domain.csproj",
+              "RelativeDocumentMoniker": "AuthService.Domain\\AuthService.Domain.csproj",
+              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\AuthService.Domain.csproj",
+              "RelativeToolTip": "AuthService.Domain\\AuthService.Domain.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
-              "WhenOpened": "2025-07-15T02:00:43.16Z"
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-07-18T01:59:12.545Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "AuthService.Api\\Properties\\launchSettings.json",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\Properties\\launchSettings.json",
-              "RelativeToolTip": "AuthService.Api\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwcAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-07-15T06:05:12.284Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\appsettings.json",
-              "RelativeDocumentMoniker": "AuthService.Api\\appsettings.json",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Api\\appsettings.json",
-              "RelativeToolTip": "AuthService.Api\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-07-15T01:26:18.278Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "IBaseRepository.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Repositories\\IBaseRepository.cs",
-              "RelativeDocumentMoniker": "AuthService.Domain\\Repositories\\IBaseRepository.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Repositories\\IBaseRepository.cs",
-              "RelativeToolTip": "AuthService.Domain\\Repositories\\IBaseRepository.cs",
-              "ViewState": "AgIAAEAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAnwLAAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-15T00:17:23.122Z"
+              "WhenOpened": "2025-07-18T01:25:11.737Z",
+              "EditorCaption": ""
             }
           ]
         },

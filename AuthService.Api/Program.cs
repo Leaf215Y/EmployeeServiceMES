@@ -4,8 +4,8 @@ using AuthService.Infrastructure.Database;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 配置监听地址 - 支持本地和外部访问
-builder.WebHost.UseUrls("http://0.0.0.0:5143", "http://localhost:5143");
+// 配置监听地址 - 仅本地访问（开发环境）
+builder.WebHost.UseUrls("http://localhost:5143");
 
 // 添加服务到容器
 builder.Services.AddControllers();

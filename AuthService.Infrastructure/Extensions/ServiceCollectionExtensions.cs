@@ -53,7 +53,7 @@ public static class ServiceCollectionExtensions
     {
         // 添加应用服务
         services.AddScoped<IDynamicApiService, DynamicApiService>();
-        services.AddScoped<AuthService.Application.Services.IUserService, AuthService.Application.Services.UserService>();
+        services.AddScoped<AuthService.Application.Services.IUserServiceSimplified, AuthService.Application.Services.UserServiceSimplified>();
         services.AddScoped<AuthService.Application.Services.IDynamicApiMappingService, AuthService.Application.Services.DynamicApiMappingService>();
 
         // 添加测试服务（用于验证自动发现功能）

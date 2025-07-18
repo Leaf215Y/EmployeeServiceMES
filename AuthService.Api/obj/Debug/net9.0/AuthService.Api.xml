@@ -47,6 +47,48 @@
             获取客户端IP地址
             </summary>
         </member>
+        <member name="M:AuthService.Api.Controllers.AuthController.TestLoginAsync(AuthService.Api.Controllers.SimpleLoginRequest)">
+             <summary>
+             简单登录验证测试（演示密码哈希验证过程）
+            
+             这个端点专门用于演示密码哈希值和盐值的验证过程：
+            
+             验证流程：
+             1. 接收用户名和明文密码
+             2. 根据用户名查找用户记录（包含存储的哈希值和盐值）
+             3. 使用PBKDF2算法重新计算哈希值：
+                - 用户输入的密码 + 数据库中的盐值 → PBKDF2(10000次迭代) → 新哈希值
+             4. 比较新计算的哈希值与数据库存储的哈希值
+             5. 相同则验证成功，不同则验证失败
+            
+             安全特性演示：
+             - PBKDF2算法：通过10000次迭代增加破解成本
+             - 唯一盐值：每个用户都有不同的32字节随机盐值
+             - 单向加密：无法从哈希值反推出原始密码
+             - 防彩虹表：相同密码在不同用户中产生不同哈希值
+            
+             测试用例：
+             - 用户名: testuser
+             - 密码: password123
+             </summary>
+             <param name="request">简单登录请求</param>
+             <returns>验证结果和详细说明</returns>
+        </member>
+        <member name="T:AuthService.Api.Controllers.SimpleLoginRequest">
+            <summary>
+            简单登录请求模型
+            </summary>
+        </member>
+        <member name="P:AuthService.Api.Controllers.SimpleLoginRequest.Username">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:AuthService.Api.Controllers.SimpleLoginRequest.Password">
+            <summary>
+            密码
+            </summary>
+        </member>
         <member name="T:AuthService.Api.Controllers.LoginRequestDto">
             <summary>
             登录请求DTO
@@ -282,12 +324,6 @@
             </summary>
             <param name="id">用户ID</param>
             <returns>删除结果</returns>
-        </member>
-        <member name="M:AuthService.Api.Controllers.DynamicEndpointsController.GetUserStatisticsAsync">
-            <summary>
-            获取用户统计信息
-            </summary>
-            <returns>用户统计信息</returns>
         </member>
         <member name="T:AuthService.Api.Controllers.CreateUserRequest">
             <summary>

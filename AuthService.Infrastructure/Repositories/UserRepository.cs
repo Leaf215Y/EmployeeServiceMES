@@ -305,14 +305,10 @@ public partial class UserRepository : BaseRepository<User, Guid>, IUserRepositor
     {
         const string sql = @"
             INSERT INTO ""Users"" (
-                ""Id"", ""Username"", ""Email"", ""PasswordHash"", ""PasswordSalt"", ""DisplayName"", ""AvatarUrl"", ""PhoneNumber"",
-                ""IsEmailVerified"", ""IsPhoneVerified"", ""IsActive"", ""IsLocked"", ""LockoutEnd"", ""FailedLoginAttempts"",
-                ""LastLoginAt"", ""LastLoginIp"", ""Roles"", ""Permissions"", ""Metadata"", ""TenantId"",
+                ""Id"", ""Username"", ""Email"", ""PasswordHash"", ""PasswordSalt"", ""DisplayName"",
                 ""CreatedAt"", ""UpdatedAt"", ""CreatedBy"", ""UpdatedBy"", ""IsDeleted"", ""DeletedAt"", ""DeletedBy""
             ) VALUES (
-                @Id, @Username, @Email, @PasswordHash, @PasswordSalt, @DisplayName, @AvatarUrl, @PhoneNumber,
-                @IsEmailVerified, @IsPhoneVerified, @IsActive, @IsLocked, @LockoutEnd, @FailedLoginAttempts,
-                @LastLoginAt, @LastLoginIp, @Roles, @Permissions, @Metadata, @TenantId,
+                @Id, @Username, @Email, @PasswordHash, @PasswordSalt, @DisplayName,
                 @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy, @IsDeleted, @DeletedAt, @DeletedBy
             )";
 
@@ -340,11 +336,7 @@ public partial class UserRepository : BaseRepository<User, Guid>, IUserRepositor
         const string sql = @"
             UPDATE ""Users"" SET
                 ""Username"" = @Username, ""Email"" = @Email, ""PasswordHash"" = @PasswordHash, ""PasswordSalt"" = @PasswordSalt,
-                ""DisplayName"" = @DisplayName, ""AvatarUrl"" = @AvatarUrl, ""PhoneNumber"" = @PhoneNumber,
-                ""IsEmailVerified"" = @IsEmailVerified, ""IsPhoneVerified"" = @IsPhoneVerified, ""IsActive"" = @IsActive,
-                ""IsLocked"" = @IsLocked, ""LockoutEnd"" = @LockoutEnd, ""FailedLoginAttempts"" = @FailedLoginAttempts,
-                ""LastLoginAt"" = @LastLoginAt, ""LastLoginIp"" = @LastLoginIp, ""Roles"" = @Roles, ""Permissions"" = @Permissions,
-                ""Metadata"" = @Metadata, ""TenantId"" = @TenantId, ""UpdatedAt"" = @UpdatedAt, ""UpdatedBy"" = @UpdatedBy
+                ""DisplayName"" = @DisplayName, ""UpdatedAt"" = @UpdatedAt, ""UpdatedBy"" = @UpdatedBy
             WHERE ""Id"" = @Id AND ""IsDeleted"" = false";
 
         try

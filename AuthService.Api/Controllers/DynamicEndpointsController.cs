@@ -17,12 +17,12 @@ namespace AuthService.Api.Controllers;
 public class DynamicEndpointsController : ControllerBase
 {
     private readonly IDynamicApiService _dynamicApiService;
-    private readonly IUserService _userService;
+    private readonly IUserServiceSimplified _userService;
     private readonly ILogger<DynamicEndpointsController> _logger;
 
     public DynamicEndpointsController(
         IDynamicApiService dynamicApiService,
-        IUserService userService,
+        IUserServiceSimplified userService,
         ILogger<DynamicEndpointsController> logger)
     {
         _dynamicApiService = dynamicApiService;
@@ -41,8 +41,8 @@ public class DynamicEndpointsController : ControllerBase
     {
         try
         {
-            var users = await _userService.GetUsersAsync();
-            return Ok(users);
+            var (users, totalCount) = await _userService.GetUsersAsync();
+            return Ok(new { users, totalCount });
         }
         catch (Exception ex)
         {
@@ -176,7 +176,27 @@ public class DynamicEndpointsController : ControllerBase
             }
 
             var user = await _userService.CreateUserAsync(request.Username, request.Email, request.Password, request.DisplayName);
-            return CreatedAtAction(nameof(GetUserByIdAsync), new { id = user.Id }, user);
+
+            // 返回创建成功的响应，包含用户信息和访问链接
+            var response = new
+            {
+                message = "用户创建成功",
+                user = new
+                {
+                    id = user.Id,
+                    username = user.Username,
+                    email = user.Email,
+                    displayName = user.DisplayName,
+                    createdAt = user.CreatedAt
+                },
+                links = new
+                {
+                    self = $"/api/dynamic/users/userbyidasync/{user.Id}",
+                    all_users = "/api/dynamic/users/usersasync"
+                }
+            };
+
+            return StatusCode(201, response);
         }
         catch (Exception ex)
         {
@@ -211,7 +231,13 @@ public class DynamicEndpointsController : ControllerBase
                 return NotFound(new { error = "用户不存在", userId = id });
             }
 
-            var updatedUser = await _userService.UpdateUserAsync(id, request.DisplayName, request.Email);
+            // 更新用户信息
+            if (!string.IsNullOrWhiteSpace(request.DisplayName))
+                existingUser.DisplayName = request.DisplayName;
+            if (!string.IsNullOrWhiteSpace(request.Email))
+                existingUser.Email = request.Email;
+
+            var updatedUser = await _userService.UpdateUserAsync(existingUser);
             return Ok(updatedUser);
         }
         catch (Exception ex)
@@ -250,26 +276,7 @@ public class DynamicEndpointsController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// 获取用户统计信息
-    /// </summary>
-    /// <returns>用户统计信息</returns>
-    [HttpGet("users/userstatisticsasync")]
-    [ProducesResponseType(typeof(object), 200)]
-    [ProducesResponseType(500)]
-    public async Task<IActionResult> GetUserStatisticsAsync()
-    {
-        try
-        {
-            var statistics = await _userService.GetUserStatisticsAsync();
-            return Ok(statistics);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "获取用户统计失败");
-            return StatusCode(500, new { error = "获取用户统计失败", message = ex.Message });
-        }
-    }
+
 }
 
 /// <summary>

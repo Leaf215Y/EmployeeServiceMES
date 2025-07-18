@@ -13,10 +13,10 @@ namespace AuthService.Api.Controllers;
 [Produces("application/json")]
 public class AuthController : ControllerBase
 {
-    private readonly IUserService _userService;
+    private readonly IUserServiceSimplified _userService;
     private readonly ILogger<AuthController> _logger;
 
-    public AuthController(IUserService userService, ILogger<AuthController> logger)
+    public AuthController(IUserServiceSimplified userService, ILogger<AuthController> logger)
     {
         _userService = userService;
         _logger = logger;
@@ -75,62 +75,40 @@ public class AuthController : ControllerBase
                 TenantId = request.TenantId
             };
 
-            // 执行登录
-            var loginResult = await _userService.LoginAsync(loginRequest);
+            // 执行登录验证（简化版本）
+            var (isValid, user) = await _userService.ValidateUserLoginAsync(loginRequest.UsernameOrEmail, loginRequest.Password);
 
-            if (!loginResult.Success)
+            if (!isValid || user == null)
             {
-                // 根据错误代码返回相应的HTTP状态码
-                return loginResult.ErrorCode switch
+                return Unauthorized(new ErrorResponse
                 {
-                    "USER_NOT_FOUND" or "INVALID_PASSWORD" => Unauthorized(new ErrorResponse
-                    {
-                        ErrorCode = loginResult.ErrorCode,
-                        ErrorMessage = loginResult.ErrorMessage!
-                    }),
-                    "ACCOUNT_LOCKED" => StatusCode(423, new ErrorResponse
-                    {
-                        ErrorCode = loginResult.ErrorCode,
-                        ErrorMessage = loginResult.ErrorMessage!
-                    }),
-                    "USER_DISABLED" or "USER_DELETED" => Unauthorized(new ErrorResponse
-                    {
-                        ErrorCode = loginResult.ErrorCode,
-                        ErrorMessage = loginResult.ErrorMessage!
-                    }),
-                    _ => BadRequest(new ErrorResponse
-                    {
-                        ErrorCode = loginResult.ErrorCode ?? "LOGIN_FAILED",
-                        ErrorMessage = loginResult.ErrorMessage ?? "登录失败"
-                    })
-                };
+                    ErrorCode = "INVALID_CREDENTIALS",
+                    ErrorMessage = "用户名或密码错误"
+                });
             }
 
-            // 登录成功，构建响应
+            // 登录成功，构建响应（简化版本）
             var response = new LoginResponse
             {
                 Success = true,
                 Message = "登录成功",
                 User = new UserInfo
                 {
-                    Id = loginResult.User!.Id,
-                    Username = loginResult.User.Username,
-                    Email = loginResult.User.Email,
-                    DisplayName = loginResult.User.DisplayName,
-                    IsEmailVerified = loginResult.User.IsEmailVerified,
-                    LastLoginAt = loginResult.User.LastLoginAt,
-                    TenantId = loginResult.User.TenantId
+                    Id = user.Id,
+                    Username = user.Username,
+                    Email = user.Email,
+                    DisplayName = user.DisplayName
                 },
-                Permissions = loginResult.Permissions,
-                LoginTime = loginResult.LoginTime,
-                SessionId = loginResult.SessionId,
-                // 注意：Token相关字段预留给后续JWT实现
-                AccessToken = loginResult.AccessToken,
-                RefreshToken = loginResult.RefreshToken,
-                ExpiresAt = loginResult.ExpiresAt
+                Permissions = null, // 简化版本暂无权限系统
+                LoginTime = DateTime.UtcNow,
+                SessionId = Guid.NewGuid().ToString(),
+                // 简化版本使用演示令牌
+                AccessToken = "demo-token-" + Guid.NewGuid().ToString("N")[..16],
+                RefreshToken = null,
+                ExpiresAt = DateTime.UtcNow.AddHours(24)
             };
 
-            _logger.LogInformation("用户登录成功: {Username}", loginResult.User.Username);
+            _logger.LogInformation("用户登录成功: {Username}", user.Username);
             return Ok(response);
         }
         catch (Exception ex)
@@ -225,6 +203,154 @@ public class AuthController : ControllerBase
         // 使用连接的远程IP
         return HttpContext.Connection.RemoteIpAddress?.ToString();
     }
+
+    /// <summary>
+    /// 简单登录验证测试（演示密码哈希验证过程）
+    ///
+    /// 这个端点专门用于演示密码哈希值和盐值的验证过程：
+    ///
+    /// 验证流程：
+    /// 1. 接收用户名和明文密码
+    /// 2. 根据用户名查找用户记录（包含存储的哈希值和盐值）
+    /// 3. 使用PBKDF2算法重新计算哈希值：
+    ///    - 用户输入的密码 + 数据库中的盐值 → PBKDF2(10000次迭代) → 新哈希值
+    /// 4. 比较新计算的哈希值与数据库存储的哈希值
+    /// 5. 相同则验证成功，不同则验证失败
+    ///
+    /// 安全特性演示：
+    /// - PBKDF2算法：通过10000次迭代增加破解成本
+    /// - 唯一盐值：每个用户都有不同的32字节随机盐值
+    /// - 单向加密：无法从哈希值反推出原始密码
+    /// - 防彩虹表：相同密码在不同用户中产生不同哈希值
+    ///
+    /// 测试用例：
+    /// - 用户名: testuser
+    /// - 密码: password123
+    /// </summary>
+    /// <param name="request">简单登录请求</param>
+    /// <returns>验证结果和详细说明</returns>
+    [HttpPost("test-login")]
+    [AllowAnonymous]
+    [ProducesResponseType(typeof(object), 200)]
+    [ProducesResponseType(typeof(object), 400)]
+    [ProducesResponseType(typeof(object), 401)]
+    [ProducesResponseType(typeof(object), 500)]
+    public async Task<IActionResult> TestLoginAsync([FromBody] SimpleLoginRequest request)
+    {
+        try
+        {
+            _logger.LogInformation("密码验证测试请求: {Username}", request.Username);
+
+            // 步骤1：验证请求参数
+            if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    error = "参数错误",
+                    message = "用户名和密码不能为空",
+                    explanation = "请提供有效的用户名和密码进行测试"
+                });
+            }
+
+            // 步骤2：调用密码验证服务
+            // 这里会执行完整的密码哈希验证流程
+            var (isValid, user) = await _userService.ValidateUserLoginAsync(request.Username, request.Password);
+
+            if (!isValid || user == null)
+            {
+                return Unauthorized(new
+                {
+                    success = false,
+                    error = "验证失败",
+                    message = "用户名或密码错误",
+                    explanation = new
+                    {
+                        process = "密码验证过程",
+                        steps = new[]
+                        {
+                            "1. 根据用户名查找用户记录",
+                            "2. 检查用户是否存在且未被删除",
+                            "3. 获取数据库中存储的密码哈希值和盐值",
+                            "4. 使用输入密码+存储盐值通过PBKDF2算法计算新哈希值",
+                            "5. 比较新哈希值与存储哈希值",
+                            "6. 验证失败：哈希值不匹配"
+                        },
+                        security_features = new
+                        {
+                            algorithm = "PBKDF2 with SHA256",
+                            iterations = 10000,
+                            salt_length = "32 bytes (256 bits)",
+                            hash_length = "32 bytes (256 bits)"
+                        }
+                    }
+                });
+            }
+
+            // 步骤3：验证成功，返回详细信息
+            return Ok(new
+            {
+                success = true,
+                message = "密码验证成功！",
+                user = new
+                {
+                    id = user.Id,
+                    username = user.Username,
+                    email = user.Email,
+                    displayName = user.DisplayName,
+                    createdAt = user.CreatedAt
+                },
+                verification_process = new
+                {
+                    description = "密码哈希验证成功完成",
+                    steps_completed = new[]
+                    {
+                        "✓ 1. 根据用户名找到用户记录",
+                        "✓ 2. 确认用户存在且状态正常",
+                        "✓ 3. 获取存储的密码哈希值和盐值",
+                        "✓ 4. 使用PBKDF2算法重新计算哈希值",
+                        "✓ 5. 哈希值匹配，验证成功"
+                    },
+                    security_explanation = new
+                    {
+                        password_storage = "密码以PBKDF2哈希值形式安全存储，永不保存明文",
+                        salt_purpose = "每用户唯一的32字节盐值防止彩虹表攻击",
+                        pbkdf2_benefit = "10000次迭代大大增加暴力破解成本",
+                        one_way_encryption = "哈希算法单向，无法从哈希值恢复原始密码"
+                    }
+                },
+                demo_token = "demo-" + Guid.NewGuid().ToString("N")[..16],
+                timestamp = DateTime.UtcNow
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "密码验证测试异常: {Username}", request.Username);
+            return StatusCode(500, new
+            {
+                success = false,
+                error = "服务器错误",
+                message = "验证过程中发生异常",
+                details = ex.Message
+            });
+        }
+    }
+}
+
+/// <summary>
+/// 简单登录请求模型
+/// </summary>
+public class SimpleLoginRequest
+{
+    /// <summary>
+    /// 用户名
+    /// </summary>
+    public string Username { get; set; } = string.Empty;
+
+    /// <summary>
+    /// 密码
+    /// </summary>
+    public string Password { get; set; } = string.Empty;
 }
 
 #region DTO Models

@@ -14,11 +14,12 @@
         "outputPath": "C:\\Users\\李新\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
+          "E:\\DevExpress21\\Components\\Offline Packages",
           "E:\\专一\\3\\NuGetPackages"
         ],
         "configFilePaths": [
           "C:\\Users\\李新\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 18.1.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 21.2.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -27,7 +28,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "D:\\DevExpress 18.1.5\\DevExpress\\Components\\System\\Components\\Packages": {},
+          "E:\\DevExpress21\\Components\\System\\Components\\Packages": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -103,11 +104,12 @@
         "outputPath": "C:\\Users\\李新\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
+          "E:\\DevExpress21\\Components\\Offline Packages",
           "E:\\专一\\3\\NuGetPackages"
         ],
         "configFilePaths": [
           "C:\\Users\\李新\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 18.1.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 21.2.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -116,7 +118,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "D:\\DevExpress 18.1.5\\DevExpress\\Components\\System\\Components\\Packages": {},
+          "E:\\DevExpress21\\Components\\System\\Components\\Packages": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

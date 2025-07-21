@@ -1,29 +1,129 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\",
+  "WorkspaceRootPath": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|solutionrelative:sqlsugarservice.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\entities\\dynamicapiendpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\entities\\dynamicapiendpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.api\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|solutionrelative:sqlsugarservice.api\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.api\\controllers\\testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|solutionrelative:sqlsugarservice.api\\controllers\\testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.application\\services\\userservicesimplified.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{50B8C2CD-1D1B-4F93-AA84-32E7D5AD4D11}|SqlsugarService.Domain\\SqlsugarService.Domain.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50B8C2CD-1D1B-4F93-AA84-32E7D5AD4D11}|SqlsugarService.Domain\\SqlsugarService.Domain.csproj|solutionrelative:sqlsugarservice.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6A5B0327-DA96-4653-B26A-00B051A12A43}|SqlsugarService.Infrastructure\\SqlsugarService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.infrastructure\\dbcontext\\sqlsugardbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6A5B0327-DA96-4653-B26A-00B051A12A43}|SqlsugarService.Infrastructure\\SqlsugarService.Infrastructure.csproj|solutionrelative:sqlsugarservice.infrastructure\\dbcontext\\sqlsugardbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7A178F1-7423-47B6-95E4-B1FA1E31D2FC}|SqlsugarService.Application\\SqlsugarService.Application.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.application\\service\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7A178F1-7423-47B6-95E4-B1FA1E31D2FC}|SqlsugarService.Application\\SqlsugarService.Application.csproj|solutionrelative:sqlsugarservice.application\\service\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|solutionrelative:sqlsugarservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.api\\controllers\\dynamicapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\controllers\\dynamicapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{AB2A01A2-C7AF-4EC0-A768-4CA3001567F8}|SqlsugarService.API\\SqlsugarService.API.csproj|solutionrelative:sqlsugarservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6A5B0327-DA96-4653-B26A-00B051A12A43}|SqlsugarService.Infrastructure\\SqlsugarService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.infrastructure\\services\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6A5B0327-DA96-4653-B26A-00B051A12A43}|SqlsugarService.Infrastructure\\SqlsugarService.Infrastructure.csproj|solutionrelative:sqlsugarservice.infrastructure\\services\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6A5B0327-DA96-4653-B26A-00B051A12A43}|SqlsugarService.Infrastructure\\SqlsugarService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.infrastructure\\repository\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6A5B0327-DA96-4653-B26A-00B051A12A43}|SqlsugarService.Infrastructure\\SqlsugarService.Infrastructure.csproj|solutionrelative:sqlsugarservice.infrastructure\\repository\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50B8C2CD-1D1B-4F93-AA84-32E7D5AD4D11}|SqlsugarService.Domain\\SqlsugarService.Domain.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\sqlsugarservice.domain\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50B8C2CD-1D1B-4F93-AA84-32E7D5AD4D11}|SqlsugarService.Domain\\SqlsugarService.Domain.csproj|solutionrelative:sqlsugarservice.domain\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.application\\services\\userservicesimplified.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\services\\userservicesimplified.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.application\\services\\testservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\services\\testservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.infrastructure\\database\\migrationrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\database\\migrationrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.infrastructure\\healthchecks\\databasehealthcheck.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\healthchecks\\databasehealthcheck.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.infrastructure\\database\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\database\\databaseinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.infrastructure\\repositories\\dynamicapiendpointrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\dynamicapiendpointrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.api\\controllers\\dynamicapimanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\controllers\\dynamicapimanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.infrastructure\\monitoring\\metricscollectionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39B18653-5C19-4492-BDAD-638F893FA267}|AuthService.Infrastructure\\AuthService.Infrastructure.csproj|solutionrelative:authservice.infrastructure\\monitoring\\metricscollectionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.application\\services\\dynamicapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{634440A6-74C7-4CC8-8359-565FBFBB6DF9}|AuthService.Application\\AuthService.Application.csproj|solutionrelative:authservice.application\\services\\dynamicapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.api\\controllers\\dynamicendpointscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\controllers\\dynamicendpointscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.api\\controllers\\healthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A81115C3-16CC-4D51-A2F1-6FBE39BD0E67}|AuthService.Api\\AuthService.Api.csproj|solutionrelative:authservice.api\\controllers\\healthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.domain\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|c:\\users\\\u674E\u65B0\\desktop\\employeeservice\\employeeservice\\authservice.domain\\authservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|d:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\mes\\employee-service\\authservice.domain\\authservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{E1F53312-87BB-4879-BD9B-0B689A8F70BC}|AuthService.Domain\\AuthService.Domain.csproj|solutionrelative:authservice.domain\\authservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
@@ -34,65 +134,387 @@
       "DocumentGroups": [
         {
           "DockedWidth": 253,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "DynamicApiEndpoint.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
-              "RelativeDocumentMoniker": "AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
-              "RelativeToolTip": "AuthService.Domain\\Entities\\DynamicApiEndpoint.cs",
-              "ViewState": "AgIAAOoAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.API\\Controllers\\UsersController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "SqlsugarService.API\\Controllers\\UsersController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwDEAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-18T10:38:13.975Z",
+              "WhenOpened": "2025-07-21T01:03:29.562Z",
               "EditorCaption": ""
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "UserServiceSimplified.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\UserServiceSimplified.cs",
-              "RelativeDocumentMoniker": "AuthService.Application\\Services\\UserServiceSimplified.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\Services\\UserServiceSimplified.cs",
-              "RelativeToolTip": "AuthService.Application\\Services\\UserServiceSimplified.cs",
-              "ViewState": "AgIAAHgBAAAAAAAAAAArwD4BAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-18T02:07:43.101Z"
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d375ef0d-9946-4920-bae8-e432ebc42c55}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\User.cs",
-              "RelativeDocumentMoniker": "AuthService.Domain\\Entities\\User.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Entities\\User.cs",
-              "RelativeToolTip": "AuthService.Domain\\Entities\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAPAAAAAAAAAA==",
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.API\\Controllers\\UserController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Controllers\\UserController.cs",
+              "RelativeToolTip": "SqlsugarService.API\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwBcAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-18T02:07:28.898Z",
+              "WhenOpened": "2025-07-21T01:30:18.114Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TestController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Controllers\\TestController.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.API\\Controllers\\TestController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Controllers\\TestController.cs",
+              "RelativeToolTip": "SqlsugarService.API\\Controllers\\TestController.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAlwEkAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-21T01:02:11.538Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Program.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.API\\Program.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\Program.cs",
+              "RelativeToolTip": "SqlsugarService.API\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T03:25:36.273Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "SqlsugarDbContext.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Infrastructure\\DbContext\\SqlsugarDbContext.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.Infrastructure\\DbContext\\SqlsugarDbContext.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Infrastructure\\DbContext\\SqlsugarDbContext.cs",
+              "RelativeToolTip": "SqlsugarService.Infrastructure\\DbContext\\SqlsugarDbContext.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAkwEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T02:54:07.919Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DynamicApiController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\DynamicApiController.cs",
+              "RelativeDocumentMoniker": "AuthService.Api\\Controllers\\DynamicApiController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\DynamicApiController.cs",
+              "RelativeToolTip": "AuthService.Api\\Controllers\\DynamicApiController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:13:56.395Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Application\\Service\\UserService.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.Application\\Service\\UserService.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Application\\Service\\UserService.cs",
+              "RelativeToolTip": "SqlsugarService.Application\\Service\\UserService.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwB0AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T11:15:12.026Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BaseEntity.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Domain\\Common\\BaseEntity.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.Domain\\Common\\BaseEntity.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Domain\\Common\\BaseEntity.cs",
+              "RelativeToolTip": "SqlsugarService.Domain\\Common\\BaseEntity.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAowDwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T11:44:14.003Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "AuthService.Api\\appsettings.json",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\appsettings.json",
+              "RelativeToolTip": "AuthService.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-21T01:11:01.33Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\appsettings.json",
+              "RelativeDocumentMoniker": "SqlsugarService.API\\appsettings.json",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.API\\appsettings.json",
+              "RelativeToolTip": "SqlsugarService.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-19T02:55:36.49Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DatabaseInitializer.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Infrastructure\\Services\\DatabaseInitializer.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.Infrastructure\\Services\\DatabaseInitializer.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Infrastructure\\Services\\DatabaseInitializer.cs",
+              "RelativeToolTip": "SqlsugarService.Infrastructure\\Services\\DatabaseInitializer.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAkwKUAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-21T01:01:16.309Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "BaseEntity.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Domain\\Common\\BaseEntity.cs",
+              "RelativeDocumentMoniker": "AuthService.Domain\\Common\\BaseEntity.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Domain\\Common\\BaseEntity.cs",
+              "RelativeToolTip": "AuthService.Domain\\Common\\BaseEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T02:16:16.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Users.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Domain\\Users.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.Domain\\Users.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Domain\\Users.cs",
+              "RelativeToolTip": "SqlsugarService.Domain\\Users.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAgAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T02:13:33.592Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "BaseRepository.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Infrastructure\\Repository\\BaseRepository.cs",
+              "RelativeDocumentMoniker": "SqlsugarService.Infrastructure\\Repository\\BaseRepository.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\SqlsugarService.Infrastructure\\Repository\\BaseRepository.cs",
+              "RelativeToolTip": "SqlsugarService.Infrastructure\\Repository\\BaseRepository.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T02:24:50.704Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "UserServiceSimplified.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "RelativeDocumentMoniker": "AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "RelativeToolTip": "AuthService.Application\\Services\\UserServiceSimplified.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAmwDQAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T14:11:51.579Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "BaseRepository.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\BaseRepository.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAQwAcAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T02:03:57.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "AuthService.Api\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "AuthService.Api\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAtwGAAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T12:18:35.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "TestService.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Application\\Services\\TestService.cs",
+              "RelativeDocumentMoniker": "AuthService.Application\\Services\\TestService.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Application\\Services\\TestService.cs",
+              "RelativeToolTip": "AuthService.Application\\Services\\TestService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T12:15:00.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DatabaseHealthCheck.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\HealthChecks\\DatabaseHealthCheck.cs",
+              "ViewState": "AgIAAHEAAAAAAAAAAIA1wHsAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:35:15.679Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "MigrationRunner.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Database\\MigrationRunner.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Database\\MigrationRunner.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Database\\MigrationRunner.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\Database\\MigrationRunner.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAApwDQAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:15:43.382Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "DatabaseInitializer.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\Database\\DatabaseInitializer.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAIA1wBUAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:15:21.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DynamicApiEndpointRepository.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Repositories\\DynamicApiEndpointRepository.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\DynamicApiEndpointRepository.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Repositories\\DynamicApiEndpointRepository.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\DynamicApiEndpointRepository.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAACBjwAkAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T02:04:12.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DynamicApiManagementController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\DynamicApiManagementController.cs",
+              "RelativeDocumentMoniker": "AuthService.Api\\Controllers\\DynamicApiManagementController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\DynamicApiManagementController.cs",
+              "RelativeToolTip": "AuthService.Api\\Controllers\\DynamicApiManagementController.cs",
+              "ViewState": "AgIAALgAAAAAAAAAAAAcwMQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:13:57.653Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAWwLAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T01:25:11.737Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "MetricsCollectionService.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
+              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
+              "RelativeToolTip": "AuthService.Infrastructure\\Monitoring\\MetricsCollectionService.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAcwD0AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:35:47.89Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "DynamicApiService.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Application\\Services\\DynamicApiService.cs",
+              "RelativeDocumentMoniker": "AuthService.Application\\Services\\DynamicApiService.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Application\\Services\\DynamicApiService.cs",
+              "RelativeToolTip": "AuthService.Application\\Services\\DynamicApiService.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:14:44.663Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "AuthService.Api\\Controllers\\UserController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\UserController.cs",
+              "RelativeToolTip": "AuthService.Api\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:13:52.821Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "HealthController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\HealthController.cs",
+              "RelativeDocumentMoniker": "AuthService.Api\\Controllers\\HealthController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\HealthController.cs",
+              "RelativeToolTip": "AuthService.Api\\Controllers\\HealthController.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:13:41.492Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "DynamicEndpointsController.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\DynamicEndpointsController.cs",
+              "RelativeDocumentMoniker": "AuthService.Api\\Controllers\\DynamicEndpointsController.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Api\\Controllers\\DynamicEndpointsController.cs",
+              "RelativeToolTip": "AuthService.Api\\Controllers\\DynamicEndpointsController.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAgwFQAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-19T01:12:58.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
               "Title": "IUserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Repositories\\IUserRepository.cs",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Domain\\Repositories\\IUserRepository.cs",
               "RelativeDocumentMoniker": "AuthService.Domain\\Repositories\\IUserRepository.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\Repositories\\IUserRepository.cs",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Domain\\Repositories\\IUserRepository.cs",
               "RelativeToolTip": "AuthService.Domain\\Repositories\\IUserRepository.cs",
               "ViewState": "AgIAAIgAAAAAAAAAAAAuwJIAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -100,27 +522,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 30,
               "Title": "AuthService.Domain.csproj",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\AuthService.Domain.csproj",
+              "DocumentMoniker": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Domain\\AuthService.Domain.csproj",
               "RelativeDocumentMoniker": "AuthService.Domain\\AuthService.Domain.csproj",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\AuthService.Domain.csproj",
+              "ToolTip": "D:\\\u684C\u9762\u65B0\u5EFA\u6587\u4EF6\\\u4E13\u9AD8\u516D\\Mes\\employee-service\\AuthService.Domain\\AuthService.Domain.csproj",
               "RelativeToolTip": "AuthService.Domain\\AuthService.Domain.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-07-18T01:59:12.545Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "RelativeDocumentMoniker": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "ToolTip": "C:\\Users\\\u674E\u65B0\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "RelativeToolTip": "AuthService.Infrastructure\\Repositories\\UserRepository.cs",
-              "ViewState": "AgIAAK4AAAAAAAAAAAAnwLAAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-18T01:25:11.737Z",
+              "WhenOpened": "2025-07-18T01:59:12.545Z",
               "EditorCaption": ""
             }
           ]
@@ -131,11 +541,25 @@
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
-            },
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1455,
+          "SelectedChildIndex": -1,
+          "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
             }
           ]
         }

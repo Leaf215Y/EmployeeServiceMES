@@ -50,6 +50,7 @@ public class UserServiceSimplified : IUserServiceSimplified
             // 创建用户实体
             var user = new User
             {
+                Id = Guid.NewGuid(),
                 Username = username,
                 Email = email,
                 DisplayName = displayName ?? username,

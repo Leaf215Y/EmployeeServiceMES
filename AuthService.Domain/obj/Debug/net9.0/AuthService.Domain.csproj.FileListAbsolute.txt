@@ -9,3 +9,14 @@ C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\D
 C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\refint\AuthService.Domain.dll
 C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.pdb
 C:\Users\李新\Desktop\EmployeeService\EmployeeService\AuthService.Domain\obj\Debug\net9.0\ref\AuthService.Domain.dll
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\bin\Debug\net9.0\AuthService.Domain.deps.json
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\bin\Debug\net9.0\AuthService.Domain.dll
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\bin\Debug\net9.0\AuthService.Domain.pdb
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.AssemblyInfoInputs.cache
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.AssemblyInfo.cs
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.csproj.CoreCompileInputs.cache
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.dll
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\refint\AuthService.Domain.dll
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\AuthService.Domain.pdb
+D:\桌面新建文件\专高六\Mes\employee-service\AuthService.Domain\obj\Debug\net9.0\ref\AuthService.Domain.dll

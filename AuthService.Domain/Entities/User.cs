@@ -1,5 +1,4 @@
 using AuthService.Domain.Common;
-
 namespace AuthService.Domain.Entities;
 
 /// <summary>

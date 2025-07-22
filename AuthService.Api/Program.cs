@@ -62,7 +62,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "AuthService API v1");
-        c.RoutePrefix = "swagger";
+        c.RoutePrefix = "swagger"; // Swagger UI 在 /swagger 路径
 
         // 优化显示
         c.DefaultModelsExpandDepth(-1);
@@ -95,6 +95,12 @@ app.MapControllers();
 
 // 映射健康检查端点
 app.MapHealthChecks("/health");
+
+// 添加根路径重定向到 Swagger (仅在开发环境)
+if (app.Environment.IsDevelopment())
+{
+    app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+}
 
 // 运行数据库迁移
 using (var scope = app.Services.CreateScope())

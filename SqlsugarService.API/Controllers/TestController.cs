@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SqlSugar;
 using SqlsugarService.Domain;
-using YourNamespace.Infrastructure.DbContext;
+using SqlsugarService.Infrastructure.DbContext;
 
 namespace SqlsugarService.API.Controllers
 {
@@ -32,8 +32,9 @@ namespace SqlsugarService.API.Controllers
             {
                 // 检查配置信息
                 var connectionConfig = _dbContext.Db.CurrentConnectionConfig;
-                
-                return Ok(new { 
+
+                return Ok(new
+                {
                     message = "数据库配置检查成功",
                     databaseType = connectionConfig.DbType.ToString(),
                     connectionString = connectionConfig.ConnectionString?.Split(';').FirstOrDefault()?.Split('=').LastOrDefault(),
@@ -71,7 +72,8 @@ namespace SqlsugarService.API.Controllers
 
                 await _dbContext.Db.Insertable(testUser).ExecuteCommandAsync();
 
-                return Ok(new { 
+                return Ok(new
+                {
                     message = "测试用户创建成功",
                     userId = testUser.Id,
                     username = testUser.Username
@@ -98,7 +100,8 @@ namespace SqlsugarService.API.Controllers
                     .Take(10)
                     .ToListAsync();
 
-                return Ok(new { 
+                return Ok(new
+                {
                     message = "查询用户成功",
                     count = users.Count,
                     users = users
@@ -139,4 +142,4 @@ namespace SqlsugarService.API.Controllers
             }
         }
     }
-} 
+}

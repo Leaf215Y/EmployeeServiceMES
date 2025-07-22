@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace YourNamespace.Infrastructure.DbContext
+namespace SqlsugarService.Infrastructure.DbContext
 {
     /// <summary>
     /// SqlSugar数据库上下文（PostgreSQL专用）
@@ -69,10 +69,10 @@ namespace YourNamespace.Infrastructure.DbContext
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
             AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
 
-        // 自动建表
+            // 自动建表
             _db.CodeFirst.InitTables<Users>();
 
-            
+
         }
 
         public SqlSugarClient Db => _db;

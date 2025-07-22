@@ -905,26 +905,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\李新\\.nuget\\packages\\": {},
-    "E:\\DevExpress21\\Components\\Offline Packages": {},
-    "E:\\专一\\3\\NuGetPackages": {}
+    "C:\\Users\\18312\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\李新\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\AuthService.Application.csproj",
+      "projectUniqueName": "D:\\桌面新建文件\\专高六\\Mes\\employee-service\\AuthService.Application\\AuthService.Application.csproj",
       "projectName": "AuthService.Application",
-      "projectPath": "C:\\Users\\李新\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\AuthService.Application.csproj",
-      "packagesPath": "C:\\Users\\李新\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\李新\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Application\\obj\\",
+      "projectPath": "D:\\桌面新建文件\\专高六\\Mes\\employee-service\\AuthService.Application\\AuthService.Application.csproj",
+      "packagesPath": "C:\\Users\\18312\\.nuget\\packages\\",
+      "outputPath": "D:\\桌面新建文件\\专高六\\Mes\\employee-service\\AuthService.Application\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "E:\\DevExpress21\\Components\\Offline Packages",
-        "E:\\专一\\3\\NuGetPackages"
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\李新\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 21.2.config",
+        "C:\\Users\\18312\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 18.1.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -933,15 +931,16 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "E:\\DevExpress21\\Components\\System\\Components\\Packages": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
+        "E:\\devexpress\\Components\\System\\Components\\Packages": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\李新\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\AuthService.Domain.csproj": {
-              "projectPath": "C:\\Users\\李新\\Desktop\\EmployeeService\\EmployeeService\\AuthService.Domain\\AuthService.Domain.csproj"
+            "D:\\桌面新建文件\\专高六\\Mes\\employee-service\\AuthService.Domain\\AuthService.Domain.csproj": {
+              "projectPath": "D:\\桌面新建文件\\专高六\\Mes\\employee-service\\AuthService.Domain\\AuthService.Domain.csproj"
             }
           }
         }
@@ -956,7 +955,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.300"
+      "SdkAnalysisLevel": "9.0.200"
     },
     "frameworks": {
       "net9.0": {
@@ -995,7 +994,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

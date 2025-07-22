@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SqlSugar;
 using SqlsugarService.Application.Service;
+using SqlsugarService.Application.Until;
 using SqlsugarService.Domain;
 
 namespace SqlsugarService.API.Controllers
@@ -16,25 +17,25 @@ namespace SqlsugarService.API.Controllers
         {
             _userService = userService;
         }
-
+        /// <summary>
+        /// 获取所有用户
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
-        public IActionResult Get()
+        public async Task<ApiResult<List<Users>>> GetUsers()
         {
-            var users = _userService.GetUsers();
-            return Ok(users);
+           
+            return await _userService.GetUsers();
         }
-
+        /// <summary>
+        /// 添加用户
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
         [HttpPost]
-        public IActionResult Add([FromBody] Users user)
+        public async Task<ApiResult> AddUser([FromBody] Users user)
         {
-            if (user == null)
-                return BadRequest("用户数据不能为空");
-
-            var success = _userService.AddUser(user);
-            if (success)
-                return Ok(new { message = "添加成功" });
-            else
-                return Conflict(new { message = "用户名或邮箱已存在" });
+            return await _userService.AddUser(user);
         }
     }
 }

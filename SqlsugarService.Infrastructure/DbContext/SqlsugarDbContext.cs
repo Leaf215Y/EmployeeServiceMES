@@ -68,8 +68,10 @@ namespace YourNamespace.Infrastructure.DbContext
             // 兼容时间类型
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
             AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
+
         // 自动建表
             _db.CodeFirst.InitTables<Users>();
+
             
         }
 

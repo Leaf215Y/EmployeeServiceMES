@@ -44,9 +44,9 @@ namespace SqlsugarService.Infrastructure.Repository
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        //public async Task<bool> UpdateAsync(T entity)
-        //{
-        //    return await Context.Updateable(entity).ExecuteCommandAsync() > 0;
-        //}
+        public async Task<bool> UpdateAsync(T entity)
+        {
+            return await Context.Updateable(entity).ExecuteCommandAsync() > 0;
+        }
     }
 }

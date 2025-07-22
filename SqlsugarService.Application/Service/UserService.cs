@@ -4,7 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using SqlSugar;
+using SqlsugarService.Application.Until;
 using SqlsugarService.Domain;
+using SqlsugarService.Infrastructure.IRepository;
 using YourNamespace.Infrastructure.DbContext;
 
 namespace SqlsugarService.Application.Service
@@ -12,18 +14,22 @@ namespace SqlsugarService.Application.Service
     public class UserService
     {
         private readonly SqlSugarDbContext _dbContext;
+        private readonly IBaseRepository<Users> baseRepository;
 
-        public UserService(SqlSugarDbContext dbContext)
+        public UserService(SqlSugarDbContext dbContext, IBaseRepository<Users> baseRepository)
         {
             _dbContext = dbContext;
+            this.baseRepository = baseRepository;
         }
 
-        public List<Users> GetUsers()
+        public async Task<ApiResult<List<Users>>>  GetUsers()
         {
-            return _dbContext.Db.Queryable<Users>().ToList();
+            //return _dbContext.Db.Queryable<Users>().ToList();
+            var result= baseRepository.GetAll().ToList();
+            return ApiResult<List<Users>>.Success(result, ResultCode.Success);
         }
 
-        public bool AddUser(Users user)
+        public async Task<ApiResult> AddUser(Users user)
         {
             // 你可以在这里做一些校验，比如用户名/邮箱唯一性等
             var count = _dbContext.Db.Queryable<Users>().Count(u => u.Username == user.Username || u.Email == user.Email);
@@ -32,11 +38,11 @@ namespace SqlsugarService.Application.Service
             if (count > 0)
             {
                 // 已存在同名或同邮箱用户
-                return false;
+                return ApiResult.Fail("用户名或邮箱已存在", ResultCode.NotFound);
             }
             // 插入用户
             var result = _dbContext.Db.Insertable(user).ExecuteCommand();
-            return result > 0;
+            return  ApiResult.Success(ResultCode.Success);
         }
     }
 }

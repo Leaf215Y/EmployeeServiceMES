@@ -1,19 +1,20 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SqlSugar;
+using SqlsugarService.Application.IService;
 using SqlsugarService.Application.Service;
 using SqlsugarService.Application.Until;
 using SqlsugarService.Domain;
 
 namespace SqlsugarService.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]/[action]")]
     [ApiController]
     public class UserController : ControllerBase
     {
-        private readonly UserService _userService;
+        private readonly IUserService _userService;
 
-        public UserController(UserService userService)
+        public UserController(IUserService userService)
         {
             _userService = userService;
         }
@@ -24,7 +25,6 @@ namespace SqlsugarService.API.Controllers
         [HttpGet]
         public async Task<ApiResult<List<Users>>> GetUsers()
         {
-           
             return await _userService.GetUsers();
         }
         /// <summary>

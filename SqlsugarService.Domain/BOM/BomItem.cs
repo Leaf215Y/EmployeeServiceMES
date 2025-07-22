@@ -13,6 +13,7 @@ namespace SqlsugarService.Domain.BOM
     /// <summary>
     /// BOM产品物料明细表
     /// </summary>
+    [SugarTable("BomItem")]
     public class BomItem : BaseEntity
     {
         [SugarColumn(IsPrimaryKey = true)]

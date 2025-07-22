@@ -4,6 +4,7 @@ using SqlsugarService.Domain;
 using SqlsugarService.Infrastructure.IRepository;
 using SqlsugarService.Infrastructure.Repository;
 using SqlsugarService.Infrastructure.DbContext;
+using SqlsugarService.Application.IService;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,7 +38,7 @@ builder.Services.AddScoped<ISqlSugarClient>(provider =>
 });
 builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
-builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<IUserService,UserService>();
 
 var app = builder.Build();
 

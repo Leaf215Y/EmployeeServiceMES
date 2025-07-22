@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace SqlsugarService.Domain.BOM
 {
+    [SugarTable("BomInfo")]
     public class BomInfo : BaseEntity
     {
         [SugarColumn(IsPrimaryKey = true)]

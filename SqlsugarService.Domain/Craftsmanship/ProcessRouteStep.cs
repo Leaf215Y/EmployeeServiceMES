@@ -11,6 +11,7 @@ namespace SqlsugarService.Domain.Craftsmanship
     /// <summary>
     /// 工序组成
     /// </summary>
+    
     public class ProcessRouteStep : BaseEntity
     {
         [SugarColumn(IsPrimaryKey = true)]

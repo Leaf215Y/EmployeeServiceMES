@@ -12,8 +12,8 @@ namespace SqlsugarService.Application.Until
     /// <typeparam name="T"></typeparam>
     public class PageResult<T>
     {
-        public int TotleCount { get; set; }
-        public int TotlePage { get; set; }
+        public int TotalCount { get; set; }
+        public int TotalPage { get; set; }
         public T Data { get; set; }
     }
     public class Seach

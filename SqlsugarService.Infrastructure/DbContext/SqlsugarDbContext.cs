@@ -2,13 +2,22 @@
 using Microsoft.Extensions.Logging;
 using SqlSugar;
 using SqlsugarService.Domain;
+using SqlsugarService.Domain.BOM;
+using SqlsugarService.Domain.Craftsmanship;
+using SqlsugarService.Domain.InventoryChange;
+using SqlsugarService.Domain.Materials;
+using SqlsugarService.Domain.Plan;
+using SqlsugarService.Domain.QualityInspection;
+using SqlsugarService.Domain.Station;
+using SqlsugarService.Domain.Team;
+using SqlsugarService.Domain.Warehouse;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace YourNamespace.Infrastructure.DbContext
+namespace SqlsugarService.Infrastructure.DbContext
 {
     /// <summary>
     /// SqlSugar数据库上下文（PostgreSQL专用）
@@ -68,9 +77,42 @@ namespace YourNamespace.Infrastructure.DbContext
             // 兼容时间类型
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
             AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
-        // 自动建表
+
+            // 自动建表
             _db.CodeFirst.InitTables<Users>();
-            
+            _db.CodeFirst.InitTables<BomInfo>();
+            _db.CodeFirst.InitTables<BomItem>();
+            _db.CodeFirst.InitTables<ProcessRouteEntity>();
+            _db.CodeFirst.InitTables<ProcessRouteStep>();
+            _db.CodeFirst.InitTables<ProcessStep>();
+            _db.CodeFirst.InitTables<ProcessStepProduct>();
+            _db.CodeFirst.InitTables<SalesOutboundDetailEntity>();
+            _db.CodeFirst.InitTables<SalesOutboundEntity>();
+            _db.CodeFirst.InitTables<MaterialCategory>();
+            _db.CodeFirst.InitTables<MaterialEntity>();
+            _db.CodeFirst.InitTables<ProcessStepMaterial>();
+            _db.CodeFirst.InitTables<ProductEntity>();
+            _db.CodeFirst.InitTables<ProductionOrder>();
+            _db.CodeFirst.InitTables<ProductionPlan>();
+            _db.CodeFirst.InitTables<WorkOrderTaskEntity>();
+            _db.CodeFirst.InitTables<InspectionItemEntity>();
+            _db.CodeFirst.InitTables<QualityInspectionPlanEntity>();
+            _db.CodeFirst.InitTables<QualityPlanInspectionItemLink>();
+            _db.CodeFirst.InitTables<WorkReportInspectionEntity>();
+            _db.CodeFirst.InitTables<EquipmentEntity>();
+            _db.CodeFirst.InitTables<StationEntity>();
+            _db.CodeFirst.InitTables<ToolCategoryEntity>();
+            _db.CodeFirst.InitTables<ToolEntity>();
+            _db.CodeFirst.InitTables<TeamEntity>();
+            _db.CodeFirst.InitTables<TeamMemberEntity>();
+            _db.CodeFirst.InitTables<InventoryOrderEntity>();
+            _db.CodeFirst.InitTables<TransferOrderEntity>();
+            _db.CodeFirst.InitTables<WarehouseAreaEntity>();
+            _db.CodeFirst.InitTables<WarehouseEntity>();
+            _db.CodeFirst.InitTables<WarehouseLocationEntity>();
+
+
+
         }
 
         public SqlSugarClient Db => _db;

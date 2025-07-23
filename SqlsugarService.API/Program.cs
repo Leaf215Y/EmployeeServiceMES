@@ -5,6 +5,10 @@ using SqlsugarService.Infrastructure.IRepository;
 using SqlsugarService.Infrastructure.Repository;
 using SqlsugarService.Infrastructure.DbContext;
 using SqlsugarService.Application.IService;
+using SqlsugarService.Application.IService.Sales;
+using SqlsugarService.Application.Service.Sales;
+using SqlsugarService.API;
+using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,7 +31,7 @@ builder.Services.AddSwaggerGen(c =>
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
     if (File.Exists(xmlPath))
     {
-        c.IncludeXmlComments(xmlPath);
+        c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
     }
 });
 builder.Services.AddScoped<SqlSugarDbContext>();
@@ -39,7 +43,11 @@ builder.Services.AddScoped<ISqlSugarClient>(provider =>
 builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
 builder.Services.AddScoped<IUserService,UserService>();
-
+builder.Services.AddScoped<ISalesService, SalesService>();
+builder.Services.AddAutoMapper(x =>
+{
+    x.AddProfile(new Mapperfiles());
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -62,7 +70,7 @@ if (app.Environment.IsDevelopment())
         c.DocumentTitle = "SqlsugarService API 文档";
     });
 }
-
+app.UseStaticFiles();
 app.UseAuthorization();
 
 app.MapControllers();

@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace SqlsugarService.Domain.BOM
 {
+    /// <summary>
+    /// BOM信息表
+    /// </summary>
     [SugarTable("BomInfo")]
     public class BomInfo : BaseEntity
     {

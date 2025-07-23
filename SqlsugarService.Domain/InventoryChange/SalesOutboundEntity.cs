@@ -34,12 +34,12 @@ namespace SqlsugarService.Domain.InventoryChange
         /// <summary>
         /// 出货检验单号
         /// </summary>
-        public string? InspectionCode { get; set; }
+        public string? InspectionCode { get; set; } = string.Empty;
 
         /// <summary>
         /// 出货检验单号（系统生成）
         /// </summary>
-        public string? InspectionSystemCode { get; set; }
+        public string? InspectionSystemCode { get; set; } = string.Empty;
 
         /// <summary>
         /// 出库日期
@@ -49,13 +49,16 @@ namespace SqlsugarService.Domain.InventoryChange
         /// <summary>
         /// 销售单号
         /// </summary>
-        public string? SalesCode { get; set; }
+        public string? SalesCode { get; set; } = string.Empty;
 
         /// <summary>
         /// 销售单名称
         /// </summary>
         public string SalesName { get; set; } = string.Empty;
-
+        /// <summary>
+        /// 销售人
+        /// </summary>
+        public string Salesperson { get; set; }
         /// <summary>
         /// 客户名称
         /// </summary>
@@ -74,17 +77,17 @@ namespace SqlsugarService.Domain.InventoryChange
         /// <summary>
         /// 仓库ID
         /// </summary>
-        public Guid? WarehouseId { get; set; }
+        public Guid? WarehouseId { get; set; } = null;
 
         /// <summary>
         /// 仓库名称
         /// </summary>
-        public string? WarehouseName { get; set; }
+        public string? WarehouseName { get; set; } = string.Empty;
 
         /// <summary>
         /// 仓库负责人
         /// </summary>
-        public string? WarehouseManager { get; set; }
+        public string? WarehouseManager { get; set; } = string.Empty;
 
         /// <summary>
         /// 导航属性 - 仓库信息
@@ -97,5 +100,7 @@ namespace SqlsugarService.Domain.InventoryChange
         /// </summary>
         [Navigate(NavigateType.OneToMany, nameof(SalesOutboundDetailEntity.OutboundId))]
         public List<SalesOutboundDetailEntity> OutboundDetails { get; set; } = new List<SalesOutboundDetailEntity>();
+
+        
     }
 }

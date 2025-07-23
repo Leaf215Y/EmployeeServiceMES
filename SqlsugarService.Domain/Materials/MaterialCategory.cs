@@ -25,7 +25,7 @@ namespace SqlsugarService.Domain.Materials
         /// 父级分类Id（根节点为null）
         /// </summary>
         public Guid? ParentId { get; set; }
-        public MaterialCategory? ParentCategory { get; set; }
+        public MaterialCategory? ParentCategory { get; set; }=null;
 
         /// <summary>
         /// 备注

@@ -9,6 +9,8 @@ using SqlsugarService.Application.IService.Sales;
 using SqlsugarService.Application.Service.Sales;
 using SqlsugarService.API;
 using Microsoft.Extensions.DependencyInjection;
+using SqlsugarService.Application.IService.Material;
+using SqlsugarService.Application.Service.Material;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,6 +50,9 @@ builder.Services.AddAutoMapper(x =>
 {
     x.AddProfile(new Mapperfiles());
 });
+// 注册物料服务
+builder.Services.AddScoped<IMaterialService,MaterialService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

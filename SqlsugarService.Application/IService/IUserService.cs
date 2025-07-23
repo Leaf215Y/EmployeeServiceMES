@@ -11,6 +11,7 @@ namespace SqlsugarService.Application.IService
     public interface IUserService
     {
         Task<ApiResult<List<Users>>> GetUsers();
+        Task<ApiResult<PageResult<List<Users>>>> GetUserspage(Seach? seach);
         Task<ApiResult> AddUser(Users user);
 
     }

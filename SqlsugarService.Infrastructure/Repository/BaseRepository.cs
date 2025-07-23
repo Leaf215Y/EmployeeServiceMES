@@ -50,26 +50,6 @@ namespace SqlsugarService.Infrastructure.Repository
             return await Context.Queryable<T>().Where(whereExpression).ToListAsync();
         }
 
-        /// <summary>
-        /// 检查是否存在
-        /// </summary>
-        public virtual async Task<bool> ExistsAsync(Expression<Func<T, bool>> whereExpression)
-        {
-            return await Context.Queryable<T>().AnyAsync(whereExpression);
-        }
-
-        /// <summary>
-        /// 获取数量
-        /// </summary>
-        public virtual async Task<int> CountAsync(Expression<Func<T, bool>>? whereExpression = null)
-        {
-            var query = Context.Queryable<T>();
-            if (whereExpression != null)
-            {
-                query = query.Where(whereExpression);
-            }
-            return await query.CountAsync();
-        }
 
         #endregion
 
@@ -114,15 +94,7 @@ namespace SqlsugarService.Infrastructure.Repository
         {
             return await Context.Insertable(entity).ExecuteCommandAsync() > 0;
         }
-
-        /// <summary>
-        /// 新增单个实体并返回ID
-        /// </summary>
-        public virtual async Task<int> InsertReturnIdAsync(T entity)
-        {
-            return await Context.Insertable(entity).ExecuteReturnIdentityAsync();
-        }
-
+        
         /// <summary>
         /// 批量新增
         /// </summary>
@@ -131,13 +103,6 @@ namespace SqlsugarService.Infrastructure.Repository
             return await Context.Insertable(entities).ExecuteCommandAsync() > 0;
         }
 
-        /// <summary>
-        /// 批量新增（快速模式）
-        /// </summary>
-        public virtual async Task<bool> BulkInsertAsync(List<T> entities)
-        {
-            return await Context.Fastest<T>().BulkCopyAsync(entities) > 0;
-        }
 
         #endregion
 
@@ -151,13 +116,6 @@ namespace SqlsugarService.Infrastructure.Repository
             return await Context.Updateable(entity).ExecuteCommandAsync() > 0;
         }
 
-        /// <summary>
-        /// 根据条件更新
-        /// </summary>
-        public virtual async Task<bool> UpdateAsync(Expression<Func<T, T>> columns, Expression<Func<T, bool>> whereExpression)
-        {
-            return await Context.Updateable<T>().SetColumns(columns).Where(whereExpression).ExecuteCommandAsync() > 0;
-        }
 
         /// <summary>
         /// 批量更新
@@ -165,14 +123,6 @@ namespace SqlsugarService.Infrastructure.Repository
         public virtual async Task<bool> UpdateRangeAsync(List<T> entities)
         {
             return await Context.Updateable(entities).ExecuteCommandAsync() > 0;
-        }
-
-        /// <summary>
-        /// 根据ID更新指定列
-        /// </summary>
-        public virtual async Task<bool> UpdateColumnsAsync(object id, Expression<Func<T, T>> columns)
-        {
-            return await Context.Updateable<T>().SetColumns(columns).Where($"Id = @id", new { id }).ExecuteCommandAsync() > 0;
         }
 
         #endregion

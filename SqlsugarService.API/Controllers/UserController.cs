@@ -28,6 +28,14 @@ namespace SqlsugarService.API.Controllers
             return await _userService.GetUsers();
         }
         /// <summary>
+        /// 分页获取用户
+        /// </summary>
+        [HttpGet]
+        public async Task<ApiResult<PageResult<List<Users>>>> GetUserspage([FromQuery]Seach? seach)
+        {
+            return await _userService.GetUserspage(seach);
+        }
+        /// <summary>
         /// 添加用户
         /// </summary>
         /// <param name="user"></param>

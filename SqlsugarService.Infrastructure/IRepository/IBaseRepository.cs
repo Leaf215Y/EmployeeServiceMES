@@ -18,73 +18,7 @@ namespace SqlsugarService.Infrastructure.IRepository
         ISugarQueryable<T> AsQueryable();
         #endregion
 
-        #region 批量操作
-        /// <summary>
-        /// 批量插入（高性能模式）
-        /// </summary>
-        /// <param name="entities">实体列表</param>
-        /// <returns>是否成功</returns>
-        Task<bool> BulkInsertAsync(List<T> entities);
-        #endregion
-
-        #region 统计查询
-        /// <summary>
-        /// 获取记录数量
-        /// </summary>
-        /// <param name="whereExpression">查询条件表达式，为null时统计全部</param>
-        /// <returns>记录数量</returns>
-        Task<int> CountAsync(Expression<Func<T, bool>>? whereExpression = null);
-
-        /// <summary>
-        /// 检查是否存在满足条件的记录
-        /// </summary>
-        /// <param name="whereExpression">查询条件表达式</param>
-        /// <returns>是否存在</returns>
-        Task<bool> ExistsAsync(Expression<Func<T, bool>> whereExpression);
-        #endregion
-
-        #region SQL执行
-        /// <summary>
-        /// 执行SQL命令（增删改操作）
-        /// </summary>
-        /// <param name="sql">SQL语句</param>
-        /// <param name="parameters">参数对象</param>
-        /// <returns>影响的行数</returns>
-        Task<int> ExecuteSqlAsync(string sql, object? parameters = null);
-
-        /// <summary>
-        /// 执行存储过程并返回结果
-        /// </summary>
-        /// <param name="procedureName">存储过程名称</param>
-        /// <param name="parameters">参数对象</param>
-        /// <returns>查询结果列表</returns>
-        Task<List<T>> ExecuteStoredProcedureAsync(string procedureName, object? parameters = null);
-
-        /// <summary>
-        /// 执行SQL查询并返回实体列表
-        /// </summary>
-        /// <param name="sql">SQL查询语句</param>
-        /// <param name="parameters">参数对象</param>
-        /// <returns>实体列表</returns>
-        Task<List<T>> SqlQueryAsync(string sql, object? parameters = null);
-        #endregion
-
-        #region 事务操作
-        /// <summary>
-        /// 执行事务操作
-        /// </summary>
-        /// <param name="action">事务内执行的操作</param>
-        /// <returns>是否成功</returns>
-        Task<bool> ExecuteTransactionAsync(Func<Task> action);
-
-        /// <summary>
-        /// 执行事务操作并返回结果
-        /// </summary>
-        /// <typeparam name="TResult">返回结果类型</typeparam>
-        /// <param name="func">事务内执行的函数</param>
-        /// <returns>操作结果</returns>
-        Task<TResult> ExecuteTransactionAsync<TResult>(Func<Task<TResult>> func);
-        #endregion
+       
 
         #region 查询操作
         /// <summary>
@@ -139,13 +73,6 @@ namespace SqlsugarService.Infrastructure.IRepository
         /// <param name="entities">实体列表</param>
         /// <returns>是否成功</returns>
         Task<bool> InsertRangeAsync(List<T> entities);
-
-        /// <summary>
-        /// 插入实体并返回自增ID
-        /// </summary>
-        /// <param name="entity">实体对象</param>
-        /// <returns>新插入记录的ID</returns>
-        Task<int> InsertReturnIdAsync(T entity);
         #endregion
 
         #region 删除操作
@@ -165,13 +92,6 @@ namespace SqlsugarService.Infrastructure.IRepository
         #endregion
 
         #region 更新操作
-        /// <summary>
-        /// 根据条件更新指定列
-        /// </summary>
-        /// <param name="columns">要更新的列表达式</param>
-        /// <param name="whereExpression">更新条件表达式</param>
-        /// <returns>是否成功</returns>
-        Task<bool> UpdateAsync(Expression<Func<T, T>> columns, Expression<Func<T, bool>> whereExpression);
 
         /// <summary>
         /// 更新整个实体
@@ -179,14 +99,6 @@ namespace SqlsugarService.Infrastructure.IRepository
         /// <param name="entity">实体对象</param>
         /// <returns>是否成功</returns>
         Task<bool> UpdateAsync(T entity);
-
-        /// <summary>
-        /// 根据ID更新指定列
-        /// </summary>
-        /// <param name="id">主键ID</param>
-        /// <param name="columns">要更新的列表达式</param>
-        /// <returns>是否成功</returns>
-        Task<bool> UpdateColumnsAsync(object id, Expression<Func<T, T>> columns);
 
         /// <summary>
         /// 批量更新实体

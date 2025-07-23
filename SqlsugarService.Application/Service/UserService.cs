@@ -23,21 +23,22 @@ namespace SqlsugarService.Application.Service
             this.baseRepository = baseRepository;
         }
 
-        public async Task<ApiResult<List<Users>>> GetUsers(Seach? search = null)
+        public async Task<ApiResult<List<Users>>> GetUsers()
         {
             var res=await baseRepository.GetAllAsync();
             
 
             return ApiResult<List<Users>>.Success(res, ResultCode.Success);
         }
-        public async Task<ApiResult<List<Users>>> GetUserspage(Seach? seach)
+        public async Task<ApiResult<PageResult<List<Users>>>> GetUserspage(Seach seach)
         {
             var res = await baseRepository.GetAllAsync();
             var totalCount=res.Count;
-            var totalPage=(int)Math.Ceiling(totalCount / (double)seach.PageSize);
-            res =res.Skip((seach.PageIndex - 1) * seach.PageSize).Take(seach.PageSize).ToList();
+            var totalPage=(int)Math.Ceiling(totalCount*1.0 / seach.PageSize);
+            res =res.OrderBy(x=>x.Id).Skip((seach.PageIndex - 1) * seach.PageSize).Take(seach.PageSize).ToList();
+           
 
-            return ApiResult<List<Users>>.Success(res, ResultCode.Success);
+            return ApiResult<PageResult<List<Users>>>.Success(new PageResult<List<Users>>() { TotalCount=totalCount,TotalPage=totalPage,Data=res}, ResultCode.Success);
         }
         public async Task<ApiResult> AddUser(Users user)
         {

@@ -78,44 +78,120 @@ namespace SqlsugarService.Infrastructure.DbContext
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
             AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
 
-            // 自动建表
-            _db.CodeFirst.InitTables<Users>();
-            _db.CodeFirst.InitTables<BomInfo>();
-            _db.CodeFirst.InitTables<BomItem>();
-            _db.CodeFirst.InitTables<ProcessRouteEntity>();
-            _db.CodeFirst.InitTables<ProcessRouteStep>();
-            _db.CodeFirst.InitTables<ProcessStep>();
-            _db.CodeFirst.InitTables<ProcessStepProduct>();
-            _db.CodeFirst.InitTables<SalesOutboundDetailEntity>();
-            _db.CodeFirst.InitTables<SalesOutboundEntity>();
-            _db.CodeFirst.InitTables<MaterialCategory>();
-            _db.CodeFirst.InitTables<MaterialEntity>();
-            _db.CodeFirst.InitTables<ProcessStepMaterial>();
-            _db.CodeFirst.InitTables<ProductEntity>();
-            _db.CodeFirst.InitTables<ProductionOrder>();
-            _db.CodeFirst.InitTables<ProductionPlan>();
-            _db.CodeFirst.InitTables<WorkOrderTaskEntity>();
-            _db.CodeFirst.InitTables<InspectionItemEntity>();
-            _db.CodeFirst.InitTables<QualityInspectionPlanEntity>();
-            _db.CodeFirst.InitTables<QualityPlanInspectionItemLink>();
-            _db.CodeFirst.InitTables<WorkReportInspectionEntity>();
-            _db.CodeFirst.InitTables<EquipmentEntity>();
-            _db.CodeFirst.InitTables<StationEntity>();
-            _db.CodeFirst.InitTables<ToolCategoryEntity>();
-            _db.CodeFirst.InitTables<ToolEntity>();
-            _db.CodeFirst.InitTables<TeamEntity>();
-            _db.CodeFirst.InitTables<TeamMemberEntity>();
-            _db.CodeFirst.InitTables<InventoryOrderEntity>();
-            _db.CodeFirst.InitTables<TransferOrderEntity>();
-            _db.CodeFirst.InitTables<WarehouseAreaEntity>();
-            _db.CodeFirst.InitTables<WarehouseEntity>();
-            _db.CodeFirst.InitTables<WarehouseLocationEntity>();
+            // 根据配置决定是否自动建表
+            var enableAutoCreateTables = _configuration.GetValue<bool>("Database:EnableAutoCreateTables", false);
+            
+            if (enableAutoCreateTables)
+            {
+                _logger.LogInformation("自动建表功能已启用，开始初始化数据表...");
+                InitializeTables();
+                _logger.LogInformation("数据表初始化完成");
+            }
+            else
+            {
+                _logger.LogInformation("自动建表功能已禁用，跳过表初始化");
+            }
 
 
 
         }
 
         public SqlSugarClient Db => _db;
+
+        /// <summary>
+        /// 初始化所有数据表
+        /// </summary>
+        private void InitializeTables()
+        {
+            var entityTypes = new[]
+            {
+                typeof(Users),
+                typeof(BomInfo),
+                typeof(BomItem),
+                typeof(ProcessRouteEntity),
+                typeof(ProcessRouteStep),
+                typeof(ProcessStep),
+                typeof(ProcessStepProduct),
+                typeof(SalesOutboundDetailEntity),
+                typeof(SalesOutboundEntity),
+                typeof(MaterialCategory),
+                typeof(MaterialEntity),
+                typeof(ProcessStepMaterial),
+                typeof(ProductEntity),
+                typeof(ProductionOrder),
+                typeof(ProductionPlan),
+                typeof(WorkOrderTaskEntity),
+                typeof(InspectionItemEntity),
+                typeof(QualityInspectionPlanEntity),
+                typeof(QualityPlanInspectionItemLink),
+                typeof(WorkReportInspectionEntity),
+                typeof(EquipmentEntity),
+                typeof(StationEntity),
+                typeof(ToolCategoryEntity),
+                typeof(ToolEntity),
+                typeof(TeamEntity),
+                typeof(TeamMemberEntity),
+                typeof(InventoryOrderEntity),
+                typeof(TransferOrderEntity),
+                typeof(WarehouseAreaEntity),
+                typeof(WarehouseEntity),
+                typeof(WarehouseLocationEntity)
+            };
+
+            var createMode = _configuration.GetValue<string>("Database:CreateMode", "IfNotExists");
+            _logger.LogInformation($"表创建模式: {createMode}");
+
+            int createdCount = 0;
+            int existingCount = 0;
+            int skippedCount = 0;
+            
+            foreach (var entityType in entityTypes)
+            {
+                try
+                {
+                    var tableName = _db.EntityMaintenance.GetTableName(entityType);
+                    
+                    switch (createMode.ToLower())
+                    {
+                        case "always":
+                            // 总是创建表（会删除重建）
+                            _db.CodeFirst.InitTables(entityType);
+                            _logger.LogInformation($"表 {tableName} ({entityType.Name}) 已重新创建");
+                            createdCount++;
+                            break;
+                            
+                        case "ifnotexists":
+                        default:
+                            // 仅在表不存在时创建
+                            if (!_db.DbMaintenance.IsAnyTable(tableName))
+                            {
+                                _db.CodeFirst.InitTables(entityType);
+                                _logger.LogInformation($"表 {tableName} ({entityType.Name}) 不存在，已创建");
+                                createdCount++;
+                            }
+                            else
+                            {
+                                _logger.LogDebug($"表 {tableName} ({entityType.Name}) 已存在，跳过创建");
+                                existingCount++;
+                            }
+                            break;
+                            
+                        case "never":
+                            // 从不创建表
+                            _logger.LogDebug($"表创建模式为Never，跳过 {tableName} ({entityType.Name})");
+                            skippedCount++;
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, $"表 {entityType.Name} 处理失败: {ex.Message}");
+                }
+            }
+
+            // 输出统计信息
+            _logger.LogInformation($"表初始化统计 - 创建: {createdCount}, 已存在: {existingCount}, 跳过: {skippedCount}");
+        }
 
         public void Dispose()
         {

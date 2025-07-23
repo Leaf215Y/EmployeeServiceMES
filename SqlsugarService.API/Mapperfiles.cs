@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using SqlsugarService.Application.Dto.SalesDto;
+using SqlsugarService.Domain.InventoryChange;
 using System;
 using System.Collections.Generic;
 using System.Linq;

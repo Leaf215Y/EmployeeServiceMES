@@ -19,6 +19,7 @@ public abstract class BaseEntity
     /// <summary>
     /// 最后更新时间
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
     /// <summary>
@@ -29,6 +30,7 @@ public abstract class BaseEntity
     /// <summary>
     /// 最后更新者ID
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public string? UpdatedBy { get; set; }
 
     /// <summary>
@@ -39,6 +41,7 @@ public abstract class BaseEntity
     /// <summary>
     /// 删除时间
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public DateTime? DeletedAt { get; set; }=null;
 
     /// <summary>

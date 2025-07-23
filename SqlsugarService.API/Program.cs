@@ -5,6 +5,8 @@ using SqlsugarService.Infrastructure.IRepository;
 using SqlsugarService.Infrastructure.Repository;
 using SqlsugarService.Infrastructure.DbContext;
 using SqlsugarService.Application.IService;
+using SqlsugarService.Application.IService.Material;
+using SqlsugarService.Application.Service.Material;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +41,8 @@ builder.Services.AddScoped<ISqlSugarClient>(provider =>
 builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
 builder.Services.AddScoped<IUserService,UserService>();
+// 注册物料服务
+builder.Services.AddScoped<IMaterialService,MaterialService>();
 
 var app = builder.Build();
 

@@ -44,6 +44,9 @@ builder.Services.AddScoped<ISqlSugarClient>(provider =>
 });
 builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
+// 注册数据库初始化服务
+builder.Services.AddScoped<SqlsugarService.Infrastructure.Services.DatabaseInitializationService>();
+
 builder.Services.AddScoped<IUserService,UserService>();
 builder.Services.AddScoped<ISalesService, SalesService>();
 builder.Services.AddAutoMapper(x =>

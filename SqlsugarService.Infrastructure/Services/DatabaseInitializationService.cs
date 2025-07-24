@@ -35,22 +35,87 @@ namespace SqlsugarService.Infrastructure.Services
             {
                 _logger.LogInformation("开始手动初始化数据库表...");
 
-                // 临时修改配置以启用建表
-                var originalConfig = _configuration["Database:EnableAutoCreateTables"];
-                var originalMode = _configuration["Database:CreateMode"];
+                // 直接调用现有DbContext的初始化方法
+                await Task.Run(() =>
+                {
+                    // 模拟InitializeTables方法的逻辑
+                    var entityTypes = new[]
+                    {
+                        typeof(SqlsugarService.Domain.Users),
+                        typeof(SqlsugarService.Domain.BOM.BomInfo),
+                        typeof(SqlsugarService.Domain.BOM.BomItem),
+                        typeof(SqlsugarService.Domain.Craftsmanship.ProcessRouteEntity),
+                        typeof(SqlsugarService.Domain.Craftsmanship.ProcessRouteStep),
+                        typeof(SqlsugarService.Domain.Craftsmanship.ProcessStep),
+                        typeof(SqlsugarService.Domain.Craftsmanship.ProcessStepProduct),
+                        typeof(SqlsugarService.Domain.InventoryChange.Salesorder),
+                        typeof(SqlsugarService.Domain.InventoryChange.SalesOutboundDetailEntity),
+                        typeof(SqlsugarService.Domain.InventoryChange.SalesOutboundEntity),
+                        typeof(SqlsugarService.Domain.Materials.MaterialCategory),
+                        typeof(SqlsugarService.Domain.Materials.MaterialEntity),
+                        typeof(SqlsugarService.Domain.Materials.ProcessStepMaterial),
+                        typeof(SqlsugarService.Domain.Materials.ProductEntity),
+                        typeof(SqlsugarService.Domain.Plan.ProductionOrder),
+                        typeof(SqlsugarService.Domain.Plan.ProductionPlan),
+                        typeof(SqlsugarService.Domain.Plan.WorkOrderTaskEntity),
+                        typeof(SqlsugarService.Domain.QualityInspection.InspectionItemEntity),
+                        typeof(SqlsugarService.Domain.QualityInspection.QualityInspectionPlanEntity),
+                        typeof(SqlsugarService.Domain.QualityInspection.QualityPlanInspectionItemLink),
+                        typeof(SqlsugarService.Domain.QualityInspection.WorkReportInspectionEntity),
+                        typeof(SqlsugarService.Domain.Station.EquipmentEntity),
+                        typeof(SqlsugarService.Domain.Station.StationEntity),
+                        typeof(SqlsugarService.Domain.Station.ToolCategoryEntity),
+                        typeof(SqlsugarService.Domain.Station.ToolEntity),
+                        typeof(SqlsugarService.Domain.Team.TeamEntity),
+                        typeof(SqlsugarService.Domain.Team.TeamMemberEntity),
+                        typeof(SqlsugarService.Domain.Warehouse.InventoryOrderEntity),
+                        typeof(SqlsugarService.Domain.Warehouse.TransferOrderEntity),
+                        typeof(SqlsugarService.Domain.Warehouse.WarehouseAreaEntity),
+                        typeof(SqlsugarService.Domain.Warehouse.WarehouseEntity),
+                        typeof(SqlsugarService.Domain.Warehouse.WarehouseLocationEntity),
 
-                // 设置临时配置
-                _configuration["Database:EnableAutoCreateTables"] = "true";
-                _configuration["Database:CreateMode"] = forceRecreate ? "Always" : "IfNotExists";
+                    };
 
-                // 创建新的DbContext实例来执行初始化
-                using var tempDbContext = new SqlSugarDbContext(_configuration, _logger);
+                    int createdCount = 0;
+                    int existingCount = 0;
 
-                // 恢复原始配置
-                if (originalConfig != null)
-                    _configuration["Database:EnableAutoCreateTables"] = originalConfig;
-                if (originalMode != null)
-                    _configuration["Database:CreateMode"] = originalMode;
+                    foreach (var entityType in entityTypes)
+                    {
+                        try
+                        {
+                            var tableName = _dbContext.Db.EntityMaintenance.GetTableName(entityType);
+
+                            if (forceRecreate)
+                            {
+                                // 强制重建
+                                _dbContext.Db.CodeFirst.InitTables(entityType);
+                                _logger.LogInformation($"表 {tableName} ({entityType.Name}) 已重新创建");
+                                createdCount++;
+                            }
+                            else
+                            {
+                                // 仅在表不存在时创建
+                                if (!_dbContext.Db.DbMaintenance.IsAnyTable(tableName))
+                                {
+                                    _dbContext.Db.CodeFirst.InitTables(entityType);
+                                    _logger.LogInformation($"表 {tableName} ({entityType.Name}) 不存在，已创建");
+                                    createdCount++;
+                                }
+                                else
+                                {
+                                    _logger.LogDebug($"表 {tableName} ({entityType.Name}) 已存在，跳过创建");
+                                    existingCount++;
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            _logger.LogError(ex, $"表 {entityType.Name} 处理失败: {ex.Message}");
+                        }
+                    }
+
+                    _logger.LogInformation($"表初始化统计 - 创建: {createdCount}, 已存在: {existingCount}");
+                });
 
                 _logger.LogInformation("数据库表初始化完成");
                 return true;

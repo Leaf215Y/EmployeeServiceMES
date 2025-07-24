@@ -8,6 +8,9 @@ using SqlsugarService.Domain;
 
 namespace SqlsugarService.API.Controllers
 {
+    /// <summary>
+    /// 用户管理
+    /// </summary>
     [Route("api/[controller]/[action]")]
     [ApiController]
     public class UserController : ControllerBase

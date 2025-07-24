@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 namespace SqlsugarService.Domain.Craftsmanship
 {
     /// <summary>
-    /// 工序组成
+    /// 工序组成(工艺路线-工序关联列表)
     /// </summary>
-    
+
     public class ProcessRouteStep : BaseEntity
     {
         [SugarColumn(IsPrimaryKey = true)]
@@ -21,13 +21,15 @@ namespace SqlsugarService.Domain.Craftsmanship
         /// 工艺路线Id
         /// </summary>
         public Guid ProcessRouteId { get; set; }
-        public ProcessRouteEntity? ProcessRoute { get; set; }
+        //public ProcessRouteEntity? ProcessRoute { get; set; }
 
         /// <summary>
         /// 工序Id
         /// </summary>
         public Guid ProcessStepId { get; set; }
-        public ProcessStep? ProcessStep { get; set; }
+        //public ProcessStep? ProcessStep { get; set; }
+
+        public Guid NextProcessStepId { get; set; }
 
         /// <summary>
         /// 工序顺序号

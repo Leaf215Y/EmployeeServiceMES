@@ -1,15 +1,18 @@
-﻿using System;
+﻿using SqlSugar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SqlsugarService.Application.Dto.SalesDto
+namespace SqlsugarService.Application.DTOs.SalesDto
 {
-    public class insertupdatesalesoutboundDto
+    /// <summary>
+    /// 获取销售单dto
+    /// </summary>
+    public class getsalesorderDto
     {
         public Guid Id { get; set; } = Guid.NewGuid();
-
         /// <summary>
         /// 销售单号
         /// </summary>
@@ -18,7 +21,7 @@ namespace SqlsugarService.Application.Dto.SalesDto
         /// <summary>
         /// 销售单名称
         /// </summary>
-        public string SalesName { get; set; } = string.Empty;
+        public string SalesName { get; set; }
         /// <summary>
         /// 销售人
         /// </summary>
@@ -31,7 +34,7 @@ namespace SqlsugarService.Application.Dto.SalesDto
         /// <summary>
         /// 备注
         /// </summary>
+        [SugarColumn(IsNullable = true)]
         public string? Remarks { get; set; }
-
     }
 }

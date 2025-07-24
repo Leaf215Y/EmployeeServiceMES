@@ -11,6 +11,8 @@ using SqlsugarService.API;
 using Microsoft.Extensions.DependencyInjection;
 using SqlsugarService.Application.IService.Material;
 using SqlsugarService.Application.Service.Material;
+using SqlsugarService.Application.IService.Plan;
+using SqlsugarService.Application.Service.Plan;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +51,9 @@ builder.Services.AddScoped<SqlsugarService.Infrastructure.Services.DatabaseIniti
 
 builder.Services.AddScoped<IUserService,UserService>();
 builder.Services.AddScoped<ISalesService, SalesService>();
+builder.Services.AddScoped<IProductEntityService, ProductEntityService>();
+builder.Services.AddScoped<IProductionPlanService, ProductionPlanService>();
+
 builder.Services.AddAutoMapper(x =>
 {
     x.AddProfile(new Mapperfiles());

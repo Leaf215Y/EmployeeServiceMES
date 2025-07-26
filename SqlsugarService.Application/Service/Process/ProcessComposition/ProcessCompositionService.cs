@@ -173,8 +173,8 @@ namespace SqlsugarService.Application.Service.Process.ProcessComposition
                     IsActive = dto.IsActive,                               // 是否为活动版本
                     VersionDescription = dto.VersionDescription?.Trim(),   // 版本说明
                     PreviousVersionId = dto.PreviousVersionId,             // 上一版本ID
-                    CreatedTime = DateTime.Now,                            // 创建时间设为当前时间
-                    LastUpdatedTime = DateTime.Now,                        // 最后更新时间设为当前时间
+                    //CreatedTime = DateTime.Now,                            // 创建时间设为当前时间
+                    //LastUpdatedTime = DateTime.Now,                        // 最后更新时间设为当前时间
                     CreatedAt = DateTime.Now,                              // 创建时间（另一个字段）
                     CreatedBy = "system"                                   // 创建者（实际项目中应该是当前登录用户）
                 };
@@ -260,7 +260,7 @@ namespace SqlsugarService.Application.Service.Process.ProcessComposition
 
                 // 步骤4：执行分页查询 - 获取当前页的数据
                 var routes = await query
-                    .OrderByDescending(pr => pr.CreatedTime)  // 按创建时间倒序排列（最新的在前面）
+                    .OrderByDescending(pr => pr.CreatedAt)  // 按创建时间倒序排列（最新的在前面）
                     .Skip((pageIndex - 1) * pageSize)        // 跳过前面的记录，Skip相当于SQL的OFFSET
                     .Take(pageSize)                          // 取指定数量的记录，Take相当于SQL的LIMIT
                     .ToListAsync();                          // 执行查询并转换为List
@@ -301,8 +301,8 @@ namespace SqlsugarService.Application.Service.Process.ProcessComposition
                     IsActive = route.IsActive,
                     VersionDescription = route.VersionDescription,
                     PreviousVersionId = route.PreviousVersionId,
-                    CreatedTime = route.CreatedTime,
-                    LastUpdatedTime = route.LastUpdatedTime,
+                    //CreatedTime = route.CreatedTime,
+                    //LastUpdatedTime = route.LastUpdatedTime,
                     // GetValueOrDefault：如果字典中存在该key则返回对应value，否则返回默认值0
                     ProcessStepCount = stepCountDict.GetValueOrDefault(route.Id, 0)
                 }).ToList();
@@ -1507,7 +1507,7 @@ namespace SqlsugarService.Application.Service.Process.ProcessComposition
                     foreach (var item in otherVersions)
                     {
                         item.IsActive = false;
-                        item.LastUpdatedTime = DateTime.Now;
+                        //item.LastUpdatedTime = DateTime.Now;
                         item.UpdatedAt = DateTime.Now;
                         item.UpdatedBy = "system";
                     }

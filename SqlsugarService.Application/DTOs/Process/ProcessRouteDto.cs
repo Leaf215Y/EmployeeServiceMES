@@ -108,15 +108,15 @@ namespace SqlsugarService.Application.DTOs.Process
         /// </summary>
         public Guid? PreviousVersionId { get; set; }
 
-        /// <summary>
-        /// 创建时间
-        /// </summary>
-        public DateTime CreatedTime { get; set; }
+        ///// <summary>
+        ///// 创建时间
+        ///// </summary>
+        //public DateTime CreatedTime { get; set; }
 
-        /// <summary>
-        /// 最后更新时间
-        /// </summary>
-        public DateTime LastUpdatedTime { get; set; }
+        ///// <summary>
+        ///// 最后更新时间
+        ///// </summary>
+        //public DateTime LastUpdatedTime { get; set; }
 
         /// <summary>
         /// 包含的工序数量

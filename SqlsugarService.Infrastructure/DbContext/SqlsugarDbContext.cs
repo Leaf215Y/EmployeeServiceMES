@@ -136,7 +136,7 @@ namespace SqlsugarService.Infrastructure.DbContext
                 typeof(WarehouseAreaEntity),
                 typeof(WarehouseEntity),
                 typeof(WarehouseLocationEntity),
-                typeof(ProcessStepMaterialDetail)
+                typeof(ProcessStepMaterialDetail),
                 typeof(Salesorder),
             };
 

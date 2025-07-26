@@ -18,6 +18,6 @@ namespace SqlsugarService.Application.IService.Material
         
         // 物料管理
         Task<ApiResult> AddMaterial(MaterialDto materialDto);
-        Task<ApiResult<PageResult<List<MaterialEntity>>>> GetMaterialsByCategory(Guid categoryId, int pageIndex, int pageSize);
+        Task<ApiResult<PageResult<List<MaterialSimpleDto>>>> GetMaterialsByCategory(Guid categoryId, int pageIndex, int pageSize);
     }
 }

@@ -105,7 +105,7 @@ namespace SqlsugarService.API.Controllers.BomRelatedController
         /// <param name="pageSize">每页数量</param>
         /// <returns>分页物料列表</returns>
         [HttpGet]
-        public async Task<ApiResult<PageResult<List<MaterialEntity>>>> GetMaterialsByCategory(
+        public async Task<ApiResult<PageResult<List<MaterialSimpleDto>>>> GetMaterialsByCategory(
             [FromQuery] Guid categoryId,
             [FromQuery] int pageIndex = 1,
             [FromQuery] int pageSize = 10)
@@ -116,7 +116,7 @@ namespace SqlsugarService.API.Controllers.BomRelatedController
             }
             catch (Exception ex)
             {
-                return ApiResult<PageResult<List<MaterialEntity>>>.Fail(
+                return ApiResult<PageResult<List<MaterialSimpleDto>>>.Fail(
                     $"获取物料列表失败: {ex.Message}", 
                     ResultCode.Error);
             }

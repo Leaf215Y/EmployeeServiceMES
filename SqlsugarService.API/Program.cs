@@ -11,6 +11,8 @@ using SqlsugarService.API;
 using Microsoft.Extensions.DependencyInjection;
 using SqlsugarService.Application.IService.Material;
 using SqlsugarService.Application.Service.Material;
+using SqlsugarService.Application.IService.Process.ProcessComposition;
+using SqlsugarService.Application.Service.Process.ProcessComposition;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +37,9 @@ builder.Services.AddSwaggerGen(c =>
     {
         c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
     }
+    
+    // 确保包含所有控制器
+    c.DocInclusionPredicate((name, api) => true);
 });
 builder.Services.AddScoped<SqlSugarDbContext>();
 // 关键：注册ISqlSugarClient，从SqlSugarDbContext中获取实例
@@ -55,6 +60,7 @@ builder.Services.AddAutoMapper(x =>
 });
 // 注册物料服务
 builder.Services.AddScoped<IMaterialService,MaterialService>();
+builder.Services.AddScoped<IProcessCompositionService, ProcessCompositionService>();
 
 var app = builder.Build();
 

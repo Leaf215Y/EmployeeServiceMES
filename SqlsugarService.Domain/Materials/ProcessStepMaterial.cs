@@ -21,12 +21,14 @@ namespace SqlsugarService.Domain.Materials
         /// 工序Id
         /// </summary>
         public Guid ProcessStepId { get; set; }
+        [SqlSugar.SugarColumn(IsIgnore = true)]
         public ProcessStep? ProcessStep { get; set; }
 
         /// <summary>
         /// 物料Id
         /// </summary>
         public Guid MaterialId { get; set; }
+        [SqlSugar.SugarColumn(IsIgnore = true)]
         public MaterialEntity? Material { get; set; }
     }
 }

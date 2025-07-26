@@ -52,6 +52,8 @@ namespace SqlsugarService.Domain.Materials
         /// 物料分类Id
         /// </summary>
         public Guid? MaterialCategoryId { get; set; }
+
+        [SqlSugar.SugarColumn(IsIgnore = true)]
         public MaterialCategory? MaterialCategory { get; set; }
 
         /// <summary>
@@ -62,6 +64,7 @@ namespace SqlsugarService.Domain.Materials
         /// <summary>
         /// 有效日期
         /// </summary>
+        [SugarColumn(IsNullable = true)]
         public DateTime? EffectiveDate { get; set; }
 
         /// <summary>

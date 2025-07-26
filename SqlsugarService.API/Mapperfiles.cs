@@ -1,4 +1,9 @@
 ﻿using AutoMapper;
+using SqlsugarService.Application.DTOs.PlanDto;
+using SqlsugarService.Application.DTOs.SalesDto;
+using SqlsugarService.Domain.InventoryChange;
+using SqlsugarService.Domain.Materials;
+using SqlsugarService.Domain.Plan;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +17,20 @@ namespace SqlsugarService.API
     /// </summary>
     public class Mapperfiles:Profile
     {
+        public Mapperfiles()
+        {
+            //销售订单新增修改
+            CreateMap<insertupdatesalesorderDto, Salesorder>().ReverseMap();
+            //销售订单列表
+            CreateMap<getsalesorderDto, Salesorder>().ReverseMap();
+            //产品列表
+            CreateMap<GetProductDto, ProductEntity>().ReverseMap();
+            //产品新增
+            CreateMap<InsertupdateproductentityDto, ProductEntity>().ReverseMap();
+            //生产计划 
+            CreateMap<InsertupdateproductionplanDto, ProductionPlan>().ReverseMap();
+            CreateMap<GetproductionplanDto, ProductionPlan>().ReverseMap();
 
+        }
     }
 }

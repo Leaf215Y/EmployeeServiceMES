@@ -48,6 +48,7 @@ namespace SqlsugarService.Infrastructure.Services
                         typeof(SqlsugarService.Domain.Craftsmanship.ProcessRouteStep),
                         typeof(SqlsugarService.Domain.Craftsmanship.ProcessStep),
                         typeof(SqlsugarService.Domain.Craftsmanship.ProcessStepProduct),
+                        typeof(SqlsugarService.Domain.InventoryChange.Salesorder),
                         typeof(SqlsugarService.Domain.InventoryChange.SalesOutboundDetailEntity),
                         typeof(SqlsugarService.Domain.InventoryChange.SalesOutboundEntity),
                         typeof(SqlsugarService.Domain.Materials.MaterialCategory),
@@ -71,7 +72,8 @@ namespace SqlsugarService.Infrastructure.Services
                         typeof(SqlsugarService.Domain.Warehouse.TransferOrderEntity),
                         typeof(SqlsugarService.Domain.Warehouse.WarehouseAreaEntity),
                         typeof(SqlsugarService.Domain.Warehouse.WarehouseEntity),
-                        typeof(SqlsugarService.Domain.Warehouse.WarehouseLocationEntity)
+                        typeof(SqlsugarService.Domain.Warehouse.WarehouseLocationEntity),
+
                     };
 
                     int createdCount = 0;
@@ -82,7 +84,7 @@ namespace SqlsugarService.Infrastructure.Services
                         try
                         {
                             var tableName = _dbContext.Db.EntityMaintenance.GetTableName(entityType);
-                            
+
                             if (forceRecreate)
                             {
                                 // 强制重建

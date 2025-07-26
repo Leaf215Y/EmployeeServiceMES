@@ -41,6 +41,7 @@ namespace SqlsugarService.Domain.Materials
         /// <summary>
         /// 产品类型
         /// </summary>
+        [SqlSugar.SugarColumn(IsIgnore = true)]
         public MaterialTypeEnum? MaterialType { get; set; }
 
         /// <summary>
@@ -52,6 +53,8 @@ namespace SqlsugarService.Domain.Materials
         /// 产品分类Id
         /// </summary>
         public Guid? MaterialCategoryId { get; set; }
+
+        [SqlSugar.SugarColumn(IsIgnore = true)]
         public MaterialCategory? MaterialCategory { get; set; }
 
         /// <summary>
@@ -102,7 +105,7 @@ namespace SqlsugarService.Domain.Materials
         /// <summary>
         /// 产品图片
         /// </summary>
-        public string? MaterialImage { get; set; }
+        public string? MaterialImage { get; set; } 
 
         /// <summary>
         /// 附件
@@ -113,16 +116,19 @@ namespace SqlsugarService.Domain.Materials
         /// <summary>
         /// BOM明细列表
         /// </summary>
+        [SugarColumn(Length = 500)]
         public ICollection<BomItem> BomItems { get; set; } = new List<BomItem>();
 
         /// <summary>
         /// 工序-产品关联列表
         /// </summary>
+        [SugarColumn(Length = 500)]
         public ICollection<ProcessStepMaterial> ProcessStepMaterials { get; set; } = new List<ProcessStepMaterial>();
 
         /// <summary>
         /// 工艺路线-产品关联列表
         /// </summary>
+        [SugarColumn(Length = 500)]
         public ICollection<ProcessStepProduct> ProcessStepProducts { get; set; } = new List<ProcessStepProduct>();
     }
 }

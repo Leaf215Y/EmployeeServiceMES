@@ -77,7 +77,8 @@ namespace SqlsugarService.Domain.InventoryChange
         /// <summary>
         /// 仓库ID
         /// </summary>
-        public Guid? WarehouseId { get; set; } = null;
+        [SugarColumn(IsNullable = true)]
+        public Guid? WarehouseId { get; set; }
 
         /// <summary>
         /// 仓库名称

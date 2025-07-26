@@ -35,7 +35,7 @@ namespace SqlsugarService.Domain.Plan
         /// <summary>
         /// 关联的BOM对象（导航属性）
         /// </summary>
-        public BomInfo Bom { get; set; }
+        //public BomInfo Bom { get; set; }
 
         /// <summary>
         /// 来源类型
@@ -96,20 +96,13 @@ namespace SqlsugarService.Domain.Plan
         /// 备注
         /// </summary>
         public string? Remark { get; set; }
-
+        /// <summary>
+        /// 状态 未分解0 已分解1 已完成2 已关闭3 已撤回4 进行中5
+        /// </summary> 
+        public int Status { get; set; }
         /// <summary>
         /// 附件
         /// </summary>
         public string? Attachment { get; set; }
-
-        /// <summary>
-        /// 创建人
-        /// </summary>
-        public string CreatedBy { get; set; }
-
-        /// <summary>
-        /// 创建时间
-        /// </summary>
-        public DateTime CreatedTime { get; set; }
     }
 }

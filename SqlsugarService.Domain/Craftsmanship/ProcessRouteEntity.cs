@@ -61,8 +61,8 @@ namespace SqlsugarService.Domain.Craftsmanship
         /// <summary>
         /// 上一版本工艺路线Id
         /// </summary>
-        public Guid? PreviousVersionId { get; set; }
-        public ProcessRouteEntity? PreviousVersion { get; set; }
+       public Guid? PreviousVersionId { get; set; }
+       // public ProcessRouteEntity? PreviousVersion { get; set; }
 
         /// <summary>
         /// 工序ID列表（逗号分隔）
@@ -72,12 +72,12 @@ namespace SqlsugarService.Domain.Craftsmanship
         /// <summary>
         /// 创建时间
         /// </summary>
-        public DateTime CreatedTime { get; set; } = DateTime.Now;
+        //public DateTime CreatedTime { get; set; } = DateTime.Now;
 
         /// <summary>
         /// 最后更新时间
         /// </summary>
-        public DateTime LastUpdatedTime { get; set; } = DateTime.Now;
+        //public DateTime LastUpdatedTime { get; set; } = DateTime.Now;
 
         #endregion
 
@@ -85,12 +85,12 @@ namespace SqlsugarService.Domain.Craftsmanship
         /// <summary>
         /// 工艺路线-工序关联列表
         /// </summary>
-        public ICollection<ProcessRouteStep> ProcessRouteSteps { get; set; } = new List<ProcessRouteStep>();
+       // public ICollection<ProcessRouteStep> ProcessRouteSteps { get; set; } = new List<ProcessRouteStep>();
 
         /// <summary>
         /// 工艺路线-产品关联列表
         /// </summary>
-        public ICollection<ProcessStepProduct> ProcessStepProducts { get; set; } = new List<ProcessStepProduct>();
+        //public ICollection<ProcessStepProduct> ProcessStepProducts { get; set; } = new List<ProcessStepProduct>();
     }
 
     /// <summary>

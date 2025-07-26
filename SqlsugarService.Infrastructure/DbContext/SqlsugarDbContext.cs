@@ -137,6 +137,7 @@ namespace SqlsugarService.Infrastructure.DbContext
                 typeof(WarehouseEntity),
                 typeof(WarehouseLocationEntity),
                 typeof(ProcessStepMaterialDetail)
+                typeof(Salesorder),
             };
 
             var createMode = _configuration.GetValue<string>("Database:CreateMode", "IfNotExists");

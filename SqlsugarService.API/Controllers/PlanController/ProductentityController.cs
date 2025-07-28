@@ -4,7 +4,7 @@ using SqlsugarService.Application.DTOs.PlanDto;
 using SqlsugarService.Application.IService.Plan;
 using SqlsugarService.Application.Until;
 
-namespace SqlsugarService.API.Controllers
+namespace SqlsugarService.API.Controllers.PlanController
 {
     /// <summary>
     /// 产品管理

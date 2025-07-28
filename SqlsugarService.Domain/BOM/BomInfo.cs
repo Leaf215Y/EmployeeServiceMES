@@ -71,27 +71,32 @@ namespace SqlsugarService.Domain.BOM
         /// <summary>
         /// 创建时间
         /// </summary>
+        [SqlSugar.SugarColumn(IsNullable = true)]
         public DateTime CreatedTime { get; set; }
 
         /// <summary>
         /// 最后更新时间
         /// </summary>
+        [SqlSugar.SugarColumn(IsNullable = true)]
         public DateTime LastUpdatedTime { get; set; }
 
         /// <summary>
         /// 工艺路线Id（指定本BOM采用的工艺路线）
         /// </summary>
+        [SqlSugar.SugarColumn(IsNullable = true)]
         public Guid ProcessRouteId { get; set; }
 
         /// <summary>
         /// 工艺路线对象（导航属性）
         /// </summary>
+        [SugarColumn(IsNullable = true)]
         public ProcessRouteEntity ProcessRoute { get; set; }
 
         // 导航属性
         /// <summary>
         /// BOM明细列表
         /// </summary>
+        [SqlSugar.SugarColumn(IsNullable = true)]
         public ICollection<BomItem> BomItems { get; set; } = new List<BomItem>();
     }
 }

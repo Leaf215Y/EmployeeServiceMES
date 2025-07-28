@@ -53,7 +53,7 @@ namespace SqlsugarService.API.Controllers.BomRelatedController
         /// <param name="pageSize">每页大小</param>
         /// <returns>分页的BOM列表</returns>
         [HttpGet("paged")]
-        public async Task<ApiResult<PageResult<List<BomListDto>>>> GetBomPaged([FromQuery] string productName, [FromQuery] string bomNumber, [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 20)
+        public async Task<ApiResult<PageResult<List<BomListDto>>>> GetBomPaged([FromQuery] string? productName, [FromQuery] string? bomNumber, [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 20)
         {
             try
             {

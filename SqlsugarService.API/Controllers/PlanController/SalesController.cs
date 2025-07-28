@@ -5,7 +5,7 @@ using SqlsugarService.Application.IService.Sales;
 using SqlsugarService.Application.Until;
 using SqlsugarService.Domain.InventoryChange;
 
-namespace SqlsugarService.API.Controllers
+namespace SqlsugarService.API.Controllers.PlanController
 {
     /// <summary>
     /// 销售出库单

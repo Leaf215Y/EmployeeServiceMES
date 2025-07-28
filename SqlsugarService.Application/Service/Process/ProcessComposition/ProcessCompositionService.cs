@@ -150,15 +150,15 @@ namespace SqlsugarService.Application.Service.Process.ProcessComposition
 
                 // 步骤3：版本管理验证 - 如果指定了上一版本ID，需要验证该版本是否存在
                 // HasValue检查可空类型是否有值，Value获取可空类型的实际值
-                if (dto.PreviousVersionId.HasValue && dto.PreviousVersionId.Value != Guid.Empty)
-                {
-                    // 通过Repository查询上一版本是否存在
-                    var previousVersion = await _processRouteRepository.GetByIdAsync(dto.PreviousVersionId.Value);
-                    if (previousVersion == null) // 如果上一版本不存在
-                    {
-                        return ApiResult.Fail("指定的上一版本工艺路线不存在", ResultCode.NotFound);
-                    }
-                }
+                //if (dto.PreviousVersionId.HasValue && dto.PreviousVersionId.Value != Guid.Empty)
+                //{
+                //    // 通过Repository查询上一版本是否存在
+                //    var previousVersion = await _processRouteRepository.GetByIdAsync(dto.PreviousVersionId.Value);
+                //    if (previousVersion == null) // 如果上一版本不存在
+                //    {
+                //        return ApiResult.Fail("指定的上一版本工艺路线不存在", ResultCode.NotFound);
+                //    }
+                //}
 
                 // 步骤4：创建工艺路线实体对象 - 将DTO转换为数据库实体
                 // 实体对象包含了数据库表的所有字段

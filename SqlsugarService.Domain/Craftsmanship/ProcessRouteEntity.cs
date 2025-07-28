@@ -61,6 +61,7 @@ namespace SqlsugarService.Domain.Craftsmanship
         /// <summary>
         /// 上一版本工艺路线Id
         /// </summary>
+        [SugarColumn(IsNullable = true)]
        public Guid? PreviousVersionId { get; set; }
        // public ProcessRouteEntity? PreviousVersion { get; set; }
 

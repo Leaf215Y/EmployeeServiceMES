@@ -15,6 +15,8 @@ using SqlsugarService.Application.IService.Process.ProcessComposition;
 using SqlsugarService.Application.Service.Process.ProcessComposition;
 using SqlsugarService.Application.IService.Plan;
 using SqlsugarService.Application.Service.Plan;
+using SqlsugarService.Application.IService.Process.BomManagement;
+using SqlsugarService.Application.Service.Process.BomManagement;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +60,8 @@ builder.Services.AddScoped<IUserService,UserService>();
 builder.Services.AddScoped<ISalesService, SalesService>();
 builder.Services.AddScoped<IProductEntityService, ProductEntityService>();
 builder.Services.AddScoped<IProductionPlanService, ProductionPlanService>();
+builder.Services.AddScoped<IBomService, BomService>();
+
 
 builder.Services.AddAutoMapper(x =>
 {

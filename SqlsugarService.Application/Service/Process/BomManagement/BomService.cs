@@ -257,14 +257,14 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                     .Skip((pageIndex - 1) * pageSize)
                     .Take(pageSize)
                     .ToListAsync();
-
+                   
                 // 获取工艺路线信息和明细数量
                 var bomIds = boms.Select(b => b.Id).ToList();
                 var processRouteIds = boms.Select(b => b.ProcessRouteId).ToList();
 
                 var processRoutes = await _dbContext.Db.Queryable<ProcessRouteEntity>()
                     .Where(pr => processRouteIds.Contains(pr.Id))
-                    .ToListAsync();
+                    .ToListAsync(); 
 
                 var itemCounts = await _dbContext.Db.Queryable<BomItem>()
                     .Where(bi => bomIds.Contains(bi.BomId))
@@ -619,10 +619,10 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                 return ApiResult.Fail("产品名称不能为空", ResultCode.ValidationError);
             }
 
-            if (dto.ProductId <= 0)
-            {
-                return ApiResult.Fail("产品ID必须大于0", ResultCode.ValidationError);
-            }
+            //if (dto.ProductId <= 0)
+            //{
+            //    return ApiResult.Fail("产品ID必须大于0", ResultCode.ValidationError);
+            //}
 
             if (dto.DailyOutput <= 0)
             {

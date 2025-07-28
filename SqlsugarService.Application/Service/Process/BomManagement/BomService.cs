@@ -619,9 +619,9 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                 return ApiResult.Fail("产品名称不能为空", ResultCode.ValidationError);
             }
 
-            if (dto.ProductId <= 0)
+            if (dto.ProductId != Guid.Empty)
             {
-                return ApiResult.Fail("产品ID必须大于0", ResultCode.ValidationError);
+                return ApiResult.Fail("产品ID不能为空", ResultCode.ValidationError);
             }
 
             if (dto.DailyOutput <= 0)

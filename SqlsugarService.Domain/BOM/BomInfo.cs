@@ -41,7 +41,7 @@ namespace SqlsugarService.Domain.BOM
         /// <summary>
         /// 产品Id
         /// </summary>
-        public decimal ProductId { get; set; }
+        public Guid ProductId { get; set; }
 
         /// <summary>
         /// 产品名称

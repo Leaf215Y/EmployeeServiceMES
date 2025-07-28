@@ -38,8 +38,7 @@ namespace SqlsugarService.Application.DTOs.Process
         /// 产品Id（必填）
         /// </summary>
         [Required(ErrorMessage = "产品ID不能为空")]
-        [Range(1, double.MaxValue, ErrorMessage = "产品ID必须大于0")]
-        public decimal ProductId { get; set; }
+        public Guid ProductId { get; set; }
 
         /// <summary>
         /// 产品名称（必填）
@@ -166,7 +165,7 @@ namespace SqlsugarService.Application.DTOs.Process
         /// <summary>
         /// 产品Id
         /// </summary>
-        public decimal ProductId { get; set; }
+        public Guid ProductId { get; set; }
 
         /// <summary>
         /// 产品名称

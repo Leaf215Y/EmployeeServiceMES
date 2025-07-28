@@ -41,31 +41,41 @@ namespace SqlsugarService.Domain.BOM
         /// <summary>
         /// 产品Id
         /// </summary>
+       [SqlSugar.SugarColumn(IsNullable = true)]
         public Guid ProductId { get; set; }
 
         /// <summary>
         /// 产品名称
         /// </summary>
+       [SqlSugar.SugarColumn(IsNullable = true)]
+
         public string ProductName { get; set; }
 
         /// <summary>
         /// 颜色代码/规格型号
         /// </summary>
+       [SqlSugar.SugarColumn(IsNullable = true)]
+
         public string? ColorCode { get; set; }
 
         /// <summary>
         /// 单位
         /// </summary>
+       [SqlSugar.SugarColumn(IsNullable = true)]
+
         public string? Unit { get; set; }
 
         /// <summary>
         /// 日产量
         /// </summary>
+       [SqlSugar.SugarColumn(IsNullable = true)]
+
         public decimal DailyOutput { get; set; }
 
         /// <summary>
         /// 备注
         /// </summary>
+       [SqlSugar.SugarColumn(IsNullable = true)]
         public string? Remark { get; set; }
 
         /// <summary>
@@ -89,14 +99,14 @@ namespace SqlsugarService.Domain.BOM
         /// <summary>
         /// 工艺路线对象（导航属性）
         /// </summary>
-        [SugarColumn(IsNullable = true)]
+        [SugarColumn(IsNullable = true, Length = 500)]
         public ProcessRouteEntity ProcessRoute { get; set; }
 
         // 导航属性
         /// <summary>
         /// BOM明细列表
         /// </summary>
-        [SqlSugar.SugarColumn(IsNullable = true)]
+        [SugarColumn(IsNullable = true, Length = 500)]
         public ICollection<BomItem> BomItems { get; set; } = new List<BomItem>();
     }
 }

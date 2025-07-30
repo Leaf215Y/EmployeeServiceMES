@@ -281,46 +281,52 @@ namespace SqlsugarService.Application.Service.Plan
         /// </summary>
         /// <param name="bomId">BOM ID</param>
         /// <returns>树形结构的下拉列表</returns>
-        public async Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdownByBomId(Guid bomId)
+        public async Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId)
         {
             try
             {
-                BomInfo SingleBom = await _db.Queryable<BomInfo>()
+                // 1. 查询BOM基本信息
+                var bomInfo = await _db.Queryable<BomInfo>()
                     .Where(b => b.Id == bomId)
                     .FirstAsync();
 
-                if(SingleBom == null)
-                    return ApiResult<List<TreeNodeDto>>.Fail("未找到指定的BOM信息", ResultCode.Error);
+                if (bomInfo == null)
+                    return ApiResult<List<BomTreeDto>>.Fail("未找到指定的BOM信息", ResultCode.Error);
 
-                Guid ProcessRouteId = SingleBom.ProcessRouteId;
+                // 2. 查询BOM关联的工艺路线
+                var processRoute = await _db.Queryable<ProcessRouteEntity>()
+                    .Where(pr => pr.Id == bomInfo.ProcessRouteId)
+                    .FirstAsync();
 
-                List<ProcessRouteEntity> ProcessRouteInfos = await _db.Queryable<ProcessRouteEntity>()
-                    .Where(p => p.Id == ProcessRouteId).ToListAsync();
+                if (processRoute == null)
+                    return ApiResult<List<BomTreeDto>>.Fail("未找到BOM关联的工艺路线", ResultCode.Error);
 
-                var query = await _db.Queryable<ProcessStep>()
+                // 3. 查询工艺路线中的工序（按顺序）
+                var processStepsQuery = await _db.Queryable<ProcessStep>()
                     .LeftJoin<ProcessRouteStep>((ps, prs) => ps.Id == prs.ProcessStepId)
-                    
-                    .ToListAsync();
-                    
-                foreach(var item in query)
-                {
-                    if(item.SubBomId == Guid.Empty || item.SubBomId == null)
+                    .Where((ps, prs) => prs.ProcessRouteId == processRoute.Id)
+                    .OrderBy((ps, prs) => prs.StepOrder)
+                    .Select((ps, prs) => new
                     {
-                        await GetBomTreeDropdownByBomId(item.SubBomId);
-                    }
-                }
+                        ps.Id,
+                        ps.ProcessStepName,
+                        ps.ProcessStepNumber,
+                        ps.SubBomId,
+                        prs.StepOrder
+                    })
+                    .ToListAsync();
 
+                // 转换为dynamic列表
+                var processSteps = processStepsQuery.Cast<dynamic>().ToList();
 
-                List<BomItem> bomItemsWithNav = new List<BomItem>();
+                // 4. 构建基于工艺路线和工序的BOM树
+                var tree = await BuildBomTreeFromProcessSteps(bomInfo, processSteps);
 
-                var tree = BuildOptimizedTree(bomItemsWithNav, null, 1);
-
-                return ApiResult<List<TreeNodeDto>>.Success(tree, ResultCode.Success);
+                return ApiResult<List<BomTreeDto>>.Success(tree, ResultCode.Success);
             }
             catch (Exception ex)
             {
-                // 记录详细的错误信息
-                return ApiResult<List<TreeNodeDto>>.Fail($"获取BOM树形下拉失败：{ex.Message}\n堆栈跟踪：{ex.StackTrace}", ResultCode.Error);
+                return ApiResult<List<BomTreeDto>>.Fail($"获取BOM树形结构失败：{ex.Message}", ResultCode.Error);
             }
         }
 
@@ -511,5 +517,241 @@ namespace SqlsugarService.Application.Service.Plan
             // 兜底显示
             return $"BOM项目 {bomItem.Id}";
         }
+
+
+        /// <summary>
+        /// 构建基于工艺路线和工序的BOM树
+        /// </summary>
+        /// <param name="bomInfo">BOM信息</param>
+        /// <param name="processSteps">工序列表</param>
+        /// <returns>树形结构</returns>
+        private async Task<List<TreeNodeDto>> BuildProcessBasedBomTree(BomInfo bomInfo, dynamic processSteps)
+        {
+            var tree = new List<TreeNodeDto>();
+            var sequence = 1;
+
+            // 添加BOM根节点
+            var bomRootNode = new TreeNodeDto
+            {
+                Id = bomInfo.Id,
+                Sequence = sequence++,
+                Name = $"{bomInfo.ProductName} ({bomInfo.BomNumber})",
+                NodeType = "BOM",
+                ProductName = bomInfo.ProductName,
+                ProductNumber = bomInfo.BomNumber,
+                BomNumber = bomInfo.BomNumber,
+                BomVersion = bomInfo.Version,
+                Children = new List<TreeNodeDto>()
+            };
+
+            // 为每个工序创建节点
+            foreach (var processStep in processSteps)
+            {
+                var processNode = new TreeNodeDto
+                {
+                    Id = processStep.Id,
+                    Sequence = sequence++,
+                    Name = $"工序: {processStep.ProcessStepName} ({processStep.ProcessStepNumber})",
+                    NodeType = "工序",
+                    Children = new List<TreeNodeDto>()
+                };
+
+                // 如果工序有子BOM，递归添加子BOM的内容
+                if (processStep.SubBomId != null && processStep.SubBomId != Guid.Empty)
+                {
+                    var subBomTree = await GetBomTreeDropdownByBomId(processStep.SubBomId);
+                    if (subBomTree.IsSuc && subBomTree.Data != null)
+                    {
+                        processNode.Children.AddRange(subBomTree.Data);
+                    }
+                    continue;
+                }
+
+                // 查询该工序相关的BOM项目
+                var bomItems = await bomItemBase.AsQueryable()
+                    .Where(bi => bi.BomId == bomInfo.Id)
+                    .ToListAsync();
+
+                // 添加BOM项目到工序节点
+                foreach (var bomItem in bomItems)
+                {
+                    var bomItemNode = new TreeNodeDto
+                    {
+                        Id = bomItem.Id,
+                        Sequence = sequence++,
+                        Name = $"BOM项目 {bomItem.Id}",
+                        NodeType = "BOM项目",
+                        Quantity = bomItem.Quantity,
+                        Unit = bomItem.Unit,
+                        Children = new List<TreeNodeDto>()
+                    };
+                    processNode.Children.Add(bomItemNode);
+                }
+
+                bomRootNode.Children.Add(processNode);
+            }
+
+            tree.Add(bomRootNode);
+            return tree;
+        }
+
+        /// <summary>
+        /// 构建简单的BOM树形结构
+        /// </summary>
+        /// <param name="bomItems">BOM项目列表</param>
+        /// <param name="parentId">父节点ID</param>
+        /// <returns>树形结构</returns>
+        private List<TreeNodeDto> BuildBomTree(List<BomItem> bomItems, Guid? parentId)
+        {
+            return bomItems
+                .Where(item => item.BomId == parentId)
+                .Select(item => new TreeNodeDto
+                {
+                    Id = item.Id,
+                    Name = $"BOM项目 {item.Id}",
+                    NodeType = "BOM项目",
+                    Quantity = item.Quantity,
+                    Unit = item.Unit,
+                    Children = BuildBomTree(bomItems, item.Id)
+                })
+                .ToList();
+        }
+
+        /// <summary>
+        /// 构建基于工艺路线和工序的BOM树
+        /// </summary>
+        /// <param name="bomInfo">BOM信息</param>
+        /// <param name="processSteps">工序列表</param>
+        /// <returns>树形结构</returns>
+        private async Task<List<BomTreeDto>> BuildProcessBasedBomTree(BomInfo bomInfo, List<dynamic> processSteps)
+        {
+            var tree = new List<BomTreeDto>();
+            var sequence = 1;
+
+            foreach (var processStep in processSteps)
+            {
+                var node = new BomTreeDto
+                {
+                    Sequence = sequence++,
+                    ProductName = processStep.ProcessStepName,
+                    ProductNumber = processStep.ProcessStepNumber,
+                    Specification = "工序",
+                    Unit = "个",
+                    BomNumber = bomInfo.BomNumber,
+                    BomVersion = bomInfo.Version ?? "1.0",
+                    UsageQuantity = 1,
+                    UsageRatio = "100%",
+                    IsExpandable = processStep.SubBomId != null && processStep.SubBomId != Guid.Empty,
+                    Children = new List<BomTreeDto>()
+                };
+
+                // 如果工序有子BOM，递归添加子BOM的内容
+                if (node.IsExpandable)
+                {
+                    var subBomChildren = await GetSubBomTreeNodes(processStep.SubBomId);
+                    node.Children.AddRange(subBomChildren);
+                }
+
+                tree.Add(node);
+            }
+
+            return tree;
+        }
+
+        /// <summary>
+        /// 获取子BOM的树形节点（新的工具方法）
+        /// </summary>
+        /// <param name="subBomId">子BOM ID</param>
+        /// <returns>子BOM的树形节点列表</returns>
+        private async Task<List<BomTreeDto>> GetSubBomTreeNodes(Guid subBomId)
+        {
+            try
+            {
+                // 查询子BOM信息
+                var subBomInfo = await _db.Queryable<BomInfo>()
+                    .Where(b => b.Id == subBomId)
+                    .FirstAsync();
+
+                if (subBomInfo == null)
+                    return new List<BomTreeDto>();
+
+                // 查询子BOM的工艺路线
+                var subProcessRoute = await _db.Queryable<ProcessRouteEntity>()
+                    .Where(pr => pr.Id == subBomInfo.ProcessRouteId)
+                    .FirstAsync();
+
+                if (subProcessRoute == null)
+                    return new List<BomTreeDto>();
+
+                // 查询子BOM的工序
+                var subProcessStepsQuery = await _db.Queryable<ProcessStep>()
+                    .LeftJoin<ProcessRouteStep>((ps, prs) => ps.Id == prs.ProcessStepId)
+                    .Where((ps, prs) => prs.ProcessRouteId == subProcessRoute.Id)
+                    .OrderBy((ps, prs) => prs.StepOrder)
+                    .Select((ps, prs) => new
+                    {
+                        ps.Id,
+                        ps.ProcessStepName,
+                        ps.ProcessStepNumber,
+                        ps.SubBomId,
+                        prs.StepOrder
+                    })
+                    .ToListAsync();
+
+                // 转换为dynamic列表
+                var subProcessSteps = subProcessStepsQuery.Cast<dynamic>().ToList();
+
+                // 递归构建子BOM的树形结构
+                return await BuildBomTreeFromProcessSteps(subBomInfo, subProcessSteps);
+            }
+            catch (Exception)
+            {
+                return new List<BomTreeDto>();
+            }
+        }
+
+
+        /// <summary>
+        /// 从工序步骤构建BOM树形结构（新的工具方法）
+        /// </summary>
+        /// <param name="bomInfo">BOM信息</param>
+        /// <param name="processSteps">工序步骤列表</param>
+        /// <returns>树形结构</returns>
+        private async Task<List<BomTreeDto>> BuildBomTreeFromProcessSteps(BomInfo bomInfo, List<dynamic> processSteps)
+        {
+            var tree = new List<BomTreeDto>();
+            var sequence = 1;
+
+            foreach (var processStep in processSteps)
+            {
+                var node = new BomTreeDto
+                {
+                    Sequence = sequence++,
+                    ProductName = processStep.ProcessStepName,
+                    ProductNumber = processStep.ProcessStepNumber,
+                    Specification = "工序",
+                    Unit = "个",
+                    BomNumber = bomInfo.BomNumber,
+                    BomVersion = bomInfo.Version ?? "1.0",
+                    UsageQuantity = 1,
+                    UsageRatio = "100%",
+                    IsExpandable = processStep.SubBomId != null && processStep.SubBomId != Guid.Empty,
+                    Children = new List<BomTreeDto>()
+                };
+
+                // 如果工序有子BOM，递归添加子BOM的内容
+                if (node.IsExpandable)
+                {
+                    var subBomChildren = await GetSubBomTreeNodes(processStep.SubBomId);
+                    node.Children.AddRange(subBomChildren);
+                }
+
+                tree.Add(node);
+            }
+
+            return tree;
+        }
     }
 }
+                
+  

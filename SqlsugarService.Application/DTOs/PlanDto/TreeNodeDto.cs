@@ -98,7 +98,7 @@ namespace SqlsugarService.Application.DTOs.PlanDto
         /// <summary>
         /// 父节点ID
         /// </summary>
-        public Guid? ParentId { get; set; }
+        public string? ParentId { get; set; }
 
         /// <summary>
         /// 子节点列表

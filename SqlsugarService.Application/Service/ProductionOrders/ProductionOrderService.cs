@@ -82,5 +82,25 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                 return ApiResult<PageResult<List<GetProductionOrderDto>>>.Fail($"获取生产工单列表失败：{ex.Message}", ResultCode.Error);
             }
         }
+
+        /// <summary>
+        /// 根据生产计划中的BOMid 分解添加工单数据信息
+        /// </summary>
+        //public async Task<ApiResult> InsertProductionOrder(InsertupdateproductionorderDto dto)
+        //{ 
+
+        //}
+
+
+        /// <summary>
+        /// 根据当前时间生成唯一的 ProductNumber，格式为 D + yyyyMMddHHmmss
+        /// </summary>
+        /// <returns></returns>
+        private string GenerateProductNumberByTime()
+        {
+            var now = DateTime.Now;
+            var timePart = now.ToString("yyyyMMddHHmmssfff");
+            return $"GDBH{timePart}";
+        }
     }
 }

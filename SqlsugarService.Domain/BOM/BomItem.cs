@@ -39,7 +39,7 @@ namespace SqlsugarService.Domain.BOM
         /// 父级明细Id
         /// </summary>
         [SqlSugar.SugarColumn(IsNullable = true)]
-        public Guid? ParentItemId { get; set; }
+        public string? ParentItemId { get; set; }
         [SqlSugar.SugarColumn(IsNullable = true, Length = 500)]
         public BomItem? ParentItem { get; set; }
 

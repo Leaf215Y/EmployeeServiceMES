@@ -98,7 +98,7 @@ namespace SqlsugarService.Application.DTOs.Process
         /// <summary>
         /// 父级明细Id（可选，用于层级结构）
         /// </summary>
-        public Guid? ParentItemId { get; set; }
+        public string? ParentItemId { get; set; }
 
         /// <summary>
         /// 用量（必填）
@@ -251,7 +251,7 @@ namespace SqlsugarService.Application.DTOs.Process
         /// <summary>
         /// 父级明细Id
         /// </summary>
-        public Guid? ParentItemId { get; set; }
+        public string? ParentItemId { get; set; }
 
         /// <summary>
         /// 用量

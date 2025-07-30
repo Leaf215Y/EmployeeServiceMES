@@ -64,6 +64,7 @@ builder.Services.AddScoped<IProductEntityService, ProductEntityService>();
 builder.Services.AddScoped<IProductionPlanService, ProductionPlanService>();
 builder.Services.AddScoped<IBomService, BomService>();
 builder.Services.AddScoped<IProductionOrderService, ProductionOrderService>();
+builder.Services.AddScoped<IBomDecompositionService, BomDecompositionService>();
 
 
 builder.Services.AddAutoMapper(x =>

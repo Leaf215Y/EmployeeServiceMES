@@ -18,6 +18,8 @@ using Dm.util;
 
 namespace SqlsugarService.Application.Service.Plan
 {
+    
+
     public class ProductionPlanService : IProductionPlanService
     {
         private readonly IBaseRepository<ProductionPlan> baseplan;
@@ -193,7 +195,7 @@ namespace SqlsugarService.Application.Service.Plan
                 {
                     // 获取当前BOM的所有项目
                     var bomItems = allBomItems.Where(bi => bi.BomId == bomInfo.Id).ToList();
-                    
+
                     if (bomItems.Any())
                     {
                         // 构建当前BOM的树形结构
@@ -237,14 +239,14 @@ namespace SqlsugarService.Application.Service.Plan
             foreach (var item in rootItems)
             {
                 var node = await BuildCompleteTreeNode(item, bomItems, sequence++, currentDepth, maxDepth);
-                
+
                 // 为根节点添加BOM信息
                 if (string.IsNullOrEmpty(node.BomNumber))
                 {
                     node.BomNumber = bomInfo.BomNumber;
                     node.BomVersion = bomInfo.Version;
                 }
-                
+
                 result.Add(node);
             }
 
@@ -264,7 +266,7 @@ namespace SqlsugarService.Application.Service.Plan
         {
             // 检查是否有直接子节点
             var hasDirectChildren = allItems.Any(child => child.ParentItemId == item.Id.ToString());
-            
+
             // 检查物料是否是子BOM（产品类型且有对应的BOM）
             var isSubBom = item.Material?.MaterialType == MaterialTypeEnum.Product;
             var hasSubBomChildren = false;
@@ -276,7 +278,7 @@ namespace SqlsugarService.Application.Service.Plan
                 var subBomInfo = await _db.Queryable<BomInfo>()
                     .Where(bi => bi.ProductId == item.MaterialId)
                     .FirstAsync();
-                
+
                 if (subBomInfo != null)
                 {
                     // 查询子BOM的所有项目
@@ -360,7 +362,7 @@ namespace SqlsugarService.Application.Service.Plan
         public async Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId)
         {
             if (bomId == Guid.Empty)
-                return ApiResult<List<TreeNodeDto>>.Fail("BOM ID不能为空", ResultCode.Error);
+                return ApiResult<List<BomTreeDto>>.Fail("BOM ID不能为空", ResultCode.Error);
 
             try
             {
@@ -487,7 +489,7 @@ namespace SqlsugarService.Application.Service.Plan
         {
             // 检查是否有直接子节点
             var hasDirectChildren = allItems.Any(child => child.ParentItemId == item.Id.ToString());
-            
+
             // 检查物料是否是子BOM（产品类型且有对应的BOM）
             var isSubBom = item.Material?.MaterialType == MaterialTypeEnum.Product;
             var hasSubBomChildren = false;
@@ -499,7 +501,7 @@ namespace SqlsugarService.Application.Service.Plan
                 var subBomInfo = await _db.Queryable<BomInfo>()
                     .Where(bi => bi.ProductId == item.MaterialId)
                     .FirstAsync();
-                
+
                 if (subBomInfo != null)
                 {
                     // 递归查询子BOM的内容
@@ -586,7 +588,7 @@ namespace SqlsugarService.Application.Service.Plan
                     result.AppendLine($"根节点: {root.Id}");
                     var children = childItems.Where(c => c.ParentItemId.toString() == root.Id.toString()).ToList();
                     result.AppendLine($"  直接子节点数: {children.Count}");
-                    
+
                     foreach (var child in children)
                     {
                         result.AppendLine($"    子节点: {child.Id}");
@@ -635,7 +637,7 @@ namespace SqlsugarService.Application.Service.Plan
                         .Select(bi => new { bi.Id, bi.BomNumber, bi.ProductName })
                         .Take(5)
                         .ToListAsync();
-                    
+
                     result.AppendLine("示例BOM信息:");
                     foreach (var bom in sampleBomInfos)
                     {
@@ -653,7 +655,7 @@ namespace SqlsugarService.Application.Service.Plan
                         .Select(bi => new { bi.Id, bi.BomId, bi.MaterialId, bi.ParentItemId, bi.Quantity })
                         .Take(5)
                         .ToListAsync();
-                    
+
                     result.AppendLine("示例BOM项目:");
                     foreach (var item in sampleBomItems)
                     {
@@ -671,7 +673,7 @@ namespace SqlsugarService.Application.Service.Plan
                         .Select(m => new { m.Id, m.MaterialNumber, m.MaterialName })
                         .Take(5)
                         .ToListAsync();
-                    
+
                     result.AppendLine("示例物料:");
                     foreach (var material in sampleMaterials)
                     {
@@ -717,9 +719,9 @@ namespace SqlsugarService.Application.Service.Plan
             {
                 // 检查是否有子节点
                 var hasChildren = bomItems.Any(child => child.ParentItemId == item.Id.toString());
-                
+
                 Console.WriteLine($"处理项目: {item.Id}, 父节点: {item.ParentItemId}, 有子节点: {hasChildren}");
-                
+
                 // 构建当前节点
                 var node = new TreeNodeDto
                 {
@@ -775,7 +777,7 @@ namespace SqlsugarService.Application.Service.Plan
             var result = new List<TreeNodeDto>();
 
             // 获取当前层级的节点 - 修复字符串比较逻辑
-            var currentLevelItems = bomItems.Where(item => 
+            var currentLevelItems = bomItems.Where(item =>
                 (parentId == null && string.IsNullOrEmpty(item.ParentItemId)) ||
                 (parentId != null && item.ParentItemId == parentId)
             ).ToList();
@@ -786,9 +788,9 @@ namespace SqlsugarService.Application.Service.Plan
             {
                 // 检查是否有子节点 - 修复字符串比较逻辑
                 var hasChildren = bomItems.Any(child => child.ParentItemId == item.Id.ToString());
-                
+
                 Console.WriteLine($"处理项目: {item.Id}, 父节点: {item.ParentItemId}, 有子节点: {hasChildren}");
-                
+
                 // 构建当前节点
                 var node = new TreeNodeDto
                 {
@@ -866,14 +868,14 @@ namespace SqlsugarService.Application.Service.Plan
             foreach (var item in bomItems)
             {
                 var node = itemDict[item.Id.ToString()];
-                
-                if (item.ParentItemId=="" && itemDict.ContainsKey(item.ParentItemId))
+
+                if (item.ParentItemId == "" && itemDict.ContainsKey(item.ParentItemId))
                 {
                     // 有父节点，添加到父节点的子节点列表中
                     var parentNode = itemDict[item.ParentItemId];
                     parentNode.Children.Add(node);
                     parentNode.IsExpandable = true;
-                    
+
                     // 设置层级
                     node.Level = parentNode.Level + 1;
                 }
@@ -903,7 +905,7 @@ namespace SqlsugarService.Application.Service.Plan
         private void SetSequenceAndExpandable(TreeNodeDto node, ref int sequence)
         {
             node.Sequence = sequence++;
-            
+
             // 检查是否有子节点
             if (node.Children.Any())
             {
@@ -931,7 +933,7 @@ namespace SqlsugarService.Application.Service.Plan
             {
                 // 获取同级项目
                 var siblings = allItems.Where(x => x.ParentItemId == item.ParentItemId).ToList();
-                
+
                 if (!siblings.Any() || item.Quantity <= 0)
                 {
                     return "0%";
@@ -939,7 +941,7 @@ namespace SqlsugarService.Application.Service.Plan
 
                 // 计算同级项目的总数量
                 var totalQuantity = siblings.Sum(x => x.Quantity);
-                
+
                 if (totalQuantity <= 0)
                 {
                     return "0%";
@@ -972,16 +974,16 @@ namespace SqlsugarService.Application.Service.Plan
         /// </summary>
         private string GetProductNumber(BomItem bomItem)
         {
-            if (bomItem.Bom != null && bomItem.MaterialId!=null)
+            if (bomItem.Bom != null && bomItem.MaterialId != null)
             {
                 return bomItem.MaterialId.ToString();
             }
-            
+
             if (bomItem.Material != null && !string.IsNullOrWhiteSpace(bomItem.Material.MaterialNumber))
             {
                 return bomItem.Material.MaterialNumber;
             }
-            
+
             return "WL025";
         }
 

@@ -93,15 +93,6 @@ namespace SqlsugarService.API.Controllers.PlanController
             return await _productionPlanService.CheckBomDataExists();
         }
 
-        /// <summary>
-        /// 详细分析BOM结构（调试用）
-        /// </summary>
-        /// <param name="bomId">BOM ID</param>
-        /// <returns>详细分析结果</returns>
-        [HttpGet("analyze-bom-structure/{bomId}")]
-        public async Task<ApiResult<string>> AnalyzeBomStructure(Guid bomId)
-        {
-            return await _productionPlanService.AnalyzeBomStructure(bomId);
-        }
+        
     }
 }

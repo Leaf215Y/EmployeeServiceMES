@@ -15,6 +15,8 @@ namespace SqlsugarService.Application.IService.Plan
         Task<ApiResult<PageResult<List<GetproductionplanDto>>>> GetProductionPlanList(GetproductionplanSearchDto seach);
         Task<ApiResult> DeleteProductionPlan(Guid id);
         Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdownByBomId(Guid bomId);
+       // Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdown();
+        Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId);
         Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdownSimple();
         
         /// <summary>

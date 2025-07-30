@@ -67,7 +67,7 @@ namespace SqlsugarService.API.Controllers.PlanController
         /// <param name="bomId">BOM ID</param>
         /// <returns>树形结构的BOM下拉列表</returns>
         [HttpGet("bom-tree/{bomId}")]
-        public async Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdownByBomId(Guid bomId)
+        public async Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId)
         {
             return await _productionPlanService.GetBomTreeDropdownByBomId(bomId);
         }

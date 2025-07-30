@@ -17,6 +17,8 @@ using SqlsugarService.Application.IService.Plan;
 using SqlsugarService.Application.Service.Plan;
 using SqlsugarService.Application.IService.Process.BomManagement;
 using SqlsugarService.Application.Service.Process.BomManagement;
+using SqlsugarService.Application.AI.KouZi_AI;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,6 +47,38 @@ builder.Services.AddSwaggerGen(c =>
     // 确保包含所有控制器
     c.DocInclusionPredicate((name, api) => true);
 });
+
+// 配置 HttpClient for KouziAI
+builder.Services.AddHttpClient("KouZiAI", (serviceProvider, client) =>
+{
+    var configuration = serviceProvider.GetRequiredService<IConfiguration>();
+    
+    // 从配置文件读取设置
+    var apiBaseUrl = configuration["KouZiAI:ApiBaseUrl"] ?? "https://api.coze.cn";
+    var apiToken = configuration["KouZiAI:ApiToken"];
+    var timeoutMinutes = configuration.GetValue<int>("KouZiAI:TimeoutMinutes", 5);
+    
+    client.BaseAddress = new Uri(apiBaseUrl);
+    
+    // 如果配置了API Token，则添加认证头
+    if (!string.IsNullOrEmpty(apiToken) && apiToken != "YOUR_API_TOKEN_HERE")
+    {
+        client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiToken}");
+    }
+    else
+    {
+        // 记录配置警告
+        var logger = serviceProvider.GetService<ILogger<Program>>();
+        logger?.LogWarning("KouZiAI API Token 未正确配置，请检查 appsettings.json 中的 KouZiAI:ApiToken 配置");
+    }
+    
+    client.Timeout = TimeSpan.FromMinutes(timeoutMinutes);
+    
+    // 设置其他默认头部
+    client.DefaultRequestHeaders.Add("User-Agent", "SqlsugarService/1.0");
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
+});
+
 builder.Services.AddScoped<SqlSugarDbContext>();
 // 关键：注册ISqlSugarClient，从SqlSugarDbContext中获取实例
 builder.Services.AddScoped<ISqlSugarClient>(provider =>
@@ -70,6 +104,9 @@ builder.Services.AddAutoMapper(x =>
 // 注册物料服务
 builder.Services.AddScoped<IMaterialService,MaterialService>();
 builder.Services.AddScoped<IProcessCompositionService, ProcessCompositionService>();
+
+// 注册 KouziAI 服务
+builder.Services.AddScoped<IKouZiAIService, KouZiAIService>();
 
 var app = builder.Build();
 

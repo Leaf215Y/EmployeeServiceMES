@@ -869,29 +869,11 @@ namespace SqlsugarService.Application.Service.Plan
                         throw new InvalidOperationException("生产工单编号为空");
                     }
 
-                    // 添加详细的调试信息
-                    var debugInfo = new
-                    {
-                        OrderNumber = order.OrderNumber,
-                        ProductionPlanId = order.ProductionPlanId,
-                        ProductId = order.ProductId,
-                        ProductName = order.ProductName,
-                        PlanQuantity = order.PlanQuantity,
-                        Status = order.Status,
-                        CreatedAt = order.CreatedAt,
-                        UpdatedAt = order.UpdatedAt,
-                        IsDeleted = order.IsDeleted
-                    };
-
-                    // 记录调试信息（这里可以输出到日志）
-                    Console.WriteLine($"准备保存工单: {System.Text.Json.JsonSerializer.Serialize(debugInfo)}");
-
                     // 尝试保存
                     var result = await _productionOrderRepository.InsertAsync(order);
                     if (result)
                     {
                         savedOrders.Add(order);
-                        Console.WriteLine($"工单保存成功: {order.OrderNumber}");
                     }
                     else
                     {
@@ -900,7 +882,6 @@ namespace SqlsugarService.Application.Service.Plan
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"保存工单失败: {order.OrderNumber}, 错误: {ex.Message}");
                     throw new InvalidOperationException($"保存生产工单时发生错误，工单编号: {order.OrderNumber}, 错误: {ex.Message}", ex);
                 }
             }

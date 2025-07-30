@@ -285,64 +285,34 @@ namespace SqlsugarService.Application.Service.Plan
         {
             try
             {
-                // 首先测试数据库连接
-                var connectionTest = await TestDatabaseConnection();
-                if (!connectionTest.IsSuc)
-                {
-                    return ApiResult<List<TreeNodeDto>>.Fail($"数据库连接失败：{connectionTest.Msg}", ResultCode.Error);
-                }
-
-                // 使用更简单的方法：直接查询各个表
-                // 步骤1：查询指定BOM的所有项目基本信息
-                var bomItems = await bomItemBase.AsQueryable()
-                    .Where(bi => bi.BomId == bomId)
-                    .Select(bi => new
-                    {
-                        bi.Id,
-                        bi.BomId,
-                        bi.MaterialId,
-                        bi.ParentItemId,
-                        bi.Quantity,
-                        bi.Unit,
-                        bi.InOutType
-                    })
-                    .ToListAsync();
-
-                if (!bomItems.Any())
-                {
-                    return ApiResult<List<TreeNodeDto>>.Success(new List<TreeNodeDto>(), ResultCode.Success);
-                }
-
-                // 步骤2：查询BomInfo信息
-                var bomInfo = await _db.Queryable<BomInfo>()
-                    .Where(bi => bi.Id == bomId)
+                BomInfo SingleBom = await _db.Queryable<BomInfo>()
+                    .Where(b => b.Id == bomId)
                     .FirstAsync();
 
-                // 步骤3：查询MaterialEntity信息
-                var materialIds = bomItems.Select(bi => bi.MaterialId).Distinct().Where(id => id != Guid.Empty).ToList();
-                var materials = new List<MaterialEntity>();
-                if (materialIds.Any())
+                if(SingleBom == null)
+                    return ApiResult<List<TreeNodeDto>>.Fail("未找到指定的BOM信息", ResultCode.Error);
+
+                Guid ProcessRouteId = SingleBom.ProcessRouteId;
+
+                List<ProcessRouteEntity> ProcessRouteInfos = await _db.Queryable<ProcessRouteEntity>()
+                    .Where(p => p.Id == ProcessRouteId).ToListAsync();
+
+                var query = await _db.Queryable<ProcessStep>()
+                    .LeftJoin<ProcessRouteStep>((ps, prs) => ps.Id == prs.ProcessStepId)
+                    
+                    .ToListAsync();
+                    
+                foreach(var item in query)
                 {
-                    materials = await _db.Queryable<MaterialEntity>()
-                        .Where(m => materialIds.Contains(m.Id))
-                        .ToListAsync();
+                    if(item.SubBomId == Guid.Empty || item.SubBomId == null)
+                    {
+                        await GetBomTreeDropdownByBomId(item.SubBomId);
+                    }
                 }
 
-                // 步骤4：构建完整的BomItem对象
-                var bomItemsWithNav = bomItems.Select(bi => new BomItem
-                {
-                    Id = bi.Id,
-                    BomId = bi.BomId,
-                    MaterialId = bi.MaterialId,
-                    ParentItemId = bi.ParentItemId,
-                    Quantity = bi.Quantity,
-                    Unit = bi.Unit,
-                    InOutType = bi.InOutType,
-                    Bom = bomInfo,
-                    Material = materials.FirstOrDefault(m => m.Id == bi.MaterialId)
-                }).ToList();
 
-                // 步骤5：构建优化的树形结构
+                List<BomItem> bomItemsWithNav = new List<BomItem>();
+
                 var tree = BuildOptimizedTree(bomItemsWithNav, null, 1);
 
                 return ApiResult<List<TreeNodeDto>>.Success(tree, ResultCode.Success);

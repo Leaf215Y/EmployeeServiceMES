@@ -62,14 +62,25 @@ namespace SqlsugarService.API.Controllers.PlanController
         }
 
         /// <summary>
-        /// 根据BOM ID获取树形下拉列表
+        /// 根据BOM ID获取树形下拉列表（根据BOM组成界面优化）
         /// </summary>
         /// <param name="bomId">BOM ID</param>
-        /// <returns>树形结构的BOM下拉列表</returns>
+        /// <returns>树形结构的下拉列表</returns>
         [HttpGet("bom-tree/{bomId}")]
         public async Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId)
         {
             return await _productionPlanService.GetBomTreeDropdownByBomId(bomId);
+        }
+
+        /// <summary>
+        /// 获取BOM树形结构（关联BomInfo、ProductEntity、MaterialEntity表）
+        /// </summary>
+        /// <param name="bomId">BOM ID</param>
+        /// <returns>BOM树形结构</returns>
+        [HttpGet("bom-structure/{bomId}")]
+        public async Task<ApiResult<List<BomTreeStructureDto>>> GetBomTreeStructure(Guid bomId)
+        {
+            return await _productionPlanService.GetBomTreeStructure(bomId);
         }
 
         /// <summary>

@@ -28,7 +28,7 @@ namespace SqlsugarService.Domain.BOM
         public BomInfo? Bom { get; set; }
 
         /// <summary>
-        /// 产品物料Id
+        /// 产品Id
         /// </summary>
        [SqlSugar.SugarColumn(IsNullable = true)]
         public Guid MaterialId { get; set; }

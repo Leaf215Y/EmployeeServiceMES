@@ -11,12 +11,13 @@ namespace SqlsugarService.Application.IService.Plan
     public interface IProductionPlanService
     {
         Task<ApiResult> AddProductionPlan(InsertupdateproductionplanDto dto);
-        Task<ApiResult<string>> CheckBomDataExists();
-        Task<ApiResult> DeleteProductionPlan(Guid id);
-        Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId);
-        Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdownSimple();
-        Task<ApiResult<PageResult<List<GetproductionplanDto>>>> GetProductionPlanList(GetproductionplanSearchDto seach);
-        Task<ApiResult<string>> TestBomStructure(Guid bomId);
         Task<ApiResult> UpdateProductionPlan(InsertupdateproductionplanDto dto);
+        Task<ApiResult<PageResult<List<GetproductionplanDto>>>> GetProductionPlanList(GetproductionplanSearchDto seach);
+        Task<ApiResult> DeleteProductionPlan(Guid id);
+        Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdownSimple();
+        Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId);
+        Task<ApiResult<List<BomTreeStructureDto>>> GetBomTreeStructure(Guid bomId);
+        Task<ApiResult<string>> TestBomStructure(Guid bomId);
+        Task<ApiResult<string>> CheckBomDataExists();
     }
 }

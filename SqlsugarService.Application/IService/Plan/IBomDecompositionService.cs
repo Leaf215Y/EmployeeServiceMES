@@ -11,7 +11,6 @@ namespace SqlsugarService.Application.IService.Plan
         Task<ApiResult<BomDecompositionPreview>> PreviewDecomposition(Guid productionPlanId);
         Task<ApiResult<BomDecompositionResult>> RestoreDeletedOrders(Guid productionPlanId, List<Guid> orderIds);
         Task<ApiResult<BomDecompositionResult>> UndoDecomposition(Guid productionPlanId);
-        Task<ApiResult<object>> DebugDecomposition(Guid productionPlanId);
         Task<ApiResult<BomDecompositionDetail>> GetBomDecompositionDetail(Guid productionPlanId);
     }
 }

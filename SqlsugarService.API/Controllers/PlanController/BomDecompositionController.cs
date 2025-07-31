@@ -127,17 +127,6 @@ namespace SqlsugarService.API.Controllers.PlanController
         //}
 
         /// <summary>
-        /// 调试BOM分解过程
-        /// </summary>
-        /// <param name="productionPlanId">生产计划ID</param>
-        /// <returns>调试信息</returns>
-        [HttpGet("debug/{productionPlanId}")]
-        public async Task<ApiResult<object>> DebugDecomposition(Guid productionPlanId)
-        {
-            return await _bomDecompositionService.DebugDecomposition(productionPlanId);
-        }
-
-        /// <summary>
         /// 获取BOM分解详细信息
         /// </summary>
         /// <param name="productionPlanId">生产计划ID</param>

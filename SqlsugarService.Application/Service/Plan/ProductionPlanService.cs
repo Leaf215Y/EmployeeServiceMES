@@ -374,31 +374,50 @@ namespace SqlsugarService.Application.Service.Plan
                 if (bomInfo == null)
                     return ApiResult<List<BomTreeDto>>.Fail("未找到指定的BOM信息", ResultCode.Error);
 
-                // 2. 查询BOM关联的工艺路线
-                var processRoute = await _db.Queryable<ProcessRouteEntity>()
-                    .Where(pr => pr.Id == bomInfo.ProcessRouteId)
-                    .FirstAsync();
-
-                if (processRoute == null)
-                    return ApiResult<List<BomTreeDto>>.Fail("未找到BOM关联的工艺路线", ResultCode.Error);
-
-                // 3. 查询工艺路线中的工序（按顺序）
-                var processStepsQuery = await _db.Queryable<ProcessStep>()
-                    .LeftJoin<ProcessRouteStep>((ps, prs) => ps.Id == prs.ProcessStepId)
-                    .Where((ps, prs) => prs.ProcessRouteId == processRoute.Id)
-                    .OrderBy((ps, prs) => prs.StepOrder)
-                    .Select((ps, prs) => new
+                // 2. 查询BOM项目，关联ProductEntity和MaterialEntity
+                var bomItems = await _db.Queryable<BomItem>()
+                    .LeftJoin<ProductEntity>((bi, pe) => bi.MaterialId == pe.Id)
+                    .LeftJoin<MaterialEntity>((bi, pe, me) => bi.MaterialId == me.Id)
+                    .Where((bi, pe, me) => bi.BomId == bomId && !bi.IsDeleted)
+                    .Select((bi, pe, me) => new BomTreeStructureDto
                     {
-                        ps.Id,
-                        ps.ProcessStepName,
-                        ps.ProcessStepNumber,
-                        ps.SubBomId,
-                        prs.StepOrder
+                        Id = bi.Id,
+                        BomId = bi.BomId,
+                        MaterialId = bi.MaterialId,
+                        ParentItemId = bi.ParentItemId,
+                        Quantity = bi.Quantity,
+                        Unit = bi.Unit,
+                        LossRate = bi.LossRate,
+                        InOutType = bi.InOutType,
+                        Remark = bi.Remark,
+                        
+                        // BOM信息
+                        BomNumber = bomInfo.BomNumber,
+                        BomVersion = bomInfo.Version,
+                        
+                        // 产品信息（来自ProductEntity）
+                        ProductName = pe.MaterialName,
+                        ProductNumber = pe.MaterialNumber,
+                        ProductSpecification = pe.SpecificationModel,
+                        //ProductType = pe.MaterialType,
+                        
+                        // 物料信息（来自MaterialEntity）
+                        MaterialName = me.MaterialName,
+                        MaterialNumber = me.MaterialNumber,
+                        MaterialSpecification = me.SpecificationModel,
+                        MaterialType = me.MaterialType,
+                        
+                        // 计算字段
+                        UsageQuantity = bi.Quantity,
+                        UsageRatio = "20%", // 这里可以根据实际业务逻辑计算
+                        IsExpandable = false, // 稍后设置
+                        Level = 0, // 稍后设置
+                        Children = new List<BomTreeStructureDto>()
                     })
                     .ToListAsync();
 
                 // 转换为dynamic列表
-                var processSteps = processStepsQuery.Cast<dynamic>().ToList();
+                var processSteps = bomItems.Cast<dynamic>().ToList();
 
                 // 4. 构建基于工艺路线和工序的BOM树
                 var tree = await BuildBomTreeFromProcessSteps(bomInfo, processSteps);
@@ -482,7 +501,7 @@ namespace SqlsugarService.Application.Service.Plan
         /// <param name="item">BOM项目</param>
         /// <param name="allItems">所有BOM项目</param>
         /// <param name="sequence">序号</param>
-        /// <param name="currentDepth">当前深度</param>
+        /// <param name="currentDepth">当前深度</param> 
         /// <param name="maxDepth">最大深度</param>
         /// <returns>树节点</returns>
         private async Task<TreeNodeDto> BuildTreeNodeWithSubBom(BomItem item, List<BomItem> allItems, int sequence, int currentDepth, int maxDepth)
@@ -1346,6 +1365,265 @@ namespace SqlsugarService.Application.Service.Plan
             }
 
             return tree;
+        }
+
+        /// <summary>
+        /// 获取BOM树形结构（关联BomInfo、ProductEntity、MaterialEntity表）
+        /// </summary>
+        /// <param name="bomId">BOM ID</param>
+        /// <returns>BOM树形结构</returns>
+        public async Task<ApiResult<List<BomTreeStructureDto>>> GetBomTreeStructure(Guid bomId)
+        {
+            if (bomId == Guid.Empty)
+                return ApiResult<List<BomTreeStructureDto>>.Fail("BOM ID不能为空", ResultCode.Error);
+
+            try
+            {
+                // 1. 查询BOM基本信息
+                var bomInfo = await _db.Queryable<BomInfo>()
+                    .Where(b => b.Id == bomId && !b.IsDeleted)
+                    .FirstAsync();
+
+                if (bomInfo == null)
+                    return ApiResult<List<BomTreeStructureDto>>.Fail("未找到指定的BOM信息", ResultCode.Error);
+
+                // 2. 查询BOM项目，包括当前BOM的项目和那些parentitemid指向当前BOM的项目
+                var bomItems = await _db.Queryable<BomItem>()
+                    .Where(bi => (bi.BomId == bomId || bi.ParentItemId == bomId.ToString()) && !bi.IsDeleted)
+                    .ToListAsync();
+
+                if (!bomItems.Any())
+                {
+                    return ApiResult<List<BomTreeStructureDto>>.Success(new List<BomTreeStructureDto>(), ResultCode.Success);
+                }
+
+                // 3. 获取所有相关的物料ID
+                var materialIds = bomItems.Select(bi => bi.MaterialId).Distinct().Where(id => id != Guid.Empty).ToList();
+
+                // 4. 查询产品信息
+                var products = materialIds.Any() 
+                    ? await _db.Queryable<ProductEntity>().Where(p => materialIds.Contains(p.Id)).ToListAsync()
+                    : new List<ProductEntity>();
+
+                // 5. 查询物料信息
+                var materials = materialIds.Any()
+                    ? await _db.Queryable<MaterialEntity>().Where(m => materialIds.Contains(m.Id)).ToListAsync()
+                    : new List<MaterialEntity>();
+
+                // 6. 构建BomTreeStructureDto列表
+                var bomTreeItems = new List<BomTreeStructureDto>();
+                foreach (var item in bomItems)
+                {
+                    var product = products.FirstOrDefault(p => p.Id == item.MaterialId);
+                    var material = materials.FirstOrDefault(m => m.Id == item.MaterialId);
+
+                    var bomTreeItem = new BomTreeStructureDto
+                    {
+                        Id = item.Id,
+                        BomId = item.BomId,
+                        MaterialId = item.MaterialId,
+                        ParentItemId = item.ParentItemId,
+                        Quantity = item.Quantity,
+                        Unit = item.Unit,
+                        LossRate = item.LossRate,
+                        InOutType = item.InOutType,
+                        Remark = item.Remark,
+                        
+                        // BOM信息
+                        BomNumber = bomInfo.BomNumber,
+                        BomVersion = bomInfo.Version,
+                        
+                        // 产品信息（来自ProductEntity）
+                        ProductName = product?.MaterialName,
+                        ProductNumber = product?.MaterialNumber,
+                        ProductSpecification = product?.SpecificationModel,
+                        //ProductType = product?.MaterialType,
+                        
+                        // 物料信息（来自MaterialEntity）
+                        MaterialName = material?.MaterialName,
+                        MaterialNumber = material?.MaterialNumber,
+                        MaterialSpecification = material?.SpecificationModel,
+                        MaterialType = material?.MaterialType,
+                        
+                        // 计算字段
+                        UsageQuantity = item.Quantity,
+                        UsageRatio = "20%", // 这里可以根据实际业务逻辑计算
+                        IsExpandable = false, // 稍后设置
+                        Level = 0, // 稍后设置
+                        Children = new List<BomTreeStructureDto>()
+                    };
+
+                    bomTreeItems.Add(bomTreeItem);
+                }
+
+                // 调试信息：打印BOM项目信息
+                Console.WriteLine($"=== BOM树形结构调试信息 ===");
+                Console.WriteLine($"BOM ID: {bomId}");
+                Console.WriteLine($"总BOM项目数: {bomItems.Count}");
+                Console.WriteLine($"产品数: {products.Count}");
+                Console.WriteLine($"物料数: {materials.Count}");
+                
+                foreach (var item in bomItems)
+                {
+                    Console.WriteLine($"BOM项目: ID={item.Id}, BomId={item.BomId}, ParentItemId={item.ParentItemId}, MaterialId={item.MaterialId}");
+                }
+                
+                Console.WriteLine($"构建的BomTreeItems数: {bomTreeItems.Count}");
+                foreach (var item in bomTreeItems)
+                {
+                    Console.WriteLine($"树形项目: ID={item.Id}, BomId={item.BomId}, ParentItemId={item.ParentItemId}, DisplayName={item.DisplayName}");
+                }
+
+                // 7. 构建树形结构
+                var tree = BuildBomTreeStructure(bomTreeItems);
+
+                // 8. 设置序号
+                SetSequenceNumbers(tree);
+
+                return ApiResult<List<BomTreeStructureDto>>.Success(tree, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<BomTreeStructureDto>>.Fail($"获取BOM树形结构失败：{ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 构建BOM树形结构
+        /// </summary>
+        /// <param name="bomItems">BOM项目列表</param>
+        /// <returns>树形结构</returns>
+        private List<BomTreeStructureDto> BuildBomTreeStructure(List<BomTreeStructureDto> bomItems)
+        {
+            var result = new List<BomTreeStructureDto>();
+            var itemDict = new Dictionary<string, BomTreeStructureDto>();
+
+            // 第一步：创建所有节点
+            foreach (var item in bomItems)
+            {
+                // 设置显示名称（优先显示产品名称，其次显示物料名称）
+                item.DisplayName = !string.IsNullOrEmpty(item.ProductName) ? item.ProductName : item.MaterialName;
+                
+                // 设置产品编号（优先使用产品编号，其次使用物料编号）
+                item.DisplayProductNumber = !string.IsNullOrEmpty(item.ProductNumber) ? item.ProductNumber : item.MaterialNumber;
+                
+                // 设置规格型号（优先使用产品规格，其次使用物料规格）
+                item.DisplaySpecification = !string.IsNullOrEmpty(item.ProductSpecification) ? item.ProductSpecification : item.MaterialSpecification;
+
+                // 使用Id作为字典的键
+                itemDict[item.Id.ToString()] = item;
+            }
+
+            // 第二步：建立父子关系
+            Console.WriteLine("=== 建立父子关系 ===");
+            foreach (var item in bomItems)
+            {
+                var node = itemDict[item.Id.ToString()];
+                Console.WriteLine($"处理节点: ID={item.Id}, BomId={item.BomId}, ParentItemId={item.ParentItemId}");
+
+                // 检查是否有父节点
+                if (!string.IsNullOrEmpty(item.ParentItemId))
+                {
+                    Console.WriteLine($"  节点 {item.Id} 有父节点: {item.ParentItemId}");
+                    
+                    // 尝试查找父节点
+                    // 首先尝试查找ID匹配的父节点
+                    if (itemDict.ContainsKey(item.ParentItemId))
+                    {
+                        // 如果parentitemid是当前BOM内某个项目的ID
+                        var parentNode = itemDict[item.ParentItemId];
+                        parentNode.Children.Add(node);
+                        parentNode.IsExpandable = true;
+                        node.Level = parentNode.Level + 1;
+                        Console.WriteLine($"  成功找到父节点 {item.ParentItemId}，添加到子节点列表");
+                    }
+                    else
+                    {
+                        // 如果找不到ID匹配的父节点，尝试查找BomId匹配的父节点
+                        var parentByBomId = bomItems.FirstOrDefault(p => p.BomId.ToString() == item.ParentItemId);
+                        if (parentByBomId != null && itemDict.ContainsKey(parentByBomId.Id.ToString()))
+                        {
+                            var parentNode = itemDict[parentByBomId.Id.ToString()];
+                            parentNode.Children.Add(node);
+                            parentNode.IsExpandable = true;
+                            node.Level = parentNode.Level + 1;
+                            Console.WriteLine($"  通过BomId找到父节点 {parentByBomId.Id}，添加到子节点列表");
+                        }
+                        else
+                        {
+                            // 如果找不到父节点，作为根节点处理
+                            result.Add(node);
+                            node.Level = 0;
+                            Console.WriteLine($"  未找到父节点 {item.ParentItemId}，作为根节点处理");
+                        }
+                    }
+                }
+                else
+                {
+                    // 没有父节点，作为根节点
+                    result.Add(node);
+                    node.Level = 0;
+                    Console.WriteLine($"  节点 {item.Id} 没有父节点，作为根节点");
+                }
+            }
+
+            // 第三步：递归设置子节点的层级和可展开性
+            foreach (var rootNode in result)
+            {
+                SetNodeProperties(rootNode);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 设置节点属性（层级和可展开性）
+        /// </summary>
+        /// <param name="node">节点</param>
+        private void SetNodeProperties(BomTreeStructureDto node)
+        {
+            // 检查是否有子节点
+            if (node.Children.Any())
+            {
+                node.IsExpandable = true;
+                foreach (var child in node.Children)
+                {
+                    child.Level = node.Level + 1;
+                    SetNodeProperties(child);
+                }
+            }
+            else
+            {
+                node.IsExpandable = false;
+            }
+        }
+
+        /// <summary>
+        /// 设置序号
+        /// </summary>
+        /// <param name="nodes">节点列表</param>
+        private void SetSequenceNumbers(List<BomTreeStructureDto> nodes)
+        {
+            var sequence = 1;
+            foreach (var node in nodes)
+            {
+                SetNodeSequence(node, ref sequence);
+            }
+        }
+
+        /// <summary>
+        /// 设置节点序号（递归）
+        /// </summary>
+        /// <param name="node">节点</param>
+        /// <param name="sequence">序号</param>
+        private void SetNodeSequence(BomTreeStructureDto node, ref int sequence)
+        {
+            node.Sequence = sequence++;
+
+            foreach (var child in node.Children)
+            {
+                SetNodeSequence(child, ref sequence);
+            }
         }
     }
 }

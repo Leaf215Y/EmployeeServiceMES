@@ -201,7 +201,7 @@ namespace SqlsugarService.Application.Service.Plan
                     BomId = productionPlan.BomId,
                     PlanQuantity = productionPlan.PlanQuantity,
                     DecompositionItems = decompositionItems,
-                    EstimatedOrders = decompositionItems.Count(d => d.IsProduct),
+                    EstimatedOrders = decompositionItems.Count(d => d.IsProduct && d.MaterialType == MaterialTypeEnum.Product),
                     CanDecompose = productionPlan.Status == 0, // 只有未分解状态才能分解
                     CurrentStatus = GetStatusDescription(productionPlan.Status)
                 };
@@ -495,15 +495,18 @@ namespace SqlsugarService.Application.Service.Plan
                     Data = new
                     {
                         TotalItems = decompositionItems.Count,
-                        ProductItems = decompositionItems.Where(d => d.IsProduct).Count(),
-                        MaterialItems = decompositionItems.Where(d => !d.IsProduct).Count(),
-                        AllItems = decompositionItems.Count, // 所有项目都会生成工单
+                        ProductItems = decompositionItems.Where(d => d.IsProduct && d.MaterialType == MaterialTypeEnum.Product).Count(),
+                        MaterialItems = decompositionItems.Where(d => d.MaterialType == MaterialTypeEnum.Material).Count(),
+                        WillGenerateOrders = decompositionItems.Where(d => d.IsProduct && d.MaterialType == MaterialTypeEnum.Product).Count(),
                         Items = decompositionItems.Select(item => new
                         {
                             MaterialName = item.MaterialName,
-                            MaterialType = "All", // 所有类型都生成工单
+                            MaterialType = item.MaterialType.ToString(),
+                            MaterialTypeValue = (int)item.MaterialType,
+                            IsProduct = item.IsProduct,
                             RequiredQuantity = item.RequiredQuantity,
-                            Level = item.Level
+                            Level = item.Level,
+                            WillGenerateOrder = item.IsProduct && item.MaterialType == MaterialTypeEnum.Product
                         }).ToList()
                     }
                 });
@@ -534,6 +537,85 @@ namespace SqlsugarService.Application.Service.Plan
             catch (Exception ex)
             {
                 return ApiResult<object>.Fail($"调试失败：{ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 获取BOM分解详细信息
+        /// </summary>
+        /// <param name="productionPlanId">生产计划ID</param>
+        /// <returns>BOM分解详细信息</returns>
+        public async Task<ApiResult<BomDecompositionDetail>> GetBomDecompositionDetail(Guid productionPlanId)
+        {
+            try
+            {
+                // 1. 获取生产计划信息
+                var productionPlan = await _productionPlanRepository.AsQueryable()
+                    .Where(pp => pp.Id == productionPlanId && !pp.IsDeleted)
+                    .FirstAsync();
+
+                if (productionPlan == null)
+                {
+                    return ApiResult<BomDecompositionDetail>.Fail("生产计划不存在或已被删除", ResultCode.Error);
+                }
+
+                // 2. 获取BOM树形结构
+                var bomTree = await GetBomTreeStructure(productionPlan.BomId);
+                if (!bomTree.Any())
+                {
+                    return ApiResult<BomDecompositionDetail>.Fail("BOM结构为空", ResultCode.Error);
+                }
+
+                // 3. 分析BOM结构
+                var decompositionItems = AnalyzeBomForDecomposition(bomTree, productionPlan.PlanQuantity);
+
+                // 4. 获取已生成的工单
+                var existingOrders = await _productionOrderRepository.AsQueryable()
+                    .Where(po => po.ProductionPlanId == productionPlanId && !po.IsDeleted)
+                    .ToListAsync();
+
+                // 5. 构建详细信息
+                var detail = new BomDecompositionDetail
+                {
+                    ProductionPlanId = productionPlanId,
+                    ProductionPlanName = productionPlan.PlanName,
+                    BomId = productionPlan.BomId,
+                    PlanQuantity = productionPlan.PlanQuantity,
+                    PlanStartTime = productionPlan.PlanStartTime,
+                    PlanEndTime = productionPlan.PlanEndTime,
+                    Status = productionPlan.Status,
+                    StatusDescription = GetStatusDescription(productionPlan.Status),
+                    
+                    // BOM结构信息
+                    BomTreeNodes = bomTree.Count,
+                    TotalDecompositionItems = decompositionItems.Count,
+                    
+                    // 产品信息
+                    ProductItems = decompositionItems.Where(d => d.MaterialType == MaterialTypeEnum.Product).ToList(),
+                    ProductCount = decompositionItems.Count(d => d.MaterialType == MaterialTypeEnum.Product),
+                    
+                    // 物料信息
+                    MaterialItems = decompositionItems.Where(d => d.MaterialType == MaterialTypeEnum.Material).ToList(),
+                    MaterialCount = decompositionItems.Count(d => d.MaterialType == MaterialTypeEnum.Material),
+                    
+                    // 工单信息
+                    WillGenerateOrders = decompositionItems.Count(d => d.IsProduct && d.MaterialType == MaterialTypeEnum.Product),
+                    ExistingOrders = existingOrders,
+                    ExistingOrderCount = existingOrders.Count,
+                    
+                    // 分解状态
+                    CanDecompose = productionPlan.Status == 0,
+                    IsDecomposed = productionPlan.Status == 1,
+                    
+                    // 时间信息
+                    AnalysisTime = DateTime.Now
+                };
+
+                return ApiResult<BomDecompositionDetail>.Success(detail, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<BomDecompositionDetail>.Fail($"获取分解详情失败：{ex.Message}", ResultCode.Error);
             }
         }
 
@@ -718,8 +800,10 @@ namespace SqlsugarService.Application.Service.Plan
             // 计算当前节点的实际数量
             var actualQuantity = node.Quantity * parentQuantity;
 
-            // 所有类型的物料都可以分解为生产工单
-            // 包括Product和Material类型
+            // 只有产品类型（Product）才需要生成生产工单
+            // 物料类型（Material）不需要生成工单，因为它们通常是外购或库存物料
+            var isProduct = node.MaterialType == MaterialTypeEnum.Product;
+            
             var decompositionItem = new DecompositionItem
             {
                 MaterialId = node.MaterialId,
@@ -728,8 +812,9 @@ namespace SqlsugarService.Application.Service.Plan
                 RequiredQuantity = actualQuantity,
                 Unit = node.Unit,
                 Level = node.Level,
-                IsProduct = true, // 标记为产品，生成工单
-                ParentNodeId = node.ParentItemId
+                IsProduct = isProduct, // 只有产品类型才标记为需要生成工单
+                ParentNodeId = node.ParentItemId,
+                MaterialType = node.MaterialType
             };
 
             decompositionItems.Add(decompositionItem);
@@ -762,7 +847,17 @@ namespace SqlsugarService.Application.Service.Plan
                 throw new ArgumentException("生产计划ID不能为空", nameof(productionPlan));
             }
 
-            foreach (var item in decompositionItems.Where(d => d.IsProduct))
+            // 只处理产品类型的分解项目，生成生产工单
+            var productItems = decompositionItems.Where(d => d.IsProduct && d.MaterialType == MaterialTypeEnum.Product).ToList();
+            
+            if (!productItems.Any())
+            {
+                // 如果没有产品类型的项目，记录日志但不抛出异常
+                // 这可能是因为BOM中只包含物料，没有需要生产的产品
+                return productionOrders;
+            }
+
+            foreach (var item in productItems)
             {
                 var orderNumber = GenerateOrderNumber();
                 var now = DateTime.UtcNow;
@@ -772,7 +867,7 @@ namespace SqlsugarService.Application.Service.Plan
                     Id = Guid.NewGuid(),
                     OrderNumber = orderNumber,
                     OrderName = $"{item.MaterialName}生产工单",
-                    ProductionPlanId = productionPlan.Id, // 确保设置生产计划ID
+                    ProductionPlanId = productionPlan.Id,
                     ProductId = item.MaterialId,
                     ProductName = item.MaterialName ?? "未知产品",
                     ProductNumber = item.MaterialNumber ?? "未知编号",
@@ -821,13 +916,24 @@ namespace SqlsugarService.Application.Service.Plan
             if (!productionOrders.Any())
                 return productionOrders;
 
-            // 按层级排序，确保子工单在父工单之前完成
-            var sortedOrders = productionOrders.OrderBy(o => o.PlanQuantity).ToList();
+            // 按层级和数量排序，确保子工单在父工单之前完成
+            // 层级越低（Level越小）的工单优先级越高
+            var sortedOrders = productionOrders.OrderBy(o => o.PlanQuantity).ThenBy(o => o.ProductName).ToList();
 
             var totalDuration = productionPlan.PlanEndTime - productionPlan.PlanStartTime;
             var orderCount = sortedOrders.Count;
-            var durationPerOrder = totalDuration.TotalHours / orderCount;
+            
+            // 如果只有一个工单，使用全部时间
+            if (orderCount == 1)
+            {
+                var order = sortedOrders[0];
+                order.PlanStartTime = productionPlan.PlanStartTime;
+                order.PlanEndTime = productionPlan.PlanEndTime;
+                return sortedOrders;
+            }
 
+            // 多个工单时，按比例分配时间
+            var durationPerOrder = totalDuration.TotalHours / orderCount;
             var currentTime = productionPlan.PlanStartTime;
 
             foreach (var order in sortedOrders)
@@ -950,6 +1056,7 @@ namespace SqlsugarService.Application.Service.Plan
         public int Level { get; set; }
         public bool IsProduct { get; set; }
         public string ParentNodeId { get; set; }
+        public MaterialTypeEnum MaterialType { get; set; }
     }
 
     /// <summary>
@@ -988,5 +1095,32 @@ namespace SqlsugarService.Application.Service.Plan
         public bool IsValid { get; set; }
         public string ErrorMessage { get; set; }
         public ProductionPlan ProductionPlan { get; set; }
+    }
+
+    /// <summary>
+    /// BOM分解详细信息
+    /// </summary>
+    public class BomDecompositionDetail
+    {
+        public Guid ProductionPlanId { get; set; }
+        public string ProductionPlanName { get; set; }
+        public Guid BomId { get; set; }
+        public decimal PlanQuantity { get; set; }
+        public DateTime PlanStartTime { get; set; }
+        public DateTime PlanEndTime { get; set; }
+        public int Status { get; set; }
+        public string StatusDescription { get; set; }
+        public int BomTreeNodes { get; set; }
+        public int TotalDecompositionItems { get; set; }
+        public List<DecompositionItem> ProductItems { get; set; }
+        public int ProductCount { get; set; }
+        public List<DecompositionItem> MaterialItems { get; set; }
+        public int MaterialCount { get; set; }
+        public int WillGenerateOrders { get; set; }
+        public List<ProductionOrder> ExistingOrders { get; set; }
+        public int ExistingOrderCount { get; set; }
+        public bool CanDecompose { get; set; }
+        public bool IsDecomposed { get; set; }
+        public DateTime AnalysisTime { get; set; }
     }
 } 

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SqlsugarService.Application.DTOs.Process;
 
 namespace SqlsugarService.Application.IService.ProductionOrders
 {
@@ -30,5 +31,13 @@ namespace SqlsugarService.Application.IService.ProductionOrders
         /// <param name="productionOrderId">生产工单ID</param>
         /// <returns>物料清单信息</returns>
         Task<ApiResult<MaterialListResultDto>> GetProductionOrderMaterialList(Guid productionOrderId);
+
+        /// <summary>
+        /// 根据生产工单ID获取工艺路线信息
+        /// </summary>
+        /// <param name="productionOrderId">生产工单ID</param>
+        /// <param name="includeDeleted">是否包含已删除的工单，默认true</param>
+        /// <returns>工艺路线信息</returns>
+        Task<ApiResult<GetRoutingDto>> GetProductionOrderRouting(Guid productionOrderId, bool includeDeleted = true);
     }
 }

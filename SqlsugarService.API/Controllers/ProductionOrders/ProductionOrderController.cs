@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SqlsugarService.Application.DTOs.ProductionOrderDto;
 using SqlsugarService.Application.IService.ProductionOrders;
 using SqlsugarService.Application.Until;
+using SqlsugarService.Application.DTOs.Process;
 
 namespace SqlsugarService.API.Controllers.ProductionOrders
 {
@@ -48,6 +49,29 @@ namespace SqlsugarService.API.Controllers.ProductionOrders
         public async Task<ApiResult<MaterialListResultDto>> GetProductionOrderMaterialList(Guid productionOrderId)
         {
             return await productorderserservice.GetProductionOrderMaterialList(productionOrderId);
+        }
+
+        /// <summary>
+        /// 根据生产工单ID获取工艺路线信息
+        /// </summary>
+        /// <param name="productionOrderId">生产工单ID</param>
+        /// <param name="includeDeleted">是否包含已删除的工单，默认true</param>
+        /// <returns>工艺路线信息</returns>
+        [HttpGet("routing/{productionOrderId}")]
+        public async Task<ApiResult<GetRoutingDto>> GetProductionOrderRouting(Guid productionOrderId, [FromQuery] bool includeDeleted = true)
+        {
+            return await productorderserservice.GetProductionOrderRouting(productionOrderId, includeDeleted);
+        }
+
+        /// <summary>
+        /// 调试方法：检查生产工单基本信息
+        /// </summary>
+        /// <param name="productionOrderId">生产工单ID</param>
+        /// <returns>生产工单基本信息</returns>
+        [HttpGet("debug/{productionOrderId}")]
+        public async Task<ApiResult<object>> DebugProductionOrder(Guid productionOrderId)
+        {
+            return await productorderserservice.DebugProductionOrder(productionOrderId);
         }
     }
 }

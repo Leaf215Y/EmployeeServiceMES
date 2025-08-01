@@ -11,6 +11,8 @@ using System.Threading.Tasks;
 using AutoMapper;
 using SqlsugarService.Application.IService.Plan;
 using SqlsugarService.Application.DTOs.PlanDto;
+using SqlsugarService.Application.IService.Process.BomManagement;
+using SqlsugarService.Application.DTOs.Process;
 
 namespace SqlsugarService.Application.Service.ProductionOrders
 {
@@ -20,17 +22,20 @@ namespace SqlsugarService.Application.Service.ProductionOrders
         private readonly IBaseRepository<ProductionPlan> productionPlanRepository;
         private readonly IProductionPlanService _productionPlanService;
         private readonly IMapper _mapper;
+        private readonly IBomService _bomService;
 
         public ProductionOrderService(
             IBaseRepository<ProductionOrder> productionorderbase, 
             IBaseRepository<ProductionPlan> productionPlanRepository,
             IProductionPlanService productionPlanService,
-            IMapper mapper)
+            IMapper mapper,
+            IBomService bomService)
         {
             this.productionorderbase = productionorderbase;
             this.productionPlanRepository = productionPlanRepository;
             this._productionPlanService = productionPlanService;
             this._mapper = mapper;
+            this._bomService = bomService;
         }
         
         /// <summary>
@@ -344,6 +349,70 @@ namespace SqlsugarService.Application.Service.ProductionOrders
             var now = DateTime.Now;
             var timePart = now.ToString("yyyyMMddHHmmssfff");
             return $"GDBH{timePart}";
+        }
+
+        /// <summary>
+        /// 根据生产工单ID获取工艺路线信息
+        /// </summary>
+        /// <param name="productionOrderId">生产工单ID</param>
+        /// <param name="includeDeleted">是否包含已删除的工单，默认true</param>
+        /// <returns>工艺路线信息</returns>
+        public async Task<ApiResult<GetRoutingDto>> GetProductionOrderRouting(Guid productionOrderId, bool includeDeleted = true)
+        {
+            try
+            {
+                // 1. 根据生产工单ID获取生产工单信息
+                var query = productionorderbase.AsQueryable().Where(po => po.Id == productionOrderId);
+                
+                // 如果不包含已删除的工单，则添加删除过滤条件
+                if (!includeDeleted)
+                {
+                    query = query.Where(po => !po.IsDeleted);
+                }
+                
+                var productionOrder = await query.FirstAsync();
+
+                if (productionOrder == null)
+                {
+                    var message = includeDeleted ? 
+                        $"生产工单不存在，ID: {productionOrderId}" : 
+                        $"生产工单不存在或已被删除，ID: {productionOrderId}";
+                    return ApiResult<GetRoutingDto>.Fail(message, ResultCode.Error);
+                }
+
+                // 2. 根据生产工单中的计划ID获取生产计划信息
+                if (productionOrder.ProductionPlanId == Guid.Empty)
+                {
+                    return ApiResult<GetRoutingDto>.Fail("生产工单未关联生产计划", ResultCode.Error);
+                }
+
+                var productionPlan = await productionPlanRepository.AsQueryable()
+                    .Where(pp => pp.Id == productionOrder.ProductionPlanId && !pp.IsDeleted)
+                    .FirstAsync();
+
+                if (productionPlan == null)
+                {
+                    return ApiResult<GetRoutingDto>.Fail($"关联的生产计划不存在，计划ID: {productionOrder.ProductionPlanId}", ResultCode.Error);
+                }
+
+                // 3. 根据生产计划中的BOM ID获取工艺路线信息
+                if (productionPlan.BomId == Guid.Empty)
+                {
+                    return ApiResult<GetRoutingDto>.Fail("生产计划未关联BOM", ResultCode.Error);
+                }
+
+                var routingResult = await _bomService.GetRoutingByBomIdAsync(productionPlan.BomId);
+                if (!routingResult.IsSuc)
+                {
+                    return ApiResult<GetRoutingDto>.Fail(routingResult.Msg ?? "获取工艺路线信息失败", routingResult.Code);
+                }
+
+                return ApiResult<GetRoutingDto>.Success(routingResult.Data, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<GetRoutingDto>.Fail($"获取生产工单工艺路线失败：{ex.Message}", ResultCode.Error);
+            }
         }
     }
 }

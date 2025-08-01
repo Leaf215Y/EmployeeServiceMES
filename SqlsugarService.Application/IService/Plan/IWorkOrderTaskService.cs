@@ -52,5 +52,12 @@ namespace SqlsugarService.Application.IService.Plan
         /// </summary>
         /// <returns>所有工单任务</returns>
         Task<ApiResult<List<GetWorkOrderTaskDto>>> GetAllWorkOrderTasksAsync();
+
+        /// <summary>
+        /// 批量派工（支持单个和批量）
+        /// </summary>
+        /// <param name="dispatchWorkDtos">派工信息列表</param>
+        /// <returns>操作结果</returns>
+        Task<ApiResult> BatchDispatchWorkAsync(List<DispatchWorkDto> dispatchWorkDtos);
     }
 }

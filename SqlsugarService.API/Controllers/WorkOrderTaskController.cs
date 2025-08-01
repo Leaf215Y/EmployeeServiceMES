@@ -176,5 +176,23 @@ namespace SqlsugarService.API.Controllers
 
             return Ok(new { Success = true, Data = inspectionTypeOptions });
         }
+
+        /// <summary>
+        /// 批量派工（支持单个和批量）
+        /// 功能：1. 添加派工表记录 2. 自动更新工单任务状态为"已派工"
+        /// </summary>
+        /// <param name="dispatchWorkDtos">派工信息列表</param>
+        /// <returns>操作结果</returns>
+        [HttpPost("batch-dispatch")]
+        public async Task<IActionResult> BatchDispatchWork([FromBody] List<DispatchWorkDto> dispatchWorkDtos)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var result = await _workOrderTaskService.BatchDispatchWorkAsync(dispatchWorkDtos);
+            return Ok(result);
+        }
     }
 }

@@ -48,7 +48,7 @@ namespace SqlsugarService.Application.AI.KouZi_AI
     /// - 系统错误：记录详细日志并返回通用错误信息
     /// </summary>
     /// 
-    public class KouZiAIService :  IKouZiAIService
+    public class KouZiAIService : IKouZiAIService
     {
         #region 私有字段
 
@@ -486,7 +486,7 @@ namespace SqlsugarService.Application.AI.KouZi_AI
                                 // 如果没有直接消息，需要轮询获取结果
                                 _logger.LogInformation($"需要轮询获取结果，ChatId: {chatId}, ConversationId: {conversationId}");
                                 var finalContent = await WaitForCompletionAsync(httpClient, chatId, conversationId);
-                                
+
                                 results.Add(new KouZiAIStreamResponseDto
                                 {
                                     Event = "conversation.message.completed",
@@ -1338,8 +1338,9 @@ namespace SqlsugarService.Application.AI.KouZi_AI
 
                         if (status == "completed")
                         {
-                            var messages = root.GetProperty("data").GetProperty("messages");
-                            if (messages.ValueKind == JsonValueKind.Array)
+                            // 检查是否存在messages字段
+                            if (root.GetProperty("data").TryGetProperty("messages", out var messages) &&
+                                messages.ValueKind == JsonValueKind.Array)
                             {
                                 var lastAssistantMessage = messages.EnumerateArray()
                                     .Where(m => m.GetProperty("role").GetString() == "assistant"
@@ -1350,6 +1351,12 @@ namespace SqlsugarService.Application.AI.KouZi_AI
                                 {
                                     return lastAssistantMessage.GetProperty("content").GetString() ?? "无响应内容";
                                 }
+                            }
+                            else
+                            {
+                                // 如果没有messages字段，可能是新的API响应格式，尝试其他字段
+                                _logger.LogWarning("响应中没有messages字段，可能是新的API格式");
+                                return "响应完成但格式不匹配";
                             }
                             return "响应完成但无内容";
                         }

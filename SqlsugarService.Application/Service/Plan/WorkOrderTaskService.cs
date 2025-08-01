@@ -493,5 +493,90 @@ namespace SqlsugarService.Application.Service.Plan
                 return ApiResult<List<GetWorkOrderTaskDto>>.Fail($"获取所有工单任务失败：{ex.Message}", ResultCode.Error);
             }
         }
+
+        /// <summary>
+        /// 批量派工（支持单个和批量）
+        /// </summary>
+        public async Task<ApiResult> BatchDispatchWorkAsync(List<DispatchWorkDto> dispatchWorkDtos)
+        {
+            try
+            {
+                if (dispatchWorkDtos == null || !dispatchWorkDtos.Any())
+                {
+                    return ApiResult.Fail("派工信息不能为空", ResultCode.ValidationError);
+                }
+
+                await _db.Ado.BeginTranAsync();
+
+                try
+                {
+                    var dispatchWorkEntities = new List<Dispatchwork>();
+                    var workOrderTasksToUpdate = new List<WorkOrderTaskEntity>();
+
+                    foreach (var dto in dispatchWorkDtos)
+                    {
+                        // 验证工单任务是否存在
+                        var workOrderTask = await _db.Queryable<WorkOrderTaskEntity>()
+                            .FirstAsync(x => x.Id == dto.WorkOrderTaskEntityId);
+
+                        if (workOrderTask == null)
+                        {
+                            await _db.Ado.RollbackTranAsync();
+                            return ApiResult.Fail($"工单任务ID {dto.WorkOrderTaskEntityId} 不存在", ResultCode.NotFound);
+                        }
+
+                        // 检查是否已经派工
+                        var existingDispatch = await _db.Queryable<Dispatchwork>()
+                            .FirstAsync(x => x.WorkOrderTaskEntityId == dto.WorkOrderTaskEntityId);
+
+                        if (existingDispatch != null)
+                        {
+                            await _db.Ado.RollbackTranAsync();
+                            return ApiResult.Fail($"工单任务 {workOrderTask.TaskName} 已经派工，不能重复派工", ResultCode.AlreadyExists);
+                        }
+
+                        // 创建派工实体
+                        var dispatchWork = new Dispatchwork
+                        {
+                            Id = Guid.NewGuid(),
+                            WorkOrderTaskEntityId = dto.WorkOrderTaskEntityId,
+                            TeamName = dto.TeamName,
+                            Teamprincipal = dto.Teamprincipal,
+                            OtherMembers = dto.OtherMembers,
+                            QualityTestingDept = dto.QualityTestingDept,
+                            QualityTestingPeople = dto.QualityTestingPeople,
+                            Descr = dto.Descr,
+                            CreatedAt = DateTime.Now,
+                            UpdatedAt = DateTime.Now
+                        };
+
+                        dispatchWorkEntities.Add(dispatchWork);
+
+                        // 更新工单任务状态为"已派工"
+                        workOrderTask.Status = "已派工";
+                        workOrderTask.UpdatedAt = DateTime.Now;
+                        workOrderTasksToUpdate.Add(workOrderTask);
+                    }
+
+                    // 批量插入派工记录
+                    await _db.Insertable(dispatchWorkEntities).ExecuteCommandAsync();
+
+                    // 批量更新工单任务状态
+                    await _db.Updateable(workOrderTasksToUpdate).ExecuteCommandAsync();
+
+                    await _db.Ado.CommitTranAsync();
+                    return ApiResult.Success(ResultCode.Success);
+                }
+                catch (Exception)
+                {
+                    await _db.Ado.RollbackTranAsync();
+                    throw;
+                }
+            }
+            catch (Exception ex)
+            {
+                return ApiResult.Fail($"派工失败：{ex.Message}", ResultCode.Error);
+            }
+        }
     }
 }

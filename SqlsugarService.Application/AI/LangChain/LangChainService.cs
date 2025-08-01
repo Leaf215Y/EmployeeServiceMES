@@ -1,9 +1,8 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.ChatCompletion;
-using Microsoft.SemanticKernel.Connectors.OpenAI;
 using SqlsugarService.Application.AI.LangChain.Dtos;
+using SqlsugarService.Application.AI.KouZi_AI;
+using SqlsugarService.Application.AI.KouZi_AI.Dtos;
 using System.Diagnostics;
 using System.Text.Json;
 
@@ -11,9 +10,9 @@ namespace SqlsugarService.Application.AI.LangChain
 {
     /// <summary>
     /// LangChain服务实现
-    /// 
-    /// 基于LangChain.NET库实现的智能对话服务，提供以下功能：
-    /// - 基础对话功能 - 与大语言模型进行交互
+    ///
+    /// 基于扣子AI实现的智能对话服务，提供以下功能：
+    /// - 基础对话功能 - 与扣子AI进行交互
     /// - 对话历史记忆 - 保持上下文连贯性
     /// - 链式工具调用 - 支持复杂的多步骤任务
     /// - 自定义提示词模板 - 控制AI的行为和输出
@@ -33,20 +32,25 @@ namespace SqlsugarService.Application.AI.LangChain
         private readonly ILogger<LangChainService> _logger;
 
         /// <summary>
-        /// Semantic Kernel 实例
+        /// 扣子AI服务
         /// </summary>
-        private readonly Kernel _kernel;
-
-        /// <summary>
-        /// 聊天完成服务
-        /// </summary>
-        private readonly IChatCompletionService _chatCompletionService;
+        private readonly IKouZiAIService _kouziAIService;
 
         /// <summary>
         /// 会话记忆管理器
         /// 用于存储不同用户的对话历史
         /// </summary>
-        private readonly Dictionary<string, ChatHistory> _memoryStore = new();
+        private readonly Dictionary<string, List<ChatMessage>> _memoryStore = new();
+
+        /// <summary>
+        /// 聊天消息类
+        /// </summary>
+        public class ChatMessage
+        {
+            public string Role { get; set; } = string.Empty;
+            public string Content { get; set; } = string.Empty;
+            public DateTime Timestamp { get; set; } = DateTime.Now;
+        }
 
         #endregion
 
@@ -57,35 +61,17 @@ namespace SqlsugarService.Application.AI.LangChain
         /// </summary>
         /// <param name="configuration">配置服务</param>
         /// <param name="logger">日志记录器</param>
+        /// <param name="kouziAIService">扣子AI服务</param>
         public LangChainService(
             IConfiguration configuration,
-            ILogger<LangChainService> logger)
+            ILogger<LangChainService> logger,
+            IKouZiAIService kouziAIService)
         {
             _configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+            _kouziAIService = kouziAIService ?? throw new ArgumentNullException(nameof(kouziAIService));
 
-            // 创建 Kernel Builder
-            var builder = Kernel.CreateBuilder();
-
-            // 获取配置
-            var apiKey = _configuration["LangChain:ApiKey"] ?? throw new InvalidOperationException("未配置LangChain:ApiKey");
-            var endpoint = _configuration["LangChain:ApiBaseUrl"];
-
-            // 根据配置添加聊天完成服务
-            if (!string.IsNullOrEmpty(endpoint) && endpoint.Contains("azure"))
-            {
-                // Azure OpenAI
-                var deploymentName = _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo";
-                builder.AddAzureOpenAIChatCompletion(deploymentName, endpoint, apiKey);
-            }
-            else
-            {
-                // OpenAI
-                builder.AddOpenAIChatCompletion(_configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo", apiKey);
-            }
-
-            _kernel = builder.Build();
-            _chatCompletionService = _kernel.GetRequiredService<IChatCompletionService>();
+            _logger.LogInformation("LangChain服务已初始化，使用扣子AI作为底层AI服务");
         }
 
         #endregion
@@ -93,7 +79,7 @@ namespace SqlsugarService.Application.AI.LangChain
         #region 公共方法
 
         /// <summary>
-        /// 发送消息到Semantic Kernel并获取回复
+        /// 发送消息到扣子AI并获取回复
         /// </summary>
         /// <param name="request">请求参数</param>
         /// <returns>AI回复内容</returns>
@@ -104,7 +90,7 @@ namespace SqlsugarService.Application.AI.LangChain
 
             try
             {
-                _logger.LogInformation("开始处理Semantic Kernel消息，内容长度: {Length}", request.Content?.Length ?? 0);
+                _logger.LogInformation("开始处理LangChain消息（使用扣子AI），内容长度: {Length}", request.Content?.Length ?? 0);
 
                 // 验证请求
                 if (string.IsNullOrWhiteSpace(request.Content))
@@ -113,67 +99,76 @@ namespace SqlsugarService.Application.AI.LangChain
                 }
 
                 // 获取配置
-                var modelName = request.ModelName ?? _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo";
-                var temperature = request.Temperature ?? float.Parse(_configuration["LangChain:Temperature"] ?? "0.7");
                 var systemPrompt = request.SystemPrompt ?? _configuration["LangChain:SystemPrompt"] ?? "你是一个有用的AI助手。";
 
                 // 生成会话ID
                 var sessionId = request.SessionId ?? Guid.NewGuid().ToString();
                 var memoryKey = $"{request.UserId}:{sessionId}";
 
-                // 获取或创建聊天历史
-                var chatHistory = GetOrCreateChatHistory(memoryKey, request.EnableMemory);
+                // 构建完整的消息内容
+                string fullContent = request.Content;
 
-                // 添加系统消息（如果聊天历史为空）
-                if (chatHistory.Count == 0)
-                {
-                    chatHistory.AddSystemMessage(systemPrompt);
-                }
-
-                // 添加用户消息
-                chatHistory.AddUserMessage(request.Content);
-
-                // 创建执行设置
-                var executionSettings = new OpenAIPromptExecutionSettings
-                {
-                    Temperature = temperature,
-                    ModelId = modelName
-                };
-
-                // 发送消息并获取回复
-                var result = await _chatCompletionService.GetChatMessageContentAsync(chatHistory, executionSettings);
-
-                // 如果启用记忆，保存AI回复到聊天历史
+                // 如果启用记忆，获取历史对话并构建上下文
                 if (request.EnableMemory)
                 {
-                    chatHistory.AddAssistantMessage(result.Content ?? string.Empty);
-                }
+                    var chatHistory = GetOrCreateChatHistory(memoryKey, true);
 
-                // 构建响应
-                response.Success = true;
-                response.Content = result.Content;
-                response.SessionId = sessionId;
-                response.ModelName = modelName;
-                response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
-
-                // 设置令牌使用情况（如果可用）
-                if (result.Metadata?.TryGetValue("Usage", out var usageObj) == true && usageObj is Dictionary<string, object> usage)
-                {
-                    response.TokenUsage = new TokenUsage
+                    // 添加当前用户消息到历史
+                    chatHistory.Add(new ChatMessage
                     {
-                        PromptTokens = usage.TryGetValue("PromptTokens", out var promptTokens) ? Convert.ToInt32(promptTokens) : 0,
-                        CompletionTokens = usage.TryGetValue("CompletionTokens", out var completionTokens) ? Convert.ToInt32(completionTokens) : 0,
-                        TotalTokens = usage.TryGetValue("TotalTokens", out var totalTokens) ? Convert.ToInt32(totalTokens) : 0
-                    };
+                        Role = "user",
+                        Content = request.Content,
+                        Timestamp = DateTime.Now
+                    });
+
+                    // 构建包含历史的完整消息
+                    fullContent = BuildContextualMessage(chatHistory, systemPrompt);
+                }
+                else
+                {
+                    // 不启用记忆时，只使用系统提示词和当前消息
+                    fullContent = $"{systemPrompt}\n\n用户: {request.Content}";
                 }
 
-                _logger.LogInformation("Semantic Kernel消息处理成功，耗时: {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
+                // 调用扣子AI服务
+                var kouziResponse = await _kouziAIService.QuickSendAsync(fullContent, request.UserId);
+
+                if (kouziResponse.Success)
+                {
+                    // 如果启用记忆，保存AI回复到历史
+                    if (request.EnableMemory)
+                    {
+                        var chatHistory = GetOrCreateChatHistory(memoryKey, true);
+                        chatHistory.Add(new ChatMessage
+                        {
+                            Role = "assistant",
+                            Content = kouziResponse.Content ?? string.Empty,
+                            Timestamp = DateTime.Now
+                        });
+                    }
+
+                    // 构建响应
+                    response.Success = true;
+                    response.Content = kouziResponse.Content;
+                    response.SessionId = sessionId;
+                    response.ModelName = "KouZi-AI";
+                    response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
+
+                    _logger.LogInformation("LangChain消息处理成功（使用扣子AI），耗时: {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
+                }
+                else
+                {
+                    response.Success = false;
+                    response.ErrorMessage = kouziResponse.ErrorMessage ?? "扣子AI调用失败";
+                    response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
+                }
+
                 return response;
             }
             catch (Exception ex)
             {
                 stopwatch.Stop();
-                _logger.LogError(ex, "Semantic Kernel消息处理失败: {Message}", ex.Message);
+                _logger.LogError(ex, "LangChain消息处理失败: {Message}", ex.Message);
 
                 response.Success = false;
                 response.ErrorMessage = $"处理失败: {ex.Message}";
@@ -246,24 +241,25 @@ namespace SqlsugarService.Application.AI.LangChain
         /// 健康检查
         /// </summary>
         /// <returns>服务是否正常</returns>
-        public Task<bool> HealthCheckAsync()
+        public async Task<bool> HealthCheckAsync()
         {
             try
             {
-                var apiKey = _configuration["LangChain:ApiKey"];
-                if (string.IsNullOrEmpty(apiKey))
+                // 检查扣子AI服务是否可用
+                var kouziHealthy = await _kouziAIService.HealthCheckAsync();
+                if (!kouziHealthy)
                 {
-                    _logger.LogWarning("LangChain健康检查失败: 未配置API密钥");
-                    return Task.FromResult(false);
+                    _logger.LogWarning("LangChain健康检查失败: 扣子AI服务不可用");
+                    return false;
                 }
 
                 _logger.LogInformation("LangChain健康检查通过");
-                return Task.FromResult(true);
+                return true;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "LangChain健康检查失败: {Message}", ex.Message);
-                return Task.FromResult(false);
+                return false;
             }
         }
 
@@ -277,21 +273,116 @@ namespace SqlsugarService.Application.AI.LangChain
         /// <param name="memoryKey">记忆键</param>
         /// <param name="enableMemory">是否启用记忆</param>
         /// <returns>聊天历史对象</returns>
-        private ChatHistory GetOrCreateChatHistory(string memoryKey, bool enableMemory)
+        private List<ChatMessage> GetOrCreateChatHistory(string memoryKey, bool enableMemory)
         {
             if (!enableMemory)
             {
-                return new ChatHistory();
+                return new List<ChatMessage>();
             }
 
             if (!_memoryStore.TryGetValue(memoryKey, out var chatHistory))
             {
-                chatHistory = new ChatHistory();
+                chatHistory = new List<ChatMessage>();
                 _memoryStore[memoryKey] = chatHistory;
                 _logger.LogDebug("为 {MemoryKey} 创建新的聊天历史", memoryKey);
             }
 
             return chatHistory;
+        }
+
+        /// <summary>
+        /// 构建包含上下文的消息
+        /// </summary>
+        /// <param name="chatHistory">聊天历史</param>
+        /// <param name="systemPrompt">系统提示词</param>
+        /// <returns>完整的上下文消息</returns>
+        private string BuildContextualMessage(List<ChatMessage> chatHistory, string systemPrompt)
+        {
+            var contextBuilder = new System.Text.StringBuilder();
+
+            // 添加系统提示词
+            contextBuilder.AppendLine(systemPrompt);
+            contextBuilder.AppendLine();
+
+            // 添加历史对话（最近的10轮对话）
+            var recentHistory = chatHistory.TakeLast(20).ToList(); // 最近10轮对话（用户+助手=20条消息）
+
+            if (recentHistory.Count > 1) // 如果有历史对话
+            {
+                contextBuilder.AppendLine("以下是之前的对话历史：");
+                foreach (var message in recentHistory.Take(recentHistory.Count - 1)) // 排除当前消息
+                {
+                    var roleText = message.Role == "user" ? "用户" : "助手";
+                    contextBuilder.AppendLine($"{roleText}: {message.Content}");
+                }
+                contextBuilder.AppendLine();
+            }
+
+            // 添加当前用户消息
+            var currentMessage = recentHistory.LastOrDefault();
+            if (currentMessage != null)
+            {
+                contextBuilder.AppendLine($"当前用户问题: {currentMessage.Content}");
+            }
+
+            return contextBuilder.ToString();
+        }
+
+        /// <summary>
+        /// 构建包含工具信息的消息
+        /// </summary>
+        /// <param name="request">工具请求</param>
+        /// <param name="systemPrompt">系统提示词</param>
+        /// <param name="memoryKey">记忆键</param>
+        /// <returns>完整的工具消息</returns>
+        private string BuildToolMessage(LangChainToolRequestDto request, string systemPrompt, string memoryKey)
+        {
+            var messageBuilder = new System.Text.StringBuilder();
+
+            // 添加系统提示词
+            messageBuilder.AppendLine(systemPrompt);
+            messageBuilder.AppendLine();
+
+            // 如果有工具定义，添加工具信息
+            if (request.Tools != null && request.Tools.Any())
+            {
+                messageBuilder.AppendLine("可用工具：");
+                foreach (var tool in request.Tools)
+                {
+                    messageBuilder.AppendLine($"- {tool.Function.Name}: {tool.Function.Description}");
+                    if (tool.Function.Parameters?.Properties != null && tool.Function.Parameters.Properties.Any())
+                    {
+                        messageBuilder.AppendLine("  参数：");
+                        foreach (var param in tool.Function.Parameters.Properties)
+                        {
+                            messageBuilder.AppendLine($"    - {param.Key}: {param.Value}");
+                        }
+                    }
+                }
+                messageBuilder.AppendLine();
+            }
+
+            // 如果启用记忆，添加历史对话
+            if (request.EnableMemory)
+            {
+                var chatHistory = GetOrCreateChatHistory(memoryKey, true);
+                if (chatHistory.Any())
+                {
+                    messageBuilder.AppendLine("对话历史：");
+                    var recentHistory = chatHistory.TakeLast(10).ToList();
+                    foreach (var message in recentHistory)
+                    {
+                        var roleText = message.Role == "user" ? "用户" : "助手";
+                        messageBuilder.AppendLine($"{roleText}: {message.Content}");
+                    }
+                    messageBuilder.AppendLine();
+                }
+            }
+
+            // 添加当前用户消息
+            messageBuilder.AppendLine($"当前用户问题: {request.Content}");
+
+            return messageBuilder.ToString();
         }
 
         /// <summary>
@@ -306,7 +397,7 @@ namespace SqlsugarService.Application.AI.LangChain
 
             try
             {
-                _logger.LogInformation("开始处理带工具的Semantic Kernel消息，工具数量: {ToolCount}", request.Tools?.Count ?? 0);
+                _logger.LogInformation("开始处理带工具的LangChain消息（使用扣子AI），工具数量: {ToolCount}", request.Tools?.Count ?? 0);
 
                 // 验证请求
                 if (string.IsNullOrWhiteSpace(request.Content))
@@ -315,53 +406,54 @@ namespace SqlsugarService.Application.AI.LangChain
                 }
 
                 // 获取配置
-                var modelName = request.ModelName ?? _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo";
-                var temperature = request.Temperature ?? float.Parse(_configuration["LangChain:Temperature"] ?? "0.7");
                 var systemPrompt = request.SystemPrompt ?? _configuration["LangChain:SystemPrompt"] ?? "你是一个MES系统的智能助手，可以帮助用户查询数据和执行操作。";
 
                 // 生成会话ID
                 var sessionId = request.SessionId ?? Guid.NewGuid().ToString();
                 var memoryKey = $"{request.UserId}:{sessionId}";
 
-                // 获取或创建聊天历史
-                var chatHistory = GetOrCreateChatHistory(memoryKey, request.EnableMemory);
+                // 构建包含工具信息的完整消息
+                string fullContent = BuildToolMessage(request, systemPrompt, memoryKey);
 
-                // 添加系统消息（如果聊天历史为空）
-                if (chatHistory.Count == 0)
+                // 调用扣子AI服务
+                var kouziResponse = await _kouziAIService.QuickSendAsync(fullContent, request.UserId);
+
+                if (kouziResponse.Success)
                 {
-                    chatHistory.AddSystemMessage(systemPrompt);
+                    // 如果启用记忆，保存对话历史
+                    if (request.EnableMemory)
+                    {
+                        var chatHistory = GetOrCreateChatHistory(memoryKey, true);
+                        chatHistory.Add(new ChatMessage
+                        {
+                            Role = "user",
+                            Content = request.Content,
+                            Timestamp = DateTime.Now
+                        });
+                        chatHistory.Add(new ChatMessage
+                        {
+                            Role = "assistant",
+                            Content = kouziResponse.Content ?? string.Empty,
+                            Timestamp = DateTime.Now
+                        });
+                    }
+
+                    response.Success = true;
+                    response.Content = kouziResponse.Content;
+                    response.SessionId = sessionId;
+                    response.ModelName = "KouZi-AI";
+                    response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
+                    response.ToolCalls = new List<ToolCall>(); // 扣子AI内置工具调用，不需要额外处理
+                    response.RequiresAction = false;
+
+                    _logger.LogInformation("带工具的LangChain消息处理成功（使用扣子AI），耗时: {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
                 }
-
-                // 添加用户消息
-                chatHistory.AddUserMessage(request.Content);
-
-                // 创建执行设置
-                var executionSettings = new OpenAIPromptExecutionSettings
+                else
                 {
-                    Temperature = temperature,
-                    ModelId = modelName,
-                    // 注意：工具调用功能需要额外的配置，这里暂时提供基础实现
-                    ToolCallBehavior = ToolCallBehavior.AutoInvokeKernelFunctions
-                };
-
-                // 发送消息并获取回复
-                var result = await _chatCompletionService.GetChatMessageContentAsync(chatHistory, executionSettings);
-
-                // 如果启用记忆，保存AI回复到聊天历史
-                if (request.EnableMemory)
-                {
-                    chatHistory.AddAssistantMessage(result.Content ?? string.Empty);
+                    response.Success = false;
+                    response.ErrorMessage = kouziResponse.ErrorMessage ?? "扣子AI调用失败";
+                    response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
                 }
-
-                response.Success = true;
-                response.Content = result.Content;
-                response.SessionId = sessionId;
-                response.ModelName = modelName;
-                response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
-                response.ToolCalls = new List<ToolCall>(); // 暂时返回空列表，需要进一步实现工具调用解析
-                response.RequiresAction = false;
-
-                _logger.LogInformation("带工具的Semantic Kernel消息处理成功，耗时: {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
 
                 return response;
             }
@@ -389,7 +481,7 @@ namespace SqlsugarService.Application.AI.LangChain
 
             try
             {
-                _logger.LogInformation("提交工具执行结果，工具调用ID: {ToolCallId}", request.ToolCallId);
+                _logger.LogInformation("提交工具执行结果（使用扣子AI），工具调用ID: {ToolCallId}", request.ToolCallId);
 
                 // 验证请求
                 if (string.IsNullOrWhiteSpace(request.ToolCallId))
@@ -403,39 +495,54 @@ namespace SqlsugarService.Application.AI.LangChain
                 }
 
                 // 获取配置
-                var modelName = _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo";
-                var temperature = float.Parse(_configuration["LangChain:Temperature"] ?? "0.7");
                 var systemPrompt = _configuration["LangChain:SystemPrompt"] ?? "你是一个MES系统的智能助手。";
 
                 // 获取聊天历史
                 var memoryKey = $"{request.UserId}:{request.SessionId}";
                 var chatHistory = GetOrCreateChatHistory(memoryKey, true);
 
-                // 添加工具执行结果作为系统消息
-                chatHistory.AddSystemMessage($"工具 {request.ToolCallId} 的执行结果: {request.Output}");
-
-                // 创建执行设置
-                var executionSettings = new OpenAIPromptExecutionSettings
+                // 添加工具执行结果到历史
+                chatHistory.Add(new ChatMessage
                 {
-                    Temperature = temperature,
-                    ModelId = modelName
-                };
+                    Role = "system",
+                    Content = $"工具 {request.ToolCallId} 的执行结果: {request.Output}",
+                    Timestamp = DateTime.Now
+                });
 
-                // 发送消息并获取回复
-                var result = await _chatCompletionService.GetChatMessageContentAsync(chatHistory, executionSettings);
+                // 构建包含工具结果的消息
+                var contextMessage = BuildContextualMessage(chatHistory, systemPrompt);
+                contextMessage += $"\n\n请根据上述工具执行结果，为用户提供最终的回答。";
 
-                // 保存AI回复到聊天历史
-                chatHistory.AddAssistantMessage(result.Content ?? string.Empty);
+                // 调用扣子AI服务
+                var kouziResponse = await _kouziAIService.QuickSendAsync(contextMessage, request.UserId);
 
-                response.Success = true;
-                response.Content = result.Content;
-                response.SessionId = request.SessionId;
-                response.ModelName = modelName;
-                response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
-                response.ToolCalls = new List<ToolCall>(); // 暂时返回空列表
-                response.RequiresAction = false;
+                if (kouziResponse.Success)
+                {
+                    // 保存AI回复到聊天历史
+                    chatHistory.Add(new ChatMessage
+                    {
+                        Role = "assistant",
+                        Content = kouziResponse.Content ?? string.Empty,
+                        Timestamp = DateTime.Now
+                    });
 
-                _logger.LogInformation("工具结果提交处理成功，耗时: {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
+                    response.Success = true;
+                    response.Content = kouziResponse.Content;
+                    response.SessionId = request.SessionId;
+                    response.ModelName = "KouZi-AI";
+                    response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
+                    response.ToolCalls = new List<ToolCall>();
+                    response.RequiresAction = false;
+
+                    _logger.LogInformation("工具结果提交处理成功（使用扣子AI），耗时: {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
+                }
+                else
+                {
+                    response.Success = false;
+                    response.ErrorMessage = kouziResponse.ErrorMessage ?? "扣子AI调用失败";
+                    response.ProcessingTimeMs = stopwatch.ElapsedMilliseconds;
+                }
+
                 return response;
             }
             catch (Exception ex)

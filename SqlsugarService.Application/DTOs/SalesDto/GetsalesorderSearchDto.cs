@@ -10,7 +10,7 @@ namespace SqlsugarService.Application.DTOs.SalesDto
     /// <summary>
     /// 销售单查询条件
     /// </summary>
-    public class GetsalesorderSearchDto:Seach
+    public class GetsalesorderSearchDto : Seach
     {
         /// <summary>
         /// 销售单号
@@ -21,5 +21,15 @@ namespace SqlsugarService.Application.DTOs.SalesDto
         /// 销售单名称
         /// </summary>
         public string? SalesName { get; set; }
+
+        /// <summary>
+        /// 客户名称
+        /// </summary>
+        public string? CustomerName { get; set; }
+
+        /// <summary>
+        /// 订单状态
+        /// </summary>
+        public string? OrderStatus { get; set; }
     }
 }

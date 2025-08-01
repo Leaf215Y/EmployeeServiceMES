@@ -17,9 +17,13 @@ using SqlsugarService.Application.IService.Plan;
 using SqlsugarService.Application.Service.Plan;
 using SqlsugarService.Application.IService.Process.BomManagement;
 using SqlsugarService.Application.Service.Process.BomManagement;
+using SqlsugarService.Application.IService.ProductionOrders;
+using SqlsugarService.Application.Service.ProductionOrders;
 using SqlsugarService.Application.AI.KouZi_AI;
 using SqlsugarService.Application.IService.LMZWorkSchedule;
 using SqlsugarService.Application.Service.LMZWorkSchedule;
+using SqlsugarService.Application.AI.LangChain;
+using SqlsugarService.Application.AI.MES;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,7 +49,7 @@ builder.Services.AddSwaggerGen(c =>
     {
         c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
     }
-    
+
     // 确保包含所有控制器
     c.DocInclusionPredicate((name, api) => true);
 });
@@ -54,14 +58,14 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddHttpClient("KouZiAI", (serviceProvider, client) =>
 {
     var configuration = serviceProvider.GetRequiredService<IConfiguration>();
-    
+
     // 从配置文件读取设置
     var apiBaseUrl = configuration["KouZiAI:ApiBaseUrl"] ?? "https://api.coze.cn";
     var apiToken = configuration["KouZiAI:ApiToken"];
     var timeoutMinutes = configuration.GetValue<int>("KouZiAI:TimeoutMinutes", 5);
-    
+
     client.BaseAddress = new Uri(apiBaseUrl);
-    
+
     // 如果配置了API Token，则添加认证头
     if (!string.IsNullOrEmpty(apiToken) && apiToken != "YOUR_API_TOKEN_HERE")
     {
@@ -73,13 +77,15 @@ builder.Services.AddHttpClient("KouZiAI", (serviceProvider, client) =>
         var logger = serviceProvider.GetService<ILogger<Program>>();
         logger?.LogWarning("KouZiAI API Token 未正确配置，请检查 appsettings.json 中的 KouZiAI:ApiToken 配置");
     }
-    
+
     client.Timeout = TimeSpan.FromMinutes(timeoutMinutes);
-    
+
     // 设置其他默认头部
     client.DefaultRequestHeaders.Add("User-Agent", "SqlsugarService/1.0");
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
+
+// 注意：不再需要为 Semantic Kernel 配置 HttpClient，它有自己的 HTTP 处理机制
 
 builder.Services.AddScoped<SqlSugarDbContext>();
 // 关键：注册ISqlSugarClient，从SqlSugarDbContext中获取实例
@@ -92,11 +98,13 @@ builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 // 注册数据库初始化服务
 builder.Services.AddScoped<SqlsugarService.Infrastructure.Services.DatabaseInitializationService>();
 
-builder.Services.AddScoped<IUserService,UserService>();
+builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ISalesService, SalesService>();
 builder.Services.AddScoped<IProductEntityService, ProductEntityService>();
 builder.Services.AddScoped<IProductionPlanService, ProductionPlanService>();
 builder.Services.AddScoped<IBomService, BomService>();
+builder.Services.AddScoped<IProductionOrderService, ProductionOrderService>();
+builder.Services.AddScoped<IBomDecompositionService, BomDecompositionService>();
 
 // 注册 LMZ 排工系统服务
 builder.Services.AddScoped<SqlsugarService.Application.IService.LMZWorkSchedule.ILMZWorkScheduleService, SqlsugarService.Application.Service.LMZWorkSchedule.LMZWorkScheduleService>();
@@ -107,11 +115,23 @@ builder.Services.AddAutoMapper(x =>
     x.AddProfile(new Mapperfiles());
 });
 // 注册物料服务
-builder.Services.AddScoped<IMaterialService,MaterialService>();
+builder.Services.AddScoped<IMaterialService, MaterialService>();
 builder.Services.AddScoped<IProcessCompositionService, ProcessCompositionService>();
 
 // 注册 KouziAI 服务
 builder.Services.AddScoped<IKouZiAIService, KouZiAIService>();
+
+// 注册 Semantic Kernel 服务 (原 LangChain 服务，现已迁移到 Microsoft Semantic Kernel)
+builder.Services.AddScoped<ILangChainService, LangChainService>();
+
+// 注册 MES 工具服务
+builder.Services.AddScoped<IMESToolService, MESToolService>();
+
+// 注册 MES 知识库服务
+builder.Services.AddScoped<IMESKnowledgeService, MESKnowledgeService>();
+
+// 注册 MES 专用 LangChain 服务
+builder.Services.AddScoped<IMESLangChainService, MESLangChainService>();
 
 var app = builder.Build();
 

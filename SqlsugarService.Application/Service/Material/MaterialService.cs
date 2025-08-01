@@ -191,7 +191,7 @@ namespace SqlsugarService.Application.Service.Material
                 // 在所有节点中查找当前父节点的子节点
                 // 子节点的特征：ParentId 等于当前节点的 Id
                 var children = allNodes.Where(n => n.ParentId == parent.Id).ToList();
-                
+
                 // 将找到的子节点赋值给父节点的Children属性
                 parent.Children = children;
 
@@ -325,7 +325,7 @@ namespace SqlsugarService.Application.Service.Material
                 // 步骤1：构建基础查询
                 // 创建物料表的查询对象
                 var query = _dbContext.Db.Queryable<MaterialEntity>();
-                
+
                 // 如果指定了分类ID，则添加分类过滤条件
                 if (categoryId != Guid.Empty)
                     query = query.Where(m => m.MaterialCategoryId == categoryId);
@@ -372,6 +372,67 @@ namespace SqlsugarService.Application.Service.Material
             catch (Exception ex)
             {
                 // 如果查询失败，返回错误信息
+                return ApiResult<PageResult<List<MaterialSimpleDto>>>.Fail(
+                    $"获取物料列表失败: {ex.Message}",
+                    ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 获取物料列表
+        /// </summary>
+        /// <param name="materialName">物料名称</param>
+        /// <param name="materialCode">物料编号</param>
+        /// <returns></returns>
+        public async Task<ApiResult<PageResult<List<MaterialSimpleDto>>>> GetMaterialListAsync(string? materialName = null, string? materialCode = null)
+        {
+            try
+            {
+                // 构建查询
+                var query = _dbContext.Db.Queryable<MaterialEntity>();
+
+                // 添加过滤条件
+                if (!string.IsNullOrEmpty(materialName))
+                    query = query.Where(m => m.MaterialName.Contains(materialName));
+
+                if (!string.IsNullOrEmpty(materialCode))
+                    query = query.Where(m => m.MaterialNumber.Contains(materialCode));
+
+                // 获取总数
+                var totalCount = await query.CountAsync();
+
+                // 执行查询并关联分类信息
+                var data = await query
+                    .LeftJoin<MaterialCategory>((m, c) => m.MaterialCategoryId == c.Id)
+                    .Select((m, c) => new MaterialSimpleDto
+                    {
+                        Id = m.Id,
+                        MaterialNumber = m.MaterialNumber ?? string.Empty,
+                        MaterialName = m.MaterialName ?? string.Empty,
+                        SpecificationModel = m.SpecificationModel ?? string.Empty,
+                        Unit = m.Unit ?? string.Empty,
+                        MaterialType = m.MaterialType ?? MaterialTypeEnum.Material,
+                        MaterialProperty = m.MaterialProperty ?? string.Empty,
+                        MaterialCategoryId = m.MaterialCategoryId,
+                        MaterialCategoryName = c.Name ?? string.Empty,
+                        Status = m.Status ?? "启用",
+                    })
+                    .OrderBy(m => m.MaterialNumber)
+                    .Take(100) // 限制返回数量
+                    .ToListAsync();
+
+                // 构建分页结果
+                var pageResult = new PageResult<List<MaterialSimpleDto>>
+                {
+                    Data = data,
+                    TotalCount = totalCount,
+                    TotalPage = (int)Math.Ceiling(totalCount * 1.0 / 100)
+                };
+
+                return ApiResult<PageResult<List<MaterialSimpleDto>>>.Success(pageResult, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
                 return ApiResult<PageResult<List<MaterialSimpleDto>>>.Fail(
                     $"获取物料列表失败: {ex.Message}",
                     ResultCode.Error);

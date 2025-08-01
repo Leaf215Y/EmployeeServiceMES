@@ -873,6 +873,59 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
             };
         }
 
+        /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 获取BOM树形结构
+        /// </summary>
+        /// <param name="productId">产品ID</param>
+        /// <returns></returns>
+        public async Task<object> GetBomTreeAsync(long productId)
+        {
+            try
+            {
+                // 模拟BOM树形结构数据
+                // 在实际实现中，这里应该根据productId查询真实的BOM数据
+                return new
+                {
+                    productId = productId,
+                    productName = $"产品_{productId}",
+                    bomTree = new[]
+                    {
+                        new
+                        {
+                            id = 1,
+                            name = "主要组件",
+                            children = new[]
+                            {
+                                new { id = 11, name = "子组件1", quantity = 2, unit = "个" },
+                                new { id = 12, name = "子组件2", quantity = 1, unit = "个" }
+                            }
+                        },
+                        new
+                        {
+                            id = 2,
+                            name = "辅助组件",
+                            children = new[]
+                            {
+                                new { id = 21, name = "辅助件1", quantity = 4, unit = "个" },
+                                new { id = 22, name = "辅助件2", quantity = 2, unit = "个" }
+                            }
+                        }
+                    },
+                    totalComponents = 6,
+                    generatedAt = DateTime.UtcNow
+                };
+            }
+            catch (Exception ex)
+            {
+                return new
+                {
+                    success = false,
+                    message = $"获取BOM树形结构失败: {ex.Message}",
+                    productId = productId
+                };
+            }
+        }
+
         #endregion
     }
 }

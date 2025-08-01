@@ -74,6 +74,11 @@ namespace SqlsugarService.Application.DTOs.PlanDto
         public decimal PlanQuantity { get; set; }
 
         /// <summary>
+        /// 完成数量
+        /// </summary>
+        public decimal CompletedQuantity { get; set; }
+
+        /// <summary>
         /// 计划开工时间
         /// </summary>
         public DateTime PlanStartTime { get; set; }

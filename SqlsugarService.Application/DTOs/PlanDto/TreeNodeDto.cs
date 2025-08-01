@@ -91,6 +91,16 @@ namespace SqlsugarService.Application.DTOs.PlanDto
         public bool IsExpandable { get; set; }
 
         /// <summary>
+        /// 节点层级（0为根节点）
+        /// </summary>
+        public int Level { get; set; }
+
+        /// <summary>
+        /// 父节点ID
+        /// </summary>
+        public string? ParentId { get; set; }
+
+        /// <summary>
         /// 子节点列表
         /// </summary>
         public List<TreeNodeDto> Children { get; set; } = new List<TreeNodeDto>();

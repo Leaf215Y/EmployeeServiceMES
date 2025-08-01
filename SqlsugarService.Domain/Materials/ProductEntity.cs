@@ -41,8 +41,8 @@ namespace SqlsugarService.Domain.Materials
         /// <summary>
         /// 产品类型
         /// </summary>
-        [SqlSugar.SugarColumn(IsIgnore = true)]
-        public MaterialTypeEnum? MaterialType { get; set; }
+        //[SqlSugar.SugarColumn(IsIgnore = true)]
+        //public MaterialTypeEnum MaterialType { get; set; }
 
         /// <summary>
         /// 产品属性 【自制、委外、外购、其他】

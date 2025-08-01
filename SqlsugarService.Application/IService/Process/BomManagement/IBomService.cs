@@ -73,5 +73,8 @@ namespace SqlsugarService.Application.IService.Process.BomManagement
         Task<ApiResult<List<GetBillOfMaterialsDto>>> GetMaterialsByProcessStepIdAsync(Guid processStepId);
         Task<ApiResult<List<GetProcessDto>>> GetProcessesByRouteIdAsync(Guid processRouteId);
         Task<ApiResult<GetRoutingDto>> GetRoutingByBomIdAsync(Guid bomId);
+
+        // 为 MES 工具服务提供的异步方法
+        Task<object> GetBomTreeAsync(long productId);
     }
 }

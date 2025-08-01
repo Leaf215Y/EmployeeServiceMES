@@ -1,6 +1,5 @@
 using SqlSugar;
 using SqlsugarService.Application.Service;
-using SqlsugarService.Domain;
 using SqlsugarService.Infrastructure.IRepository;
 using SqlsugarService.Infrastructure.Repository;
 using SqlsugarService.Infrastructure.DbContext;
@@ -8,7 +7,6 @@ using SqlsugarService.Application.IService;
 using SqlsugarService.Application.IService.Sales;
 using SqlsugarService.Application.Service.Sales;
 using SqlsugarService.API;
-using Microsoft.Extensions.DependencyInjection;
 using SqlsugarService.Application.IService.Material;
 using SqlsugarService.Application.Service.Material;
 using SqlsugarService.Application.IService.Process.ProcessComposition;
@@ -20,11 +18,8 @@ using SqlsugarService.Application.Service.Process.BomManagement;
 using SqlsugarService.Application.IService.ProductionOrders;
 using SqlsugarService.Application.Service.ProductionOrders;
 using SqlsugarService.Application.AI.KouZi_AI;
-using SqlsugarService.Application.IService.LMZWorkSchedule;
-using SqlsugarService.Application.Service.LMZWorkSchedule;
 using SqlsugarService.Application.AI.LangChain;
 using SqlsugarService.Application.AI.MES;
-using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 

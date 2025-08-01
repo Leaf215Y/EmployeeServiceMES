@@ -158,5 +158,56 @@ namespace SqlsugarService.API.Controllers.LMZWorkScheduleController
                     $"服务器异常: {ex.Message}", ResultCode.Error);
             }
         }
+
+        /// <summary>
+        /// 分页获取质检记录列表（只显示已质检状态）
+        /// </summary>
+        /// <param name="orderName">工单名称过滤</param>
+        /// <param name="pageIndex">页码</param>
+        /// <param name="pageSize">每页大小</param>
+        /// <returns>分页的质检记录列表</returns>
+        [HttpGet("inspection-records")]
+        public async Task<ApiResult<PageResult<List<LMZWorkScheduleListDto>>>> LMZGetInspectionRecordsPaged(
+            [FromQuery] string? orderName,
+            [FromQuery] int pageIndex = 1,
+            [FromQuery] int pageSize = 20)
+        {
+            try
+            {
+                var queryDto = new LMZWorkScheduleQueryDto
+                {
+                    OrderName = orderName,
+                    PageIndex = pageIndex,
+                    PageSize = pageSize
+                };
+
+                return await _lmzWorkScheduleService.LMZGetInspectionRecordsPagedAsync(queryDto);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<PageResult<List<LMZWorkScheduleListDto>>>.Fail(
+                    $"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 使用POST方式获取质检记录列表（只显示已质检状态）
+        /// </summary>
+        /// <param name="queryDto">查询参数</param>
+        /// <returns>分页的质检记录列表</returns>
+        [HttpPost("inspection-records/query")]
+        public async Task<ApiResult<PageResult<List<LMZWorkScheduleListDto>>>> LMZGetInspectionRecordsPagedByPost(
+            [FromBody] LMZWorkScheduleQueryDto queryDto)
+        {
+            try
+            {
+                return await _lmzWorkScheduleService.LMZGetInspectionRecordsPagedAsync(queryDto);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<PageResult<List<LMZWorkScheduleListDto>>>.Fail(
+                    $"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
     }
 }

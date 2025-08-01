@@ -76,12 +76,12 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                 // 获取总数
                 var totalCount = await query.CountAsync();
 
-                // 查询数据并直接映射到DTO
+                // 查询数据并直接映射到DTO，包含ProductionOrder的所有字段
                 var data = await query
                     .OrderBy("wot.PlanStartTime desc")
                     .Skip((queryDto.PageIndex - 1) * queryDto.PageSize)
                     .Take(queryDto.PageSize)
-                    .Select<LMZWorkScheduleListDto>("wot.SequenceNumber, wot.TaskNumber, wri.InspectionCode, wot.ProcessName, wot.PlanStartTime, wri.InspectionTime, wri.InspectionType, wri.OverallResult, u.DisplayName as InspectorName, wri.TestedQuantity, wri.QualifiedQuantity, wot.Status")
+                    .Select<LMZWorkScheduleListDto>("wri.Id, wot.SequenceNumber, wot.TaskNumber, wri.InspectionCode, wri.InspectionName, wri.InspectionType, wri.Status, wri.ProductId, wri.ProcessStepId, wot.ProcessName, wri.StationId, wri.TeamId, wri.ReporterId, wri.InspectorId, u.DisplayName as InspectorName, wri.ReportedQuantity, wri.ReportTime, wri.InspectionTime, wri.InspectionDepartment, wri.TestedQuantity, wri.QualifiedQuantity, wri.UnqualifiedQuantity, wri.OverallResult, wri.Remark, wot.PlanStartTime, po.OrderNumber, po.OrderName, po.ProductionPlanId, po.Specification, po.Unit, po.PlanQuantity as OrderPlanQuantity, po.ActualQuantity as OrderActualQuantity, po.PlanStartTime as OrderPlanStartTime, po.PlanEndTime as OrderPlanEndTime, po.ActualStartTime as OrderActualStartTime, po.ActualEndTime as OrderActualEndTime, po.Status as OrderStatus")
                     .ToListAsync();
 
                 var pageResult = new PageResult<List<LMZWorkScheduleListDto>>
@@ -148,12 +148,12 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                 // 获取总数
                 var totalCount = await query.CountAsync();
 
-                // 查询数据并直接映射到DTO
+                // 查询数据并直接映射到DTO，包含ProductionOrder的所有字段
                 var data = await query
                     .OrderBy("wot.PlanStartTime desc")
                     .Skip((queryDto.PageIndex - 1) * queryDto.PageSize)
                     .Take(queryDto.PageSize)
-                    .Select<LMZWorkScheduleDetailDto>("wot.SequenceNumber, wot.TaskNumber, wri.InspectionCode, po.OrderName, wot.TaskName, wot.StationName, wot.ProcessName, po.ProductName, po.ProductNumber, t.TeamName, '' as ResponsiblePerson, u.DisplayName as InspectorName, wot.PlanQuantity, wot.Status")
+                    .Select<LMZWorkScheduleDetailDto>("wot.SequenceNumber, wot.TaskNumber, wri.InspectionCode, po.OrderName, wot.TaskName, wot.StationName, wot.ProcessName, po.ProductName, po.ProductNumber, t.TeamName, '' as ResponsiblePerson, u.DisplayName as InspectorName, wot.PlanQuantity, wot.Status, po.OrderNumber, po.ProductionPlanId, po.Specification, po.Unit, po.PlanQuantity as OrderPlanQuantity, po.ActualQuantity as OrderActualQuantity, po.PlanStartTime as OrderPlanStartTime, po.PlanEndTime as OrderPlanEndTime, po.ActualStartTime as OrderActualStartTime, po.ActualEndTime as OrderActualEndTime, po.Status as OrderStatus")
                     .ToListAsync();
 
                 var pageResult = new PageResult<List<LMZWorkScheduleDetailDto>>
@@ -185,7 +185,7 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
         {
             try
             {
-                // 查询单个任务的详细信息
+                // 查询单个任务的详细信息，包含ProductionOrder的所有字段
                 var queryResult = await _dbContext.Db.Queryable<WorkOrderTaskEntity>()
                     .LeftJoin<ProductionOrder>((wot, po) => wot.ProductionOrderId == po.Id)
                     .LeftJoin<WorkReportInspectionEntity>((wot, po, wri) => wot.ProcessStepId == wri.ProcessStepId)
@@ -205,10 +205,22 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                         ProductName = po.ProductName,
                         ProductNumber = po.ProductNumber,
                         TeamName = t.TeamName,
-                        ResponsiblePerson = string.Empty, // 暂时设为空，因为WorkOrderTaskEntity中没有ResponsiblePersonId字段
+                        ResponsiblePerson = string.Empty,
                         InspectorName = u.DisplayName ?? u.Username,
                         PlanQuantity = wot.PlanQuantity,
-                        Status = wot.Status
+                        Status = wot.Status,
+                        // ProductionOrder 字段
+                        OrderNumber = po.OrderNumber,
+                        ProductionPlanId = po.ProductionPlanId,
+                        Specification = po.Specification,
+                        Unit = po.Unit,
+                        OrderPlanQuantity = po.PlanQuantity,
+                        OrderActualQuantity = po.ActualQuantity,
+                        OrderPlanStartTime = po.PlanStartTime,
+                        OrderPlanEndTime = po.PlanEndTime,
+                        OrderActualStartTime = po.ActualStartTime,
+                        OrderActualEndTime = po.ActualEndTime,
+                        OrderStatus = po.Status
                     })
                     .FirstAsync();
 
@@ -217,7 +229,7 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                     return ApiResult<LMZWorkScheduleDetailDto>.Fail("质检任务不存在", ResultCode.NotFound);
                 }
 
-                // 转换为DTO
+                // 转换为DTO，包含ProductionOrder的所有字段
                 var result = new LMZWorkScheduleDetailDto
                 {
                     SequenceNumber = queryResult.SequenceNumber,
@@ -233,7 +245,19 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                     ResponsiblePerson = queryResult.ResponsiblePerson ?? string.Empty,
                     InspectorName = queryResult.InspectorName ?? string.Empty,
                     PlanQuantity = queryResult.PlanQuantity,
-                    Status = queryResult.Status ?? string.Empty
+                    Status = queryResult.Status ?? string.Empty,
+                    // ProductionOrder 字段
+                    OrderNumber = queryResult.OrderNumber ?? string.Empty,
+                    ProductionPlanId = queryResult.ProductionPlanId,
+                    Specification = queryResult.Specification ?? string.Empty,
+                    Unit = queryResult.Unit ?? string.Empty,
+                    OrderPlanQuantity = queryResult.OrderPlanQuantity,
+                    OrderActualQuantity = queryResult.OrderActualQuantity,
+                    OrderPlanStartTime = queryResult.OrderPlanStartTime,
+                    OrderPlanEndTime = queryResult.OrderPlanEndTime,
+                    OrderActualStartTime = queryResult.OrderActualStartTime,
+                    OrderActualEndTime = queryResult.OrderActualEndTime,
+                    OrderStatus = queryResult.OrderStatus ?? string.Empty
                 };
 
 
@@ -244,6 +268,72 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
             {
                 return ApiResult<LMZWorkScheduleDetailDto>.Fail(
                     $"获取质检详情失败: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        #endregion
+
+        #region LMZ质检记录列表
+
+        /// <summary>
+        /// 分页获取质检记录列表（只显示已质检状态）
+        /// </summary>
+        /// <param name="queryDto">查询参数</param>
+        /// <returns>分页的质检记录列表</returns>
+        public async Task<ApiResult<PageResult<List<LMZWorkScheduleListDto>>>> LMZGetInspectionRecordsPagedAsync(LMZWorkScheduleQueryDto queryDto)
+        {
+            try
+            {
+                // 参数验证
+                if (queryDto.PageIndex < 1)
+                {
+                    return ApiResult<PageResult<List<LMZWorkScheduleListDto>>>.Fail(
+                        "页码必须大于0", ResultCode.ValidationError);
+                }
+
+                if (queryDto.PageSize < 1 || queryDto.PageSize > 1000)
+                {
+                    return ApiResult<PageResult<List<LMZWorkScheduleListDto>>>.Fail(
+                        "每页大小必须在1-1000之间", ResultCode.ValidationError);
+                }
+
+                // 构建查询 - 关联工单任务表和质检表，只查询已质检状态
+                var query = _dbContext.Db.Queryable<WorkOrderTaskEntity>()
+                    .LeftJoin<ProductionOrder>((wot, po) => wot.ProductionOrderId == po.Id)
+                    .LeftJoin<WorkReportInspectionEntity>((wot, po, wri) => wot.ProcessStepId == wri.ProcessStepId)
+                    .LeftJoin<Users>((wot, po, wri, u) => wri.InspectorId == u.Id)
+                    .Where((wot, po, wri, u) => wri.Status == "已质检"); // 只显示已质检状态
+
+                // 添加过滤条件
+                if (!string.IsNullOrWhiteSpace(queryDto.OrderName))
+                {
+                    query = query.Where((wot, po, wri, u) => po.OrderName.Contains(queryDto.OrderName.Trim()));
+                }
+
+                // 获取总数
+                var totalCount = await query.CountAsync();
+
+                // 查询数据并直接映射到DTO，包含ProductionOrder的所有字段
+                var data = await query
+                    .OrderBy("wot.PlanStartTime desc")
+                    .Skip((queryDto.PageIndex - 1) * queryDto.PageSize)
+                    .Take(queryDto.PageSize)
+                    .Select<LMZWorkScheduleListDto>("wri.Id, wot.SequenceNumber, wot.TaskNumber, wri.InspectionCode, wri.InspectionName, wri.InspectionType, wri.Status, wri.ProductId, wri.ProcessStepId, wot.ProcessName, wri.StationId, wri.TeamId, wri.ReporterId, wri.InspectorId, u.DisplayName as InspectorName, wri.ReportedQuantity, wri.ReportTime, wri.InspectionTime, wri.InspectionDepartment, wri.TestedQuantity, wri.QualifiedQuantity, wri.UnqualifiedQuantity, wri.OverallResult, wri.Remark, wot.PlanStartTime, po.OrderNumber, po.OrderName, po.ProductionPlanId, po.Specification, po.Unit, po.PlanQuantity as OrderPlanQuantity, po.ActualQuantity as OrderActualQuantity, po.PlanStartTime as OrderPlanStartTime, po.PlanEndTime as OrderPlanEndTime, po.ActualStartTime as OrderActualStartTime, po.ActualEndTime as OrderActualEndTime, po.Status as OrderStatus")
+                    .ToListAsync();
+
+                var pageResult = new PageResult<List<LMZWorkScheduleListDto>>
+                {
+                    Data = data,
+                    TotalCount = totalCount,
+                    TotalPage = (int)Math.Ceiling(totalCount * 1.0 / queryDto.PageSize)
+                };
+
+                return ApiResult<PageResult<List<LMZWorkScheduleListDto>>>.Success(pageResult, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<PageResult<List<LMZWorkScheduleListDto>>>.Fail(
+                    $"获取质检记录列表失败: {ex.Message}", ResultCode.Error);
             }
         }
 

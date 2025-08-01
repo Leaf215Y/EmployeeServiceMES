@@ -9,7 +9,12 @@ namespace SqlsugarService.Application.DTOs.LMZWorkSchedule
     public class LMZWorkScheduleListDto
     {
         /// <summary>
-        /// 序号
+        /// 质检记录ID
+        /// </summary>
+        public Guid Id { get; set; }
+
+        /// <summary>
+        /// 序号（来自工单任务）
         /// </summary>
         public int SequenceNumber { get; set; }
 
@@ -19,19 +24,74 @@ namespace SqlsugarService.Application.DTOs.LMZWorkSchedule
         public string TaskNumber { get; set; } = string.Empty;
 
         /// <summary>
-        /// 检验号码（检验单号）
+        /// 检验单号
         /// </summary>
         public string InspectionCode { get; set; } = string.Empty;
 
         /// <summary>
-        /// 工序名称
+        /// 检验单名称
+        /// </summary>
+        public string InspectionName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 检验类型 (如：首检, 巡检, 末检)
+        /// </summary>
+        public string InspectionType { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 状态 (如: 未质检, 已质检)
+        /// </summary>
+        public string Status { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 产品Id
+        /// </summary>
+        public Guid ProductId { get; set; }
+
+        /// <summary>
+        /// 工序Id
+        /// </summary>
+        public Guid ProcessStepId { get; set; }
+
+        /// <summary>
+        /// 工序名称（来自工单任务）
         /// </summary>
         public string ProcessName { get; set; } = string.Empty;
 
         /// <summary>
-        /// 当工时间（计划开始时间）
+        /// 站点Id
         /// </summary>
-        public DateTime PlanStartTime { get; set; }
+        public Guid StationId { get; set; }
+
+        /// <summary>
+        /// 班组Id
+        /// </summary>
+        public Guid TeamId { get; set; }
+
+        /// <summary>
+        /// 报工人员Id
+        /// </summary>
+        public Guid ReporterId { get; set; }
+
+        /// <summary>
+        /// 检验人员Id
+        /// </summary>
+        public Guid InspectorId { get; set; }
+
+        /// <summary>
+        /// 检验人员姓名
+        /// </summary>
+        public string InspectorName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 报工数量
+        /// </summary>
+        public int ReportedQuantity { get; set; }
+
+        /// <summary>
+        /// 报工时间
+        /// </summary>
+        public DateTime ReportTime { get; set; }
 
         /// <summary>
         /// 检验时间
@@ -39,22 +99,12 @@ namespace SqlsugarService.Application.DTOs.LMZWorkSchedule
         public DateTime? InspectionTime { get; set; }
 
         /// <summary>
-        /// 检验类型
+        /// 检验部门
         /// </summary>
-        public string InspectionType { get; set; } = string.Empty;
+        public string InspectionDepartment { get; set; } = string.Empty;
 
         /// <summary>
-        /// 检验结果
-        /// </summary>
-        public string OverallResult { get; set; } = string.Empty;
-
-        /// <summary>
-        /// 检验人
-        /// </summary>
-        public string InspectorName { get; set; } = string.Empty;
-
-        /// <summary>
-        /// 检验数量
+        /// 检测数量
         /// </summary>
         public int? TestedQuantity { get; set; }
 
@@ -64,9 +114,85 @@ namespace SqlsugarService.Application.DTOs.LMZWorkSchedule
         public int? QualifiedQuantity { get; set; }
 
         /// <summary>
-        /// 状态
+        /// 不合格数量
         /// </summary>
-        public string Status { get; set; } = string.Empty;
+        public int? UnqualifiedQuantity { get; set; }
+
+        /// <summary>
+        /// 检测结果 (如: 合格, 不合格)
+        /// </summary>
+        public string OverallResult { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 备注
+        /// </summary>
+        public string Remark { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 计划开始时间（来自工单任务）
+        /// </summary>
+        public DateTime PlanStartTime { get; set; }
+
+        // ProductionOrder 相关字段
+        /// <summary>
+        /// 工单编号
+        /// </summary>
+        public string OrderNumber { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 工单名称
+        /// </summary>
+        public string OrderName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 生产计划Id
+        /// </summary>
+        public Guid ProductionPlanId { get; set; }
+
+        /// <summary>
+        /// 规格型号
+        /// </summary>
+        public string Specification { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 单位
+        /// </summary>
+        public string Unit { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 工单计划生产数量
+        /// </summary>
+        public decimal OrderPlanQuantity { get; set; }
+
+        /// <summary>
+        /// 工单实际生产数量
+        /// </summary>
+        public decimal OrderActualQuantity { get; set; }
+
+        /// <summary>
+        /// 工单计划开始时间
+        /// </summary>
+        public DateTime OrderPlanStartTime { get; set; }
+
+        /// <summary>
+        /// 工单计划完成时间
+        /// </summary>
+        public DateTime OrderPlanEndTime { get; set; }
+
+        /// <summary>
+        /// 工单实际开始时间
+        /// </summary>
+        public DateTime? OrderActualStartTime { get; set; }
+
+        /// <summary>
+        /// 工单实际完成时间
+        /// </summary>
+        public DateTime? OrderActualEndTime { get; set; }
+
+        /// <summary>
+        /// 工单状态
+        /// </summary>
+        public string OrderStatus { get; set; } = string.Empty;
     }
 
     /// <summary>
@@ -143,6 +269,62 @@ namespace SqlsugarService.Application.DTOs.LMZWorkSchedule
         /// 状态
         /// </summary>
         public string Status { get; set; } = string.Empty;
+
+        // ProductionOrder 相关字段
+        /// <summary>
+        /// 工单编号
+        /// </summary>
+        public string OrderNumber { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 生产计划Id
+        /// </summary>
+        public Guid ProductionPlanId { get; set; }
+
+        /// <summary>
+        /// 规格型号
+        /// </summary>
+        public string Specification { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 单位
+        /// </summary>
+        public string Unit { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 工单计划生产数量
+        /// </summary>
+        public decimal OrderPlanQuantity { get; set; }
+
+        /// <summary>
+        /// 工单实际生产数量
+        /// </summary>
+        public decimal OrderActualQuantity { get; set; }
+
+        /// <summary>
+        /// 工单计划开始时间
+        /// </summary>
+        public DateTime OrderPlanStartTime { get; set; }
+
+        /// <summary>
+        /// 工单计划完成时间
+        /// </summary>
+        public DateTime OrderPlanEndTime { get; set; }
+
+        /// <summary>
+        /// 工单实际开始时间
+        /// </summary>
+        public DateTime? OrderActualStartTime { get; set; }
+
+        /// <summary>
+        /// 工单实际完成时间
+        /// </summary>
+        public DateTime? OrderActualEndTime { get; set; }
+
+        /// <summary>
+        /// 工单状态
+        /// </summary>
+        public string OrderStatus { get; set; } = string.Empty;
     }
 
     /// <summary>

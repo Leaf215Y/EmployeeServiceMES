@@ -16,5 +16,19 @@ namespace SqlsugarService.Application.IService.ProductionOrders
         /// <param name="search">搜索条件</param>
         /// <returns>分页结果</returns>
         Task<ApiResult<PageResult<List<GetProductionOrderDto>>>> GetProductionOrderList(GetProductionOrderSearchDto search);
+
+        /// <summary>
+        /// 根据生产工单列表获取物料信息
+        /// </summary>
+        /// <param name="search">搜索条件</param>
+        /// <returns>包含物料信息的生产工单列表</returns>
+        Task<ApiResult<PageResult<List<GetProductionOrderWithMaterialsDto>>>> GetProductionOrderListWithMaterials(GetProductionOrderSearchDto search);
+
+        /// <summary>
+        /// 获取生产工单的物料清单
+        /// </summary>
+        /// <param name="productionOrderId">生产工单ID</param>
+        /// <returns>物料清单信息</returns>
+        Task<ApiResult<MaterialListResultDto>> GetProductionOrderMaterialList(Guid productionOrderId);
     }
 }

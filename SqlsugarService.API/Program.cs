@@ -103,6 +103,7 @@ builder.Services.AddScoped<IProductionPlanService, ProductionPlanService>();
 builder.Services.AddScoped<IBomService, BomService>();
 builder.Services.AddScoped<IProductionOrderService, ProductionOrderService>();
 builder.Services.AddScoped<IBomDecompositionService, BomDecompositionService>();
+builder.Services.AddScoped<IWorkOrderTaskService, WorkOrderTaskService>();
 
 
 builder.Services.AddAutoMapper(x =>

@@ -7,12 +7,17 @@ using System.Threading.Tasks;
 
 namespace SqlsugarService.Application.DTOs.PlanDto
 {
-    public class GetproductionplanSearchDto:Seach
+    public class GetproductionplanSearchDto : Seach
     {
         /// <summary>
-        /// 计划编号/计划名称
+        /// 计划编号
         /// </summary>
         public string? PlanNumber { get; set; }
+
+        /// <summary>
+        /// 计划名称
+        /// </summary>
+        public string? PlanName { get; set; }
 
         /// <summary>
         /// 单位

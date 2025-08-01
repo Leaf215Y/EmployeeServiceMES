@@ -149,6 +149,38 @@ namespace SqlsugarService.Application.Service.Plan
         }
 
         /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 获取生产计划列表
+        /// </summary>
+        /// <param name="seach"></param>
+        /// <returns></returns>
+        public async Task<ApiResult<PageResult<List<GetproductionplanDto>>>> GetProductionPlanListAsync(GetproductionplanSearchDto seach)
+        {
+            return await GetProductionPlanList(seach);
+        }
+
+        /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 新增生产计划
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public async Task<bool> InsertProductionPlanAsync(InsertupdateproductionplanDto dto)
+        {
+            var result = await AddProductionPlan(dto);
+            return result.Code == ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 更新生产计划
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public async Task<bool> UpdateProductionPlanAsync(InsertupdateproductionplanDto dto)
+        {
+            var result = await UpdateProductionPlan(dto);
+            return result.Code == ResultCode.Success;
+        }
+
+        /// <summary>
         /// 获取树形下拉列表（根据BOM组成界面优化）
         /// </summary>
         /// <returns>树形结构的下拉列表</returns>
@@ -267,7 +299,7 @@ namespace SqlsugarService.Application.Service.Plan
                 // 执行最简单的查询测试连接
                 var count = await bomItemBase.AsQueryable()
                     .CountAsync();
-                
+
                 return ApiResult.Success(ResultCode.Success);
             }
             catch (Exception ex)
@@ -753,5 +785,4 @@ namespace SqlsugarService.Application.Service.Plan
         }
     }
 }
-                
-  
+

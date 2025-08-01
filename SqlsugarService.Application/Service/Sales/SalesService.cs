@@ -55,10 +55,39 @@ namespace SqlsugarService.Application.Service.Sales
         /// </summary>
         public async Task<ApiResult> AddSalesOrder(insertupdatesalesorderDto salesoutbounddto)
         {
-            salesoutbounddto.Id=Guid.NewGuid();
+            salesoutbounddto.Id = Guid.NewGuid();
             var salesoutbound = mapper.Map<insertupdatesalesorderDto, Salesorder>(salesoutbounddto);
             var res = await salesorders.InsertAsync(salesoutbound);
             return res ? ApiResult.Success(ResultCode.Success) : ApiResult.Fail("新增失败", ResultCode.Error);
+        }
+
+        /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 获取销售订单列表
+        /// </summary>
+        /// <param name="seach"></param>
+        /// <returns></returns>
+        public async Task<ApiResult<PageResult<List<getsalesorderDto>>>> GetsalesorderListAsync(GetsalesorderSearchDto seach)
+        {
+            return await GetSalesOrderList(seach);
+        }
+
+        /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 更新销售订单
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public async Task<bool> UpdatesalesorderAsync(insertupdatesalesorderDto dto)
+        {
+            try
+            {
+                var salesorder = mapper.Map<insertupdatesalesorderDto, Salesorder>(dto);
+                var result = await salesorders.UpdateAsync(salesorder);
+                return result;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

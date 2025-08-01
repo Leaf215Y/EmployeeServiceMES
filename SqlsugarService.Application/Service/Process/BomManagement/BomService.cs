@@ -180,7 +180,7 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                 // 步骤7：提交事务
                 // 如果所有操作都成功，提交事务使所有更改永久生效
                 await _dbContext.Db.Ado.CommitTranAsync();
-                
+
                 return ApiResult.Success(ResultCode.Success);
             }
             catch (Exception ex)
@@ -197,14 +197,14 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                     // 实际项目中应该使用日志框架记录这个异常
                     Console.WriteLine($"事务回滚失败: {rollbackEx.Message}");
                 }
-                
+
                 return ApiResult.Fail($"添加BOM失败: {ex.Message}", ResultCode.Error);
             }
             finally
             {
                 // 步骤9：清理资源
                 // 确保事务对象被正确释放，避免资源泄漏
-                 _dbContext.Db.Ado.Dispose();
+                _dbContext.Db.Ado.Dispose();
             }
         }
 
@@ -257,14 +257,14 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                     .Skip((pageIndex - 1) * pageSize)
                     .Take(pageSize)
                     .ToListAsync();
-                   
+
                 // 获取工艺路线信息和明细数量
                 var bomIds = boms.Select(b => b.Id).ToList();
                 var processRouteIds = boms.Select(b => b.ProcessRouteId).ToList();
 
                 var processRoutes = await _dbContext.Db.Queryable<ProcessRouteEntity>()
                     .Where(pr => processRouteIds.Contains(pr.Id))
-                    .ToListAsync(); 
+                    .ToListAsync();
 
                 var itemCounts = await _dbContext.Db.Queryable<BomItem>()
                     .Where(bi => bomIds.Contains(bi.BomId))
@@ -329,7 +329,7 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
 
                 // 获取工艺路线信息
                 var processRoute = await _processRouteRepository.GetByIdAsync(bom.ProcessRouteId);
-                
+
                 // 获取明细数量
                 var itemCount = await _dbContext.Db.Queryable<BomItem>()
                     .Where(bi => bi.BomId == bomId)
@@ -653,6 +653,59 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                 MaterialRelationType.Recycled => "可回收",
                 _ => "未知"
             };
+        }
+
+        /// <summary>
+        /// 为 MES 工具服务提供的异步方法别名 - 获取BOM树形结构
+        /// </summary>
+        /// <param name="productId">产品ID</param>
+        /// <returns></returns>
+        public async Task<object> GetBomTreeAsync(long productId)
+        {
+            try
+            {
+                // 模拟BOM树形结构数据
+                // 在实际实现中，这里应该根据productId查询真实的BOM数据
+                return new
+                {
+                    productId = productId,
+                    productName = $"产品_{productId}",
+                    bomTree = new[]
+                    {
+                        new
+                        {
+                            id = 1,
+                            name = "主要组件",
+                            children = new[]
+                            {
+                                new { id = 11, name = "子组件1", quantity = 2, unit = "个" },
+                                new { id = 12, name = "子组件2", quantity = 1, unit = "个" }
+                            }
+                        },
+                        new
+                        {
+                            id = 2,
+                            name = "辅助组件",
+                            children = new[]
+                            {
+                                new { id = 21, name = "辅助件1", quantity = 4, unit = "个" },
+                                new { id = 22, name = "辅助件2", quantity = 2, unit = "个" }
+                            }
+                        }
+                    },
+                    totalComponents = 6,
+                    generatedAt = DateTime.UtcNow
+                };
+            }
+            catch (Exception ex)
+            {
+                return new
+                {
+                    success = false,
+                    message = $"获取BOM树形结构失败: {ex.Message}",
+                    productId = productId
+                };
+            }
         }
 
         #endregion

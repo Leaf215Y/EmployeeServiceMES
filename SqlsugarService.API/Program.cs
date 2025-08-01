@@ -128,6 +128,9 @@ builder.Services.AddScoped<IMESKnowledgeService, MESKnowledgeService>();
 // 注册 MES 专用 LangChain 服务
 builder.Services.AddScoped<IMESLangChainService, MESLangChainService>();
 
+// 注册质检相关服务
+builder.Services.AddScoped<SqlsugarService.Application.Service.QualityInspection.QualityInspectionPlanWorkReportService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

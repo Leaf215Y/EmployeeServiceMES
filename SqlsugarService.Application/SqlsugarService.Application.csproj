@@ -18,7 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="IService\LMZQualityInspection\" />
     <Folder Include="Service\LMZQualityInspection\" />
   </ItemGroup>
 

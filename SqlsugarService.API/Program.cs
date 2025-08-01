@@ -18,6 +18,8 @@ using SqlsugarService.Application.Service.Plan;
 using SqlsugarService.Application.IService.Process.BomManagement;
 using SqlsugarService.Application.Service.Process.BomManagement;
 using SqlsugarService.Application.AI.KouZi_AI;
+using SqlsugarService.Application.IService.LMZWorkSchedule;
+using SqlsugarService.Application.Service.LMZWorkSchedule;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -95,6 +97,9 @@ builder.Services.AddScoped<ISalesService, SalesService>();
 builder.Services.AddScoped<IProductEntityService, ProductEntityService>();
 builder.Services.AddScoped<IProductionPlanService, ProductionPlanService>();
 builder.Services.AddScoped<IBomService, BomService>();
+
+// 注册 LMZ 排工系统服务
+builder.Services.AddScoped<SqlsugarService.Application.IService.LMZWorkSchedule.ILMZWorkScheduleService, SqlsugarService.Application.Service.LMZWorkSchedule.LMZWorkScheduleService>();
 
 
 builder.Services.AddAutoMapper(x =>

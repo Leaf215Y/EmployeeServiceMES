@@ -16,4 +16,9 @@
     <ProjectReference Include="..\SqlsugarService.Infrastructure\SqlsugarService.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="IService\LMZQualityInspection\" />
+    <Folder Include="Service\LMZQualityInspection\" />
+  </ItemGroup>
+
 </Project>

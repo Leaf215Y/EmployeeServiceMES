@@ -64,5 +64,14 @@ namespace SqlsugarService.Application.IService.Process.BomManagement
         /// <returns>分页的BOM物料明细列表</returns>
         Task<ApiResult<PageResult<List<BomItemListDto>>>> GetBomItemsPagedAsync(
             Guid bomId, MaterialRelationType? inOutType, int pageIndex, int pageSize);
+
+
+        Task<ApiResult<List<GetBillOfMaterialsDto>>> GetAllMaterialsByBomIdAsync(Guid bomId);
+        Task<ApiResult<List<GetBillOfMaterialsDto>>> GetAllMaterialsByBomNameAsync(string BomName);
+
+
+        Task<ApiResult<List<GetBillOfMaterialsDto>>> GetMaterialsByProcessStepIdAsync(Guid processStepId);
+        Task<ApiResult<List<GetProcessDto>>> GetProcessesByRouteIdAsync(Guid processRouteId);
+        Task<ApiResult<GetRoutingDto>> GetRoutingByBomIdAsync(Guid bomId);
     }
 }

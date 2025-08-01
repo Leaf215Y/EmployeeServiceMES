@@ -64,14 +64,26 @@ namespace SqlsugarService.API.Controllers.ProductionOrders
         }
 
         /// <summary>
-        /// 调试方法：检查生产工单基本信息
+        /// 根据生产工单ID获取工序信息
         /// </summary>
         /// <param name="productionOrderId">生产工单ID</param>
-        /// <returns>生产工单基本信息</returns>
-        [HttpGet("debug/{productionOrderId}")]
-        public async Task<ApiResult<object>> DebugProductionOrder(Guid productionOrderId)
+        /// <param name="includeDeleted">是否包含已删除的工单，默认true</param>
+        /// <returns>工序信息列表</returns>
+        [HttpGet("processes/{productionOrderId}")]
+        public async Task<ApiResult<List<GetProcessDto>>> GetProductionOrderProcesses(Guid productionOrderId, [FromQuery] bool includeDeleted = true)
         {
-            return await productorderserservice.DebugProductionOrder(productionOrderId);
+            return await productorderserservice.GetProductionOrderProcesses(productionOrderId, includeDeleted);
+        }
+
+        /// <summary>
+        /// 批量新增工单任务
+        /// </summary>
+        /// <param name="dto">批量工单任务信息</param>
+        /// <returns>操作结果</returns>
+        [HttpPost("work-order-tasks/batch")]
+        public async Task<ApiResult> BatchAddWorkOrderTasks([FromBody] BatchAddWorkOrderTaskDto dto)
+        {
+            return await productorderserservice.BatchAddWorkOrderTasks(dto);
         }
     }
 }

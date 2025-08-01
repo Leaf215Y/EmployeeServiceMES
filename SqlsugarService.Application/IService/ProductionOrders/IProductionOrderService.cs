@@ -39,5 +39,20 @@ namespace SqlsugarService.Application.IService.ProductionOrders
         /// <param name="includeDeleted">是否包含已删除的工单，默认true</param>
         /// <returns>工艺路线信息</returns>
         Task<ApiResult<GetRoutingDto>> GetProductionOrderRouting(Guid productionOrderId, bool includeDeleted = true);
+
+        /// <summary>
+        /// 根据生产工单ID获取工序信息
+        /// </summary>
+        /// <param name="productionOrderId">生产工单ID</param>
+        /// <param name="includeDeleted">是否包含已删除的工单，默认true</param>
+        /// <returns>工序信息列表</returns>
+        Task<ApiResult<List<GetProcessDto>>> GetProductionOrderProcesses(Guid productionOrderId, bool includeDeleted = true);
+
+        /// <summary>
+        /// 批量新增工单任务
+        /// </summary>
+        /// <param name="dto">批量工单任务信息</param>
+        /// <returns>操作结果</returns>
+        Task<ApiResult> BatchAddWorkOrderTasks(BatchAddWorkOrderTaskDto dto);
     }
 }

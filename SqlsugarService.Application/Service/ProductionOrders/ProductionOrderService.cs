@@ -20,6 +20,7 @@ namespace SqlsugarService.Application.Service.ProductionOrders
     {
         private readonly IBaseRepository<ProductionOrder> productionorderbase;
         private readonly IBaseRepository<ProductionPlan> productionPlanRepository;
+        private readonly IBaseRepository<WorkOrderTaskEntity> workOrderTaskRepository;
         private readonly IProductionPlanService _productionPlanService;
         private readonly IMapper _mapper;
         private readonly IBomService _bomService;
@@ -27,12 +28,14 @@ namespace SqlsugarService.Application.Service.ProductionOrders
         public ProductionOrderService(
             IBaseRepository<ProductionOrder> productionorderbase, 
             IBaseRepository<ProductionPlan> productionPlanRepository,
+            IBaseRepository<WorkOrderTaskEntity> workOrderTaskRepository,
             IProductionPlanService productionPlanService,
             IMapper mapper,
             IBomService bomService)
         {
             this.productionorderbase = productionorderbase;
             this.productionPlanRepository = productionPlanRepository;
+            this.workOrderTaskRepository = workOrderTaskRepository;
             this._productionPlanService = productionPlanService;
             this._mapper = mapper;
             this._bomService = bomService;
@@ -412,6 +415,205 @@ namespace SqlsugarService.Application.Service.ProductionOrders
             catch (Exception ex)
             {
                 return ApiResult<GetRoutingDto>.Fail($"获取生产工单工艺路线失败：{ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据生产工单ID获取工序信息
+        /// </summary>
+        /// <param name="productionOrderId">生产工单ID</param>
+        /// <param name="includeDeleted">是否包含已删除的工单，默认true</param>
+        /// <returns>工序信息列表</returns>
+        public async Task<ApiResult<List<GetProcessDto>>> GetProductionOrderProcesses(Guid productionOrderId, bool includeDeleted = true)
+        {
+            try
+            {
+                // 1. 根据生产工单ID获取生产工单信息
+                var query = productionorderbase.AsQueryable().Where(po => po.Id == productionOrderId);
+                
+                // 如果不包含已删除的工单，则添加删除过滤条件
+                if (!includeDeleted)
+                {
+                    query = query.Where(po => !po.IsDeleted);
+                }
+                
+                var productionOrder = await query.FirstAsync();
+
+                if (productionOrder == null)
+                {
+                    var message = includeDeleted ? 
+                        $"生产工单不存在，ID: {productionOrderId}" : 
+                        $"生产工单不存在或已被删除，ID: {productionOrderId}";
+                    return ApiResult<List<GetProcessDto>>.Fail(message, ResultCode.Error);
+                }
+
+                // 2. 根据生产工单中的计划ID获取生产计划信息
+                if (productionOrder.ProductionPlanId == Guid.Empty)
+                {
+                    return ApiResult<List<GetProcessDto>>.Fail("生产工单未关联生产计划", ResultCode.Error);
+                }
+
+                var productionPlan = await productionPlanRepository.AsQueryable()
+                    .Where(pp => pp.Id == productionOrder.ProductionPlanId && !pp.IsDeleted)
+                    .FirstAsync();
+
+                if (productionPlan == null)
+                {
+                    return ApiResult<List<GetProcessDto>>.Fail($"关联的生产计划不存在，计划ID: {productionOrder.ProductionPlanId}", ResultCode.Error);
+                }
+
+                // 3. 根据生产计划中的BOM ID获取工艺路线信息
+                if (productionPlan.BomId == Guid.Empty)
+                {
+                    return ApiResult<List<GetProcessDto>>.Fail("生产计划未关联BOM", ResultCode.Error);
+                }
+
+                var routingResult = await _bomService.GetRoutingByBomIdAsync(productionPlan.BomId);
+                if (!routingResult.IsSuc)
+                {
+                    return ApiResult<List<GetProcessDto>>.Fail(routingResult.Msg ?? "获取工艺路线信息失败", routingResult.Code);
+                }
+
+                // 4. 根据工艺路线ID获取工序信息
+                if (routingResult.Data == null || routingResult.Data.Id == Guid.Empty)
+                {
+                    return ApiResult<List<GetProcessDto>>.Fail("工艺路线信息不完整", ResultCode.Error);
+                }
+
+                var processesResult = await _bomService.GetProcessesByRouteIdAsync(routingResult.Data.Id);
+                if (!processesResult.IsSuc)
+                {
+                    return ApiResult<List<GetProcessDto>>.Fail(processesResult.Msg ?? "获取工序信息失败", processesResult.Code);
+                }
+
+                return ApiResult<List<GetProcessDto>>.Success(processesResult.Data ?? new List<GetProcessDto>(), ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetProcessDto>>.Fail($"获取生产工单工序信息失败：{ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 批量新增工单任务
+        /// </summary>
+        /// <param name="dto">批量工单任务信息</param>
+        /// <returns>操作结果</returns>
+        public async Task<ApiResult> BatchAddWorkOrderTasks(BatchAddWorkOrderTaskDto dto)
+        {
+            try
+            {
+                // 1. 验证输入数据
+                if (dto.Tasks == null || !dto.Tasks.Any())
+                {
+                    return ApiResult.Fail("工单任务列表不能为空", ResultCode.Error);
+                }
+
+                // 2. 验证任务数量限制（可选，防止一次性添加过多任务）
+                if (dto.Tasks.Count > 100)
+                {
+                    return ApiResult.Fail("单次批量新增任务数量不能超过100个", ResultCode.Error);
+                }
+
+                // 3. 收集所有生产工单ID和任务编号，用于批量验证
+                var productionOrderIds = dto.Tasks.Select(t => t.ProductionOrderId).Distinct().ToList();
+                var taskNumbers = dto.Tasks.Select(t => t.TaskNumber).ToList();
+
+                // 4. 批量验证生产工单是否存在
+                var existingProductionOrders = await productionorderbase.AsQueryable()
+                    .Where(po => productionOrderIds.Contains(po.Id) && !po.IsDeleted)
+                    .Select(po => po.Id)
+                    .ToListAsync();
+
+                var nonExistingOrderIds = productionOrderIds.Except(existingProductionOrders).ToList();
+                if (nonExistingOrderIds.Any())
+                {
+                    return ApiResult.Fail($"以下生产工单不存在或已被删除：{string.Join(", ", nonExistingOrderIds)}", ResultCode.Error);
+                }
+
+                // 5. 批量验证任务编号是否重复
+                var existingTaskNumbers = await workOrderTaskRepository.AsQueryable()
+                    .Where(wt => taskNumbers.Contains(wt.TaskNumber) && !wt.IsDeleted)
+                    .Select(wt => wt.TaskNumber)
+                    .ToListAsync();
+
+                var duplicateTaskNumbers = taskNumbers.Intersect(existingTaskNumbers).ToList();
+                if (duplicateTaskNumbers.Any())
+                {
+                    return ApiResult.Fail($"以下任务编号已存在：{string.Join(", ", duplicateTaskNumbers)}", ResultCode.Error);
+                }
+
+                // 6. 验证任务编号在本次批量中是否重复
+                var duplicateInBatch = taskNumbers.GroupBy(x => x)
+                    .Where(g => g.Count() > 1)
+                    .Select(g => g.Key)
+                    .ToList();
+
+                if (duplicateInBatch.Any())
+                {
+                    return ApiResult.Fail($"本次批量中以下任务编号重复：{string.Join(", ", duplicateInBatch)}", ResultCode.Error);
+                }
+
+                // 7. 验证每个任务的时间逻辑
+                var invalidTimeTasks = dto.Tasks.Where(t => t.PlanStartTime >= t.PlanEndTime).ToList();
+                if (invalidTimeTasks.Any())
+                {
+                    var invalidTaskNumbers = invalidTimeTasks.Select(t => t.TaskNumber).ToList();
+                    return ApiResult.Fail($"以下任务的时间设置无效（计划开工时间必须早于计划完工时间）：{string.Join(", ", invalidTaskNumbers)}", ResultCode.Error);
+                }
+
+                // 8. 创建工单任务实体列表
+                var workOrderTasks = new List<WorkOrderTaskEntity>();
+                var currentTime = DateTime.UtcNow;
+
+                foreach (var taskDto in dto.Tasks)
+                {
+                    var workOrderTask = new WorkOrderTaskEntity
+                    {
+                        Id = Guid.NewGuid(),
+                        SequenceNumber = taskDto.SequenceNumber,
+                        TaskNumber = taskDto.TaskNumber,
+                        TaskName = taskDto.TaskName,
+                        ProductionOrderId = taskDto.ProductionOrderId,
+                        StationName = taskDto.StationName,
+                        ProcessCode = taskDto.ProcessCode,
+                        ProcessName = taskDto.ProcessName,
+                        ProcessFlow = taskDto.ProcessFlow,
+                        ProcessType = taskDto.ProcessType,
+                        TaskColor = taskDto.TaskColor,
+                        PlanQuantity = taskDto.PlanQuantity,
+                        ActualQuantity = 0, // 新增时实际数量为0
+                        PlanStartTime = taskDto.PlanStartTime,
+                        PlanEndTime = taskDto.PlanEndTime,
+                        ActualStartTime = null, // 新增时实际开工时间为空
+                        ActualEndTime = null, // 新增时实际完工时间为空
+                        PlanDuration = taskDto.PlanDuration,
+                        ActualDuration = null, // 新增时实际用时为空
+                        Status = taskDto.Status,
+                        ProcessRouteId = taskDto.ProcessRouteId,
+                        ProcessStepId = taskDto.ProcessStepId,
+                        Priority = taskDto.Priority,
+                        Remarks = taskDto.Remarks,
+                        CreatedAt = currentTime,
+                        UpdatedAt = currentTime,
+                        IsDeleted = false
+                    };
+
+                    workOrderTasks.Add(workOrderTask);
+                }
+
+                // 9. 批量保存到数据库
+                var result = await workOrderTaskRepository.InsertRangeAsync(workOrderTasks);
+                if (!result)
+                {
+                    return ApiResult.Fail("批量保存工单任务失败", ResultCode.Error);
+                }
+
+                return ApiResult.Success(ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult.Fail($"批量新增工单任务失败：{ex.Message}", ResultCode.Error);
             }
         }
     }

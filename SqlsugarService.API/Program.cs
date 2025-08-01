@@ -17,6 +17,8 @@ using SqlsugarService.Application.IService.Plan;
 using SqlsugarService.Application.Service.Plan;
 using SqlsugarService.Application.IService.Process.BomManagement;
 using SqlsugarService.Application.Service.Process.BomManagement;
+using SqlsugarService.Application.IService.ProductionOrders;
+using SqlsugarService.Application.Service.ProductionOrders;
 using SqlsugarService.Application.AI.KouZi_AI;
 using SqlsugarService.Application.AI.LangChain;
 using SqlsugarService.Application.AI.MES;
@@ -99,6 +101,8 @@ builder.Services.AddScoped<ISalesService, SalesService>();
 builder.Services.AddScoped<IProductEntityService, ProductEntityService>();
 builder.Services.AddScoped<IProductionPlanService, ProductionPlanService>();
 builder.Services.AddScoped<IBomService, BomService>();
+builder.Services.AddScoped<IProductionOrderService, ProductionOrderService>();
+builder.Services.AddScoped<IBomDecompositionService, BomDecompositionService>();
 
 
 builder.Services.AddAutoMapper(x =>

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using SqlsugarService.Application.DTOs.PlanDto;
+using SqlsugarService.Application.DTOs.ProductionOrderDto;
 using SqlsugarService.Application.DTOs.SalesDto;
 using SqlsugarService.Domain.InventoryChange;
 using SqlsugarService.Domain.Materials;
@@ -30,6 +31,8 @@ namespace SqlsugarService.API
             //生产计划 
             CreateMap<InsertupdateproductionplanDto, ProductionPlan>().ReverseMap();
             CreateMap<GetproductionplanDto, ProductionPlan>().ReverseMap();
+            //生产工单
+            CreateMap<GetProductionOrderDto, ProductionOrder>().ReverseMap();
 
         }
     }

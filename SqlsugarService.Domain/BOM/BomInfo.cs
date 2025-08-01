@@ -41,13 +41,18 @@ namespace SqlsugarService.Domain.BOM
         /// <summary>
         /// 产品Id
         /// </summary>
-       [SqlSugar.SugarColumn(IsNullable = true)]
+       [SugarColumn(IsNullable = true)]
         public Guid ProductId { get; set; }
 
         /// <summary>
+        /// 产品编号
+        /// </summary>
+       // [SugarColumn(IsNullable = true)]
+        //public string ProductNumber { get; set; }
+        /// <summary>
         /// 产品名称
         /// </summary>
-       [SqlSugar.SugarColumn(IsNullable = true)]
+        [SugarColumn(IsNullable = true)]
 
         public string ProductName { get; set; }
 

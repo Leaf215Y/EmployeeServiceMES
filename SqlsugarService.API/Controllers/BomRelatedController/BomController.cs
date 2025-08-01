@@ -120,5 +120,95 @@ namespace SqlsugarService.API.Controllers.BomRelatedController
                 return ApiResult.Fail($"服务器异常: {ex.Message}", ResultCode.Error);
             }
         }
+
+        /// <summary>
+        /// 根据BOM ID获取工艺路线信息
+        /// </summary>
+        /// <param name="bomId">BOM主键ID</param>
+        /// <returns>工艺路线信息</returns>
+        [HttpGet("{bomId}/routing")]
+        public async Task<ApiResult<GetRoutingDto>> GetRoutingByBomId(Guid bomId)
+        {
+            try
+            {
+                return await _bomService.GetRoutingByBomIdAsync(bomId);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<GetRoutingDto>.Fail($"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据工艺路线ID获取工序列表
+        /// </summary>
+        /// <param name="processRouteId">工艺路线ID</param>
+        /// <returns>工序信息列表</returns>
+        [HttpGet("routing/{processRouteId}/processes")]
+        public async Task<ApiResult<List<GetProcessDto>>> GetProcessesByRouteId(Guid processRouteId)
+        {
+            try
+            {
+                return await _bomService.GetProcessesByRouteIdAsync(processRouteId);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetProcessDto>>.Fail($"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据工序ID获取物料清单
+        /// </summary>
+        /// <param name="processStepId">工序ID</param>
+        /// <returns>物料清单列表</returns>
+        [HttpGet("process/{processStepId}/materials")]
+        public async Task<ApiResult<List<GetBillOfMaterialsDto>>> GetMaterialsByProcessStepId(Guid processStepId)
+        {
+            try
+            {
+                return await _bomService.GetMaterialsByProcessStepIdAsync(processStepId);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetBillOfMaterialsDto>>.Fail($"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据BOM ID获取所有相关物料清单
+        /// </summary>
+        /// <param name="bomId">BOM主键ID</param>
+        /// <returns>所有相关物料清单</returns>
+        [HttpGet("{bomId}/all-materials")]
+        public async Task<ApiResult<List<GetBillOfMaterialsDto>>> GetAllMaterialsByBomIdAsync(Guid bomId)
+        {
+            try
+            {
+                return await _bomService.GetAllMaterialsByBomIdAsync(bomId);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetBillOfMaterialsDto>>.Fail($"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据BOM名称获取所有相关物料清单
+        /// </summary>
+        /// <param name="bomName"></param>
+        /// <returns></returns>
+        [HttpGet("all-materials-by-name")]
+        public async Task<ApiResult<List<GetBillOfMaterialsDto>>> GetAllMaterialsByBomNameAsync(string bomName)
+        {
+            try
+            {
+                return await _bomService.GetAllMaterialsByBomNameAsync(bomName);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetBillOfMaterialsDto>>.Fail($"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
     }
 }

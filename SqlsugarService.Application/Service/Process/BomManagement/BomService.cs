@@ -42,6 +42,224 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
 
         #endregion
 
+        #region Bom流程
+
+        /// <summary>
+        /// 根据BOM ID获取工艺路线ID、名称
+        /// </summary>
+        /// <param name="bomId">BOM ID</param>
+        /// <returns>工艺路线信息</returns>
+        public async Task<ApiResult<GetRoutingDto>> GetRoutingByBomIdAsync(Guid bomId)
+        {
+            try
+            {
+                // 根据BOM ID查询BOM信息，获取工艺路线ID
+                var bom = await _dbContext.Db.Queryable<BomInfo>()
+                    .Where(b => b.Id == bomId)
+                    .FirstAsync();
+
+                if (bom == null)
+                {
+                    return ApiResult<GetRoutingDto>.Fail("BOM不存在", ResultCode.NotFound);
+                }
+
+                // 根据工艺路线ID查询工艺路线信息
+                var processRoute = await _dbContext.Db.Queryable<ProcessRouteEntity>()
+                    .Where(pr => pr.Id == bom.ProcessRouteId)
+                    .FirstAsync();
+
+                if (processRoute == null)
+                {
+                    return ApiResult<GetRoutingDto>.Fail("工艺路线不存在", ResultCode.NotFound);
+                }
+
+                var result = new GetRoutingDto
+                {
+                    Id = processRoute.Id,
+                    ProcessRouteName = processRoute.ProcessRouteName ?? string.Empty
+                };
+
+                return ApiResult<GetRoutingDto>.Success(result, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<GetRoutingDto>.Fail($"获取工艺路线失败: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据工艺路线ID获取工序ID、名称列表
+        /// </summary>
+        /// <param name="processRouteId">工艺路线ID</param>
+        /// <returns>工序信息列表</returns>
+        public async Task<ApiResult<List<GetProcessDto>>> GetProcessesByRouteIdAsync(Guid processRouteId)
+        {
+            try
+            {
+                // 验证工艺路线是否存在
+                var processRoute = await _dbContext.Db.Queryable<ProcessRouteEntity>()
+                    .Where(pr => pr.Id == processRouteId)
+                    .FirstAsync();
+
+                if (processRoute == null)
+                {
+                    return ApiResult<List<GetProcessDto>>.Fail("工艺路线不存在", ResultCode.NotFound);
+                }
+
+                // 通过工艺路线-工序关联表查询工序信息
+                var processes = await _dbContext.Db.Queryable<ProcessRouteStep>()
+                    .LeftJoin<ProcessStep>((prs, ps) => prs.ProcessStepId == ps.Id)
+                    .Where((prs, ps) => prs.ProcessRouteId == processRouteId && prs.IsActive)
+                    .OrderBy(prs => prs.StepOrder)
+                    .Select((prs, ps) => new GetProcessDto
+                    {
+                        Id = ps.Id,
+                        ProcessStepName = ps.ProcessStepName ?? string.Empty
+                    })
+                    .ToListAsync();
+
+                return ApiResult<List<GetProcessDto>>.Success(processes, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetProcessDto>>.Fail($"获取工序列表失败: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据工序ID获取当前物料清单
+        /// </summary>
+        /// <param name="processStepId">工序ID</param>
+        /// <returns>物料清单列表</returns>
+        public async Task<ApiResult<List<GetBillOfMaterialsDto>>> GetMaterialsByProcessStepIdAsync(Guid processStepId)
+        {
+            try
+            {
+                // 验证工序是否存在
+                var processStep = await _dbContext.Db.Queryable<ProcessStep>()
+                    .Where(ps => ps.Id == processStepId)
+                    .FirstAsync();
+
+                if (processStep == null)
+                {
+                    return ApiResult<List<GetBillOfMaterialsDto>>.Fail("工序不存在", ResultCode.NotFound);
+                }
+
+                // 通过工序物料详情表查询物料信息
+                var materials = await _dbContext.Db.Queryable<ProcessStepMaterialDetail>()
+                    .LeftJoin<MaterialEntity>((psmd, m) => psmd.MaterialId == m.Id)
+                    .Where((psmd, m) => psmd.ProcessStepId == processStepId && psmd.IsActive && psmd.IsEnabled)
+                    .OrderBy(psmd => psmd.SequenceNumber)
+                    .Select((psmd, m) => new GetBillOfMaterialsDto
+                    {
+                        Id = m.Id,
+                        MaterialNumber = m.MaterialNumber,
+                        MaterialName = m.MaterialName,
+                        SpecificationModel = m.SpecificationModel,
+                        Unit = m.Unit,
+                        MaterialType = m.MaterialType,
+                        MaterialProperty = m.MaterialProperty,
+                        Status = m.Status,
+                        PurchasePrice = m.PurchasePrice,
+                        SalesPrice = m.SalesPrice,
+                        Remarks = m.Remarks
+                    })
+                    .ToListAsync();
+
+                return ApiResult<List<GetBillOfMaterialsDto>>.Success(materials, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetBillOfMaterialsDto>>.Fail($"获取物料清单失败: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        #endregion
+
+        #region Bom => 物料
+
+        /// <summary>
+        /// 根据BOM ID获取所有相关物料清单
+        /// 通过调用上面三个方法实现：BOM -> 工艺路线 -> 工序 -> 物料
+        /// </summary>
+        /// <param name="bomId">BOM ID</param>
+        /// <returns>所有相关物料清单</returns>
+        public async Task<ApiResult<List<GetBillOfMaterialsDto>>> GetAllMaterialsByBomIdAsync(Guid bomId)
+        {
+            try
+            {
+                var allMaterials = new List<GetBillOfMaterialsDto>();
+
+                // 第一步：根据BOM ID获取工艺路线信息
+                var routingResult = await GetRoutingByBomIdAsync(bomId);
+                if (!routingResult.IsSuc || routingResult.Data == null)
+                {
+                    return ApiResult<List<GetBillOfMaterialsDto>>.Fail(
+                        routingResult.Msg ?? "获取工艺路线失败", routingResult.Code);
+                }
+
+                // 第二步：根据工艺路线ID获取所有工序
+                var processesResult = await GetProcessesByRouteIdAsync(routingResult.Data.Id);
+                if (!processesResult.IsSuc || processesResult.Data == null)
+                {
+                    return ApiResult<List<GetBillOfMaterialsDto>>.Fail(
+                        processesResult.Msg ?? "获取工序列表失败", processesResult.Code);
+                }
+
+                // 第三步：遍历每个工序，获取对应的物料清单
+                foreach (var process in processesResult.Data)
+                {
+                    var materialsResult = await GetMaterialsByProcessStepIdAsync(process.Id);
+                    if (materialsResult.IsSuc && materialsResult.Data != null)
+                    {
+                        allMaterials.AddRange(materialsResult.Data);
+                    }
+                }
+
+                // 去重处理：根据物料ID去重，避免同一物料在多个工序中重复出现
+                var uniqueMaterials = allMaterials
+                    .GroupBy(m => m.Id)
+                    .Select(g => g.First())
+                    .OrderBy(m => m.MaterialNumber)
+                    .ToList();
+
+                return ApiResult<List<GetBillOfMaterialsDto>>.Success(uniqueMaterials, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<GetBillOfMaterialsDto>>.Fail(
+                    $"获取BOM相关物料清单失败: {ex.Message}", ResultCode.Error);
+            }
+        }
+
+        /// <summary>
+        /// 根据BOM名称获取所有相关物料清单
+        /// </summary>
+        /// <param name="BomName"></param>
+        /// <returns></returns>
+        public async Task<ApiResult<List<GetBillOfMaterialsDto>>> GetAllMaterialsByBomNameAsync(string BomName)
+        {
+            try
+            {
+                var query = await _bomRepository.AsQueryable().FirstAsync(x => x.ProductName == BomName);
+
+                if(query == null)
+                {
+                    return ApiResult<List<GetBillOfMaterialsDto>>.Fail("BOM不存在", ResultCode.NotFound);
+                }
+
+                var result = await GetAllMaterialsByBomIdAsync(query.Id);
+                return ApiResult<List<GetBillOfMaterialsDto>>.Success(result.Data, ResultCode.Success);
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
+        #endregion
+
         #region BOM管理
 
         /// <summary>
@@ -619,7 +837,7 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                 return ApiResult.Fail("产品名称不能为空", ResultCode.ValidationError);
             }
 
-            if (dto.ProductId != Guid.Empty)
+            if (dto.ProductId == Guid.Empty)
             {
                 return ApiResult.Fail("产品ID不能为空", ResultCode.ValidationError);
             }

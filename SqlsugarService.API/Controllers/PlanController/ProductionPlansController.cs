@@ -40,6 +40,16 @@ namespace SqlsugarService.API.Controllers.PlanController
         {
             return await _productionPlanService.GetProductionPlanList(seach);
         }
+        /// <summary>
+        /// 修改生产计划
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        [HttpPut("UpdateProductionPlan")]
+        public async Task<ApiResult> UpdateProductionPlan(InsertupdateproductionplanDto dto)
+        {
+            return await _productionPlanService.UpdateProductionPlan(dto);
+        }
 
         /// <summary>
         /// 获取BOM树形下拉列表
@@ -52,10 +62,10 @@ namespace SqlsugarService.API.Controllers.PlanController
         }
 
         /// <summary>
-        /// 根据BOM ID获取树形下拉列表
+        /// 根据BOM ID获取树形下拉列表（根据BOM组成界面优化）
         /// </summary>
         /// <param name="bomId">BOM ID</param>
-        /// <returns>树形结构的BOM下拉列表</returns>
+        /// <returns>树形结构的下拉列表</returns>
         [HttpGet("bom-tree/{bomId}")]
         public async Task<ApiResult<List<BomTreeDto>>> GetBomTreeDropdownByBomId(Guid bomId)
         {
@@ -63,23 +73,37 @@ namespace SqlsugarService.API.Controllers.PlanController
         }
 
         /// <summary>
-        /// 获取简单的BOM项目列表（用于测试数据库连接）
+        /// 获取BOM树形结构（关联BomInfo、ProductEntity、MaterialEntity表）
         /// </summary>
-        /// <returns>简单的BOM项目列表</returns>
-        [HttpGet("test/simple-bom-items")]
-        public async Task<ApiResult<List<object>>> GetSimpleBomItems()
+        /// <param name="bomId">BOM ID</param>
+        /// <returns>BOM树形结构</returns>
+        [HttpGet("bom-structure/{bomId}")]
+        public async Task<ApiResult<List<BomTreeStructureDto>>> GetBomTreeStructure(Guid bomId)
         {
-            return await _productionPlanService.GetSimpleBomItems();
+            return await _productionPlanService.GetBomTreeStructure(bomId);
         }
 
         /// <summary>
-        /// 获取简化的BOM树形下拉列表（用于测试）
+        /// 测试BOM数据结构（调试用）
         /// </summary>
-        /// <returns>简化的树形结构的BOM下拉列表</returns>
-        [HttpGet("bom-tree-simple")]
-        public async Task<ApiResult<List<TreeNodeDto>>> GetBomTreeDropdownSimple()
+        /// <param name="bomId">BOM ID</param>
+        /// <returns>BOM结构测试结果</returns>
+        [HttpGet("test-bom-structure/{bomId}")]
+        public async Task<ApiResult<string>> TestBomStructure(Guid bomId)
         {
-            return await _productionPlanService.GetBomTreeDropdownSimple();
+            return await _productionPlanService.TestBomStructure(bomId);
         }
+
+        /// <summary>
+        /// 检查BOM数据是否存在（调试用）
+        /// </summary>
+        /// <returns>数据检查结果</returns>
+        [HttpGet("check-bom-data")]
+        public async Task<ApiResult<string>> CheckBomDataExists()
+        {
+            return await _productionPlanService.CheckBomDataExists();
+        }
+
+        
     }
 }

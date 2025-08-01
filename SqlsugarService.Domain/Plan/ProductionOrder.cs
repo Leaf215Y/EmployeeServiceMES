@@ -34,6 +34,7 @@ namespace SqlsugarService.Domain.Plan
         /// <summary>
         /// 关联的生产计划对象
         /// </summary>
+        
         public ProductionPlan ProductionPlan { get; set; }
 
         /// <summary>

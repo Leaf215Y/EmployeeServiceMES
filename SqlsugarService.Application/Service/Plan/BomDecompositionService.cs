@@ -60,18 +60,18 @@ namespace SqlsugarService.Application.Service.Plan
 
                 var productionPlan = validationResult.ProductionPlan;
 
-                // 2. 通过BomId获取BOM树形结构（使用GetBomTreeDropdownByBomId方法）
-                var bomTreeResult = await _productionPlanService.GetBomTreeDropdownByBomId(productionPlan.BomId);
+                // 2. 通过BomId获取BOM树形结构（使用新的GetBomTreeStructure方法）
+                var bomTreeResult = await _productionPlanService.GetBomTreeStructure(productionPlan.BomId);
                 if (!bomTreeResult.IsSuc || bomTreeResult.Data == null || !bomTreeResult.Data.Any())
                 {
                     return ApiResult<BomDecompositionResult>.Fail("BOM结构为空，无法分解", ResultCode.Error);
                 }
 
                 // 3. 分析BOM树形结构，识别需要生成工单的产品
-                var decompositionItems = AnalyzeBomTreeForDecomposition(bomTreeResult.Data, productionPlan.PlanQuantity);
+                var decompositionItems = AnalyzeBomTreeStructureForDecomposition(bomTreeResult.Data, productionPlan.PlanQuantity);
 
                 // 4. 生成生产工单
-                var productionOrders = await GenerateProductionOrdersFromBomTree(decompositionItems, productionPlan);
+                var productionOrders = await GenerateProductionOrdersFromBomTreeStructure(decompositionItems, productionPlan);
 
                 // 5. 计算工单时间安排
                 var scheduledOrders = CalculateWorkOrderSchedule(productionOrders, productionPlan);
@@ -168,10 +168,10 @@ namespace SqlsugarService.Application.Service.Plan
         }
 
         /// <summary>
-        /// 预览分解结果（不保存工单）
+        /// 预览生产计划分解结果
         /// </summary>
         /// <param name="productionPlanId">生产计划ID</param>
-        /// <returns>预览结果</returns>
+        /// <returns>分解预览结果</returns>
         public async Task<ApiResult<BomDecompositionPreview>> PreviewDecomposition(Guid productionPlanId)
         {
             try
@@ -186,15 +186,15 @@ namespace SqlsugarService.Application.Service.Plan
                     return ApiResult<BomDecompositionPreview>.Fail("生产计划不存在或已被删除", ResultCode.Error);
                 }
 
-                // 2. 通过BomId获取BOM树形结构（使用GetBomTreeDropdownByBomId方法）
-                var bomTreeResult = await _productionPlanService.GetBomTreeDropdownByBomId(productionPlan.BomId);
+                // 2. 通过BomId获取BOM树形结构（使用新的GetBomTreeStructure方法）
+                var bomTreeResult = await _productionPlanService.GetBomTreeStructure(productionPlan.BomId);
                 if (!bomTreeResult.IsSuc || bomTreeResult.Data == null || !bomTreeResult.Data.Any())
                 {
                     return ApiResult<BomDecompositionPreview>.Fail("BOM结构为空", ResultCode.Error);
                 }
 
                 // 3. 分析BOM结构
-                var decompositionItems = AnalyzeBomTreeForDecomposition(bomTreeResult.Data, productionPlan.PlanQuantity);
+                var decompositionItems = AnalyzeBomTreeStructureForDecomposition(bomTreeResult.Data, productionPlan.PlanQuantity);
 
                 // 4. 生成预览结果
                 var preview = new BomDecompositionPreview
@@ -372,10 +372,10 @@ namespace SqlsugarService.Application.Service.Plan
         //}
 
         /// <summary>
-        /// 获取BOM分解详细信息
+        /// 获取BOM分解详情
         /// </summary>
         /// <param name="productionPlanId">生产计划ID</param>
-        /// <returns>BOM分解详细信息</returns>
+        /// <returns>分解详情</returns>
         public async Task<ApiResult<BomDecompositionDetail>> GetBomDecompositionDetail(Guid productionPlanId)
         {
             try
@@ -390,15 +390,15 @@ namespace SqlsugarService.Application.Service.Plan
                     return ApiResult<BomDecompositionDetail>.Fail("生产计划不存在或已被删除", ResultCode.Error);
                 }
 
-                // 2. 通过BomId获取BOM树形结构（使用GetBomTreeDropdownByBomId方法）
-                var bomTreeResult = await _productionPlanService.GetBomTreeDropdownByBomId(productionPlan.BomId);
+                // 2. 通过BomId获取BOM树形结构（使用新的GetBomTreeStructure方法）
+                var bomTreeResult = await _productionPlanService.GetBomTreeStructure(productionPlan.BomId);
                 if (!bomTreeResult.IsSuc || bomTreeResult.Data == null || !bomTreeResult.Data.Any())
                 {
                     return ApiResult<BomDecompositionDetail>.Fail("BOM结构为空", ResultCode.Error);
                 }
 
                 // 3. 分析BOM结构
-                var decompositionItems = AnalyzeBomTreeForDecomposition(bomTreeResult.Data, productionPlan.PlanQuantity);
+                var decompositionItems = AnalyzeBomTreeStructureForDecomposition(bomTreeResult.Data, productionPlan.PlanQuantity);
 
                 // 4. 获取已生成的工单
                 var existingOrders = await _productionOrderRepository.AsQueryable()
@@ -422,7 +422,7 @@ namespace SqlsugarService.Application.Service.Plan
                     TotalDecompositionItems = decompositionItems.Count,
                     
                     // 产品信息
-                    ProductItems = decompositionItems.Where(d => d.MaterialType == MaterialTypeEnum.Product).ToList(),
+                    ProductItems = decompositionItems.Where(d => d.IsProduct && d.MaterialType == MaterialTypeEnum.Product).ToList(),
                     ProductCount = decompositionItems.Count(d => d.MaterialType == MaterialTypeEnum.Product),
                     
                     // 物料信息
@@ -583,6 +583,90 @@ namespace SqlsugarService.Application.Service.Plan
         }
 
         /// <summary>
+        /// 分析BOM树形结构，识别需要生成工单的产品
+        /// </summary>
+        /// <param name="bomTree">BOM树形结构</param>
+        /// <param name="planQuantity">计划数量</param>
+        /// <returns>分解项目列表</returns>
+        private List<DecompositionItem> AnalyzeBomTreeStructureForDecomposition(List<BomTreeStructureDto> bomTree, decimal planQuantity)
+        {
+            var decompositionItems = new List<DecompositionItem>();
+
+            foreach (var node in bomTree)
+            {
+                AnalyzeBomTreeStructureNodeForDecomposition(node, planQuantity, decompositionItems);
+            }
+
+            return decompositionItems;
+        }
+
+        /// <summary>
+        /// 分析BOM树节点，识别需要生成工单的产品
+        /// </summary>
+        /// <param name="node">BOM树节点</param>
+        /// <param name="parentQuantity">父级数量</param>
+        /// <param name="decompositionItems">分解项目列表</param>
+        private void AnalyzeBomTreeStructureNodeForDecomposition(BomTreeStructureDto node, decimal parentQuantity, List<DecompositionItem> decompositionItems)
+        {
+            // 计算当前节点的实际数量
+            var actualQuantity = node.UsageQuantity * parentQuantity;
+
+            // 判断是否为产品节点
+            // 1. 有BOM编号的节点
+            // 2. 或者MaterialType为Product的节点
+            // 3. 或者有产品名称的节点
+            var isProduct = (!string.IsNullOrEmpty(node.BomNumber) && node.UsageQuantity > 0) ||
+                           (node.MaterialType == MaterialTypeEnum.Product) ||
+                           (!string.IsNullOrEmpty(node.ProductName) && node.UsageQuantity > 0);
+
+            if (isProduct)
+            {
+                // 获取产品ID（优先使用MaterialId，其次尝试解析ProductNumber）
+                var productId = node.MaterialId != Guid.Empty ? node.MaterialId : GetMaterialIdFromProductNumber(node.ProductNumber);
+                
+                // 获取产品名称（优先使用ProductName，其次使用MaterialName）
+                var productName = !string.IsNullOrEmpty(node.ProductName) ? node.ProductName : node.MaterialName;
+                
+                // 获取产品编号（优先使用ProductNumber，其次使用MaterialNumber）
+                var productNumber = !string.IsNullOrEmpty(node.ProductNumber) ? node.ProductNumber : node.MaterialNumber;
+                
+                // 获取规格信息（优先使用ProductSpecification，其次使用MaterialSpecification）
+                var specification = !string.IsNullOrEmpty(node.ProductSpecification) ? node.ProductSpecification : node.MaterialSpecification;
+                
+                var decompositionItem = new DecompositionItem
+                {
+                    MaterialId = productId,
+                    MaterialName = productName ?? "未知产品",
+                    MaterialNumber = productNumber ?? "未知编号",
+                    RequiredQuantity = actualQuantity,
+                    Unit = node.Unit ?? "个",
+                    Level = node.Level,
+                    IsProduct = true,
+                    ParentNodeId = node.ParentItemId,
+                    MaterialType = MaterialTypeEnum.Product,
+                    
+                    // 新增产品详细信息
+                    ProductSpecification = specification ?? "未知规格",
+                    BomNumber = node.BomNumber ?? "未知BOM编号",
+                    BomVersion = node.BomVersion ?? "1.0",
+                    DisplayName = node.DisplayName ?? productName ?? "未知产品",
+                    DisplayProductNumber = node.DisplayProductNumber ?? productNumber ?? "未知编号",
+                    DisplaySpecification = node.DisplaySpecification ?? specification ?? "未知规格"
+                };
+
+                decompositionItems.Add(decompositionItem);
+                
+                Console.WriteLine($"识别到产品节点: {productName} (ID: {productId}, 编号: {productNumber}, 数量: {actualQuantity} {node.Unit})");
+            }
+
+            // 递归分析子节点
+            foreach (var child in node.Children)
+            {
+                AnalyzeBomTreeStructureNodeForDecomposition(child, actualQuantity, decompositionItems);
+            }
+        }
+
+        /// <summary>
         /// 根据产品编号获取物料ID
         /// </summary>
         /// <param name="productNumber">产品编号</param>
@@ -683,6 +767,92 @@ namespace SqlsugarService.Application.Service.Plan
                 productionOrders.Add(productionOrder);
             }
 
+            return productionOrders;
+        }
+
+        /// <summary>
+        /// 从BOM树生成生产工单
+        /// </summary>
+        /// <param name="decompositionItems">分解项目</param>
+        /// <param name="productionPlan">生产计划</param>
+        /// <returns>生产工单列表</returns>
+        private async Task<List<ProductionOrder>> GenerateProductionOrdersFromBomTreeStructure(List<DecompositionItem> decompositionItems, ProductionPlan productionPlan)
+        {
+            var productionOrders = new List<ProductionOrder>();
+
+            // 验证生产计划信息
+            if (productionPlan == null)
+            {
+                throw new ArgumentNullException(nameof(productionPlan), "生产计划不能为空");
+            }
+
+            if (productionPlan.Id == Guid.Empty)
+            {
+                throw new ArgumentException("生产计划ID不能为空", nameof(productionPlan));
+            }
+
+            // 只处理产品类型的分解项目，生成生产工单
+            var productItems = decompositionItems.Where(d => d.IsProduct && d.MaterialType == MaterialTypeEnum.Product).ToList();
+            
+            if (!productItems.Any())
+            {
+                // 如果没有产品类型的项目，记录日志但不抛出异常
+                // 这可能是因为BOM中只包含物料，没有需要生产的产品
+                Console.WriteLine("警告：没有找到需要生成工单的产品项目");
+                return productionOrders;
+            }
+
+            Console.WriteLine($"准备为 {productItems.Count} 个产品生成生产工单");
+
+            foreach (var item in productItems)
+            {
+                var orderNumber = GenerateOrderNumber();
+                var now = DateTime.UtcNow;
+
+                // 使用完整的产品信息创建工单
+                var productionOrder = new ProductionOrder
+                {
+                    Id = Guid.NewGuid(),
+                    OrderNumber = orderNumber,
+                    OrderName = $"{item.DisplayName}生产工单",
+                    ProductionPlanId = productionPlan.Id,
+                    ProductId = item.MaterialId,
+                    ProductName = item.DisplayName ?? item.MaterialName ?? "未知产品",
+                    ProductNumber = item.DisplayProductNumber ?? item.MaterialNumber ?? "未知编号",
+                    Specification = item.DisplaySpecification ?? item.ProductSpecification ?? "未知规格",
+                    Unit = item.Unit ?? "个",
+                    PlanQuantity = item.RequiredQuantity,
+                    ActualQuantity = 0,
+                    PlanStartTime = productionPlan.PlanStartTime,
+                    PlanEndTime = productionPlan.PlanEndTime,
+                    Status = "待排产",
+                    // 设置BaseEntity的字段
+                    CreatedAt = now,
+                    UpdatedAt = now,
+                    CreatedBy = "系统",
+                    UpdatedBy = "系统",
+                    IsDeleted = false,
+                    DeletedAt = null,
+                    DeletedBy = null
+                };
+
+                // 验证关键字段
+                if (productionOrder.ProductionPlanId == Guid.Empty)
+                {
+                    throw new InvalidOperationException($"生产工单的生产计划ID为空，生产计划ID: {productionPlan.Id}");
+                }
+
+                if (string.IsNullOrEmpty(productionOrder.OrderNumber))
+                {
+                    throw new InvalidOperationException("生产工单编号为空");
+                }
+
+                Console.WriteLine($"生成工单: {productionOrder.OrderName} (编号: {productionOrder.OrderNumber}, 产品: {productionOrder.ProductName}, 数量: {productionOrder.PlanQuantity} {productionOrder.Unit})");
+
+                productionOrders.Add(productionOrder);
+            }
+
+            Console.WriteLine($"成功生成 {productionOrders.Count} 个生产工单");
             return productionOrders;
         }
 
@@ -821,6 +991,14 @@ namespace SqlsugarService.Application.Service.Plan
         public bool IsProduct { get; set; }
         public string ParentNodeId { get; set; }
         public MaterialTypeEnum MaterialType { get; set; }
+        
+        // 新增产品详细信息字段
+        public string ProductSpecification { get; set; }
+        public string BomNumber { get; set; }
+        public string BomVersion { get; set; }
+        public string DisplayName { get; set; }
+        public string DisplayProductNumber { get; set; }
+        public string DisplaySpecification { get; set; }
     }
 
     /// <summary>

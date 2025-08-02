@@ -21,7 +21,10 @@ namespace SqlsugarService.Application.DTOs.Process
         /// 工艺路线ID
         /// </summary>
         public Guid Id { get; set; }
-
+        /// <summary>
+        /// 工艺路线编号
+        /// </summary>
+        public string ProcessRouteNumber { get; set; } = string.Empty;
         /// <summary>
         /// 工艺路线名称
         /// </summary>
@@ -37,6 +40,7 @@ namespace SqlsugarService.Application.DTOs.Process
         /// 工序ID
         /// </summary>
         public Guid Id { get; set; }
+        
 
         /// <summary>
         /// 工序名称

@@ -325,6 +325,42 @@ namespace SqlsugarService.Application.DTOs.LMZWorkSchedule
         /// 工单状态
         /// </summary>
         public string OrderStatus { get; set; } = string.Empty;
+
+        // QualityInspectionPlanWorkReportEntity 相关字段
+        /// <summary>
+        /// 质检计划工单报告关联表ID
+        /// </summary>
+        public Guid? QualityInspectionPlanWorkReportId { get; set; }
+
+        /// <summary>
+        /// 质检计划ID
+        /// </summary>
+        public Guid? QualityInspectionPlanId { get; set; }
+
+        /// <summary>
+        /// 工单报告检验ID
+        /// </summary>
+        public Guid? WorkReportInspectionId { get; set; }
+
+        /// <summary>
+        /// 是否为当前版本
+        /// </summary>
+        public bool? IsCurrentVersion { get; set; }
+
+        /// <summary>
+        /// 生效时间
+        /// </summary>
+        public DateTime? EffectiveTime { get; set; }
+
+        /// <summary>
+        /// 失效时间
+        /// </summary>
+        public DateTime? ExpiryTime { get; set; }
+
+        /// <summary>
+        /// 质检备注
+        /// </summary>
+        public string QualityInspectionRemark { get; set; } = string.Empty;
     }
 
     /// <summary>

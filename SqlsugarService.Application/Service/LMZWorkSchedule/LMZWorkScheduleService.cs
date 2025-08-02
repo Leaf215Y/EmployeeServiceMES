@@ -60,7 +60,8 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                 var query = _dbContext.Db.Queryable<WorkOrderTaskEntity>()
                     .LeftJoin<ProductionOrder>((wot, po) => wot.ProductionOrderId == po.Id)
                     .LeftJoin<WorkReportInspectionEntity>((wot, po, wri) => wot.ProcessStepId == wri.ProcessStepId)
-                    .LeftJoin<Users>((wot, po, wri, u) => wri.InspectorId == u.Id);
+                    .LeftJoin<Users>((wot, po, wri, u) => wri.InspectorId == u.Id)
+                    .Distinct();
 
                 // 添加过滤条件
                 if (!string.IsNullOrWhiteSpace(queryDto.OrderName))
@@ -302,23 +303,25 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                     .LeftJoin<ProductionOrder>((wot, po) => wot.ProductionOrderId == po.Id)
                     .LeftJoin<WorkReportInspectionEntity>((wot, po, wri) => wot.ProcessStepId == wri.ProcessStepId)
                     .LeftJoin<Users>((wot, po, wri, u) => wri.InspectorId == u.Id)
-                    .Where((wot, po, wri, u) => wri.Status == "已质检"); // 只显示已质检状态
+                    .LeftJoin<QualityInspectionPlanWorkReportEntity>((wot, po, wri, u, qipwre) => wri.Id == qipwre.WorkReportInspectionId)
+                    .Where((wot, po, wri, u, qipwre) => wri.Status == "已质检")
+                    .Distinct(); // 只显示已质检状态
 
                 // 添加过滤条件
                 if (!string.IsNullOrWhiteSpace(queryDto.OrderName))
                 {
-                    query = query.Where((wot, po, wri, u) => po.OrderName.Contains(queryDto.OrderName.Trim()));
+                    query = query.Where((wot, po, wri, u, qipwre) => po.OrderName.Contains(queryDto.OrderName.Trim()));
                 }
 
                 // 获取总数
                 var totalCount = await query.CountAsync();
 
-                // 查询数据并直接映射到DTO，包含ProductionOrder的所有字段
+                // 查询数据并直接映射到DTO，包含ProductionOrder和QualityInspectionPlanWorkReportEntity的所有字段
                 var data = await query
                     .OrderBy("wot.PlanStartTime desc")
                     .Skip((queryDto.PageIndex - 1) * queryDto.PageSize)
                     .Take(queryDto.PageSize)
-                    .Select<LMZWorkScheduleListDto>("wri.Id, wot.SequenceNumber, wot.TaskNumber, wri.InspectionCode, wri.InspectionName, wri.InspectionType, wri.Status, wri.ProductId, wri.ProcessStepId, wot.ProcessName, wri.StationId, wri.TeamId, wri.ReporterId, wri.InspectorId, u.DisplayName as InspectorName, wri.ReportedQuantity, wri.ReportTime, wri.InspectionTime, wri.InspectionDepartment, wri.TestedQuantity, wri.QualifiedQuantity, wri.UnqualifiedQuantity, wri.OverallResult, wri.Remark, wot.PlanStartTime, po.OrderNumber, po.OrderName, po.ProductionPlanId, po.Specification, po.Unit, po.PlanQuantity as OrderPlanQuantity, po.ActualQuantity as OrderActualQuantity, po.PlanStartTime as OrderPlanStartTime, po.PlanEndTime as OrderPlanEndTime, po.ActualStartTime as OrderActualStartTime, po.ActualEndTime as OrderActualEndTime, po.Status as OrderStatus")
+                    .Select<LMZWorkScheduleListDto>("wri.Id, wot.SequenceNumber, wot.TaskNumber, wri.InspectionCode, wri.InspectionName, wri.InspectionType, wri.Status, wri.ProductId, wri.ProcessStepId, wot.ProcessName, wri.StationId, wri.TeamId, wri.ReporterId, wri.InspectorId, u.DisplayName as InspectorName, wri.ReportedQuantity, wri.ReportTime, wri.InspectionTime, wri.InspectionDepartment, wri.TestedQuantity, wri.QualifiedQuantity, wri.UnqualifiedQuantity, wri.OverallResult, wri.Remark, wot.PlanStartTime, po.OrderNumber, po.OrderName, po.ProductionPlanId, po.Specification, po.Unit, po.PlanQuantity as OrderPlanQuantity, po.ActualQuantity as OrderActualQuantity, po.PlanStartTime as OrderPlanStartTime, po.PlanEndTime as OrderPlanEndTime, po.ActualStartTime as OrderActualStartTime, po.ActualEndTime as OrderActualEndTime, po.Status as OrderStatus, qipwre.Id as QualityInspectionPlanWorkReportId, qipwre.QualityInspectionPlanId, qipwre.WorkReportInspectionId, qipwre.IsCurrentVersion, qipwre.EffectiveTime, qipwre.ExpiryTime, qipwre.Remark as QualityInspectionRemark")
                     .ToListAsync();
 
                 var pageResult = new PageResult<List<LMZWorkScheduleListDto>>

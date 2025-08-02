@@ -410,6 +410,7 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                     return ApiResult<GetRoutingDto>.Fail(routingResult.Msg ?? "获取工艺路线信息失败", routingResult.Code);
                 }
 
+                // 直接返回工艺路线信息，不需要额外查询
                 return ApiResult<GetRoutingDto>.Success(routingResult.Data, ResultCode.Success);
             }
             catch (Exception ex)
@@ -509,17 +510,11 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                     return ApiResult.Fail("工单任务列表不能为空", ResultCode.Error);
                 }
 
-                // 2. 验证任务数量限制（可选，防止一次性添加过多任务）
-                if (dto.Tasks.Count > 100)
-                {
-                    return ApiResult.Fail("单次批量新增任务数量不能超过100个", ResultCode.Error);
-                }
-
-                // 3. 收集所有生产工单ID和任务编号，用于批量验证
+                // 2. 收集所有生产工单ID和任务编号，用于批量验证
                 var productionOrderIds = dto.Tasks.Select(t => t.ProductionOrderId).Distinct().ToList();
                 var taskNumbers = dto.Tasks.Select(t => t.TaskNumber).ToList();
 
-                // 4. 批量验证生产工单是否存在
+                // 3. 批量验证生产工单是否存在
                 var existingProductionOrders = await productionorderbase.AsQueryable()
                     .Where(po => productionOrderIds.Contains(po.Id) && !po.IsDeleted)
                     .Select(po => po.Id)
@@ -531,7 +526,7 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                     return ApiResult.Fail($"以下生产工单不存在或已被删除：{string.Join(", ", nonExistingOrderIds)}", ResultCode.Error);
                 }
 
-                // 5. 批量验证任务编号是否重复
+                // 4. 批量验证任务编号是否重复（与数据库中已存在的任务编号比较）
                 var existingTaskNumbers = await workOrderTaskRepository.AsQueryable()
                     .Where(wt => taskNumbers.Contains(wt.TaskNumber) && !wt.IsDeleted)
                     .Select(wt => wt.TaskNumber)
@@ -543,7 +538,7 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                     return ApiResult.Fail($"以下任务编号已存在：{string.Join(", ", duplicateTaskNumbers)}", ResultCode.Error);
                 }
 
-                // 6. 验证任务编号在本次批量中是否重复
+                // 5. 验证任务编号在本次批量中是否重复
                 var duplicateInBatch = taskNumbers.GroupBy(x => x)
                     .Where(g => g.Count() > 1)
                     .Select(g => g.Key)
@@ -554,12 +549,31 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                     return ApiResult.Fail($"本次批量中以下任务编号重复：{string.Join(", ", duplicateInBatch)}", ResultCode.Error);
                 }
 
-                // 7. 验证每个任务的时间逻辑
+                // 6. 验证每个任务的时间逻辑
                 var invalidTimeTasks = dto.Tasks.Where(t => t.PlanStartTime >= t.PlanEndTime).ToList();
                 if (invalidTimeTasks.Any())
                 {
                     var invalidTaskNumbers = invalidTimeTasks.Select(t => t.TaskNumber).ToList();
                     return ApiResult.Fail($"以下任务的时间设置无效（计划开工时间必须早于计划完工时间）：{string.Join(", ", invalidTaskNumbers)}", ResultCode.Error);
+                }
+
+                // 7. 验证任务数据的完整性
+                var invalidTasks = new List<string>();
+                foreach (var task in dto.Tasks)
+                {
+                    if (string.IsNullOrWhiteSpace(task.TaskNumber))
+                        invalidTasks.Add($"任务编号不能为空");
+                    if (string.IsNullOrWhiteSpace(task.TaskName))
+                        invalidTasks.Add($"任务名称不能为空");
+                    if (task.ProductionOrderId == Guid.Empty)
+                        invalidTasks.Add($"生产工单ID不能为空");
+                    if (task.PlanQuantity <= 0)
+                        invalidTasks.Add($"计划数量必须大于0");
+                }
+
+                if (invalidTasks.Any())
+                {
+                    return ApiResult.Fail($"数据验证失败：{string.Join("; ", invalidTasks)}", ResultCode.ValidationError);
                 }
 
                 // 8. 创建工单任务实体列表
@@ -572,15 +586,15 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                     {
                         Id = Guid.NewGuid(),
                         SequenceNumber = taskDto.SequenceNumber,
-                        TaskNumber = taskDto.TaskNumber,
-                        TaskName = taskDto.TaskName,
+                        TaskNumber = taskDto.TaskNumber?.Trim(),
+                        TaskName = taskDto.TaskName?.Trim(),
                         ProductionOrderId = taskDto.ProductionOrderId,
-                        StationName = taskDto.StationName,
-                        ProcessCode = taskDto.ProcessCode,
-                        ProcessName = taskDto.ProcessName,
-                        ProcessFlow = taskDto.ProcessFlow,
-                        ProcessType = taskDto.ProcessType,
-                        TaskColor = taskDto.TaskColor,
+                        StationName = taskDto.StationName?.Trim(),
+                        ProcessCode = taskDto.ProcessCode?.Trim(),
+                        ProcessName = taskDto.ProcessName?.Trim(),
+                        ProcessFlow = taskDto.ProcessFlow?.Trim(),
+                        ProcessType = taskDto.ProcessType?.Trim(),
+                        TaskColor = taskDto.TaskColor?.Trim(),
                         PlanQuantity = taskDto.PlanQuantity,
                         ActualQuantity = 0, // 新增时实际数量为0
                         PlanStartTime = taskDto.PlanStartTime,
@@ -589,11 +603,11 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                         ActualEndTime = null, // 新增时实际完工时间为空
                         PlanDuration = taskDto.PlanDuration,
                         ActualDuration = null, // 新增时实际用时为空
-                        Status = taskDto.Status,
+                        Status = taskDto.Status?.Trim() ?? "待开始",
                         ProcessRouteId = taskDto.ProcessRouteId,
                         ProcessStepId = taskDto.ProcessStepId,
                         Priority = taskDto.Priority,
-                        Remarks = taskDto.Remarks,
+                        Remarks = taskDto.Remarks?.Trim(),
                         CreatedAt = currentTime,
                         UpdatedAt = currentTime,
                         IsDeleted = false
@@ -609,7 +623,7 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                     return ApiResult.Fail("批量保存工单任务失败", ResultCode.Error);
                 }
 
-                return ApiResult.Success(ResultCode.Success);
+                return ApiResult.Success( ResultCode.Success);
             }
             catch (Exception ex)
             {

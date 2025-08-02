@@ -76,7 +76,8 @@ namespace SqlsugarService.Application.Service.Process.BomManagement
                 var result = new GetRoutingDto
                 {
                     Id = processRoute.Id,
-                    ProcessRouteName = processRoute.ProcessRouteName ?? string.Empty
+                    ProcessRouteName = processRoute.ProcessRouteName ?? string.Empty,
+                    ProcessRouteNumber = processRoute.ProcessRouteNumber ?? string.Empty
                 };
 
                 return ApiResult<GetRoutingDto>.Success(result, ResultCode.Success);

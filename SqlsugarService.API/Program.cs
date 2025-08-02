@@ -132,35 +132,39 @@ builder.Services.AddScoped<IMESLangChainService, MESLangChainService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// 启用 Swagger 在所有环境（包括生产环境）
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "SqlsugarService API v1");
-        c.RoutePrefix = "swagger"; // Swagger UI 在 /swagger 路径
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "SqlsugarService API v1");
+    c.RoutePrefix = "swagger"; // Swagger UI 在 /swagger 路径
 
-        // 优化显示
-        c.DefaultModelsExpandDepth(-1);
-        c.DefaultModelExpandDepth(2);
-        c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.List);
-        c.DisplayRequestDuration();
-        c.EnableDeepLinking();
+    // 优化显示
+    c.DefaultModelsExpandDepth(-1);
+    c.DefaultModelExpandDepth(2);
+    c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.List);
+    c.DisplayRequestDuration();
+    c.EnableDeepLinking();
 
-        // 自定义样式
-        c.DocumentTitle = "SqlsugarService API 文档";
-    });
-}
+    // 自定义样式
+    c.DocumentTitle = "SqlsugarService API 文档";
+});
 app.UseStaticFiles();
 app.UseAuthorization();
 
 app.MapControllers();
 
-// 添加根路径重定向到 Swagger (仅在开发环境)
-if (app.Environment.IsDevelopment())
+// 添加根路径重定向到 Swagger (所有环境)
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+
+// 添加健康检查端点
+app.MapGet("/health", () => Results.Ok(new
 {
-    app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
-}
+    status = "healthy",
+    timestamp = DateTime.UtcNow,
+    version = "1.0.0",
+    environment = app.Environment.EnvironmentName
+})).ExcludeFromDescription();
 
 app.Run();
 

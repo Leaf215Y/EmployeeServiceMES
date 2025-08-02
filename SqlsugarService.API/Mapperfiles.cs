@@ -37,7 +37,7 @@ namespace SqlsugarService.API
             CreateMap<GetProductionOrderDto, ProductionOrder>().ReverseMap();
 
             //工单任务
-            CreateMap<GetWorkOrderTaskDto, WorkOrderTaskEntity>().ReverseMap();
+            CreateMap<Application.DTOs.WorkOrderTaskDto.GetWorkOrderTaskDto, WorkOrderTaskEntity>().ReverseMap();
 
             //报工质检
             CreateMap<WorkReportDto, WorkReportInspectionEntity>().ReverseMap();

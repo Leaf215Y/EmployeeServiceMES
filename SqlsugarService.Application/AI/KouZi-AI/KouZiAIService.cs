@@ -669,6 +669,9 @@ namespace SqlsugarService.Application.AI.KouZi_AI
 
         /// <summary>
         /// 快速发送消息（使用默认配置）
+        ///
+        /// 修改为使用流式响应并返回合并内容的方式，
+        /// 因为该方式已验证可以正常工作
         /// </summary>
         public async Task<KouZiAIResponseDto> QuickSendAsync(string content, string? userId = null)
         {
@@ -676,11 +679,12 @@ namespace SqlsugarService.Application.AI.KouZi_AI
             {
                 Content = content,
                 UserId = userId ?? "123456",
-                Stream = false // 改为非流式获得更稳定的响应
+                Stream = true // 使用流式响应，因为流式合并方法已验证可用
             };
 
-            // 使用非流式方法
-            return await SendMessageAsync(request);
+            // 使用流式响应并返回合并内容的方法
+            // 这个方法已经验证可以正常工作
+            return await SendStreamMergedAsync(request);
         }
 
         /// <summary>
@@ -1338,8 +1342,13 @@ namespace SqlsugarService.Application.AI.KouZi_AI
 
                         if (status == "completed")
                         {
-                            // 检查是否存在messages字段
-                            if (root.GetProperty("data").TryGetProperty("messages", out var messages) &&
+                            // 记录完整响应用于调试
+                            _logger.LogInformation($"扣子AI完整响应: {content}");
+
+                            var dataElement = root.GetProperty("data");
+
+                            // 方法1: 检查是否存在messages字段
+                            if (dataElement.TryGetProperty("messages", out var messages) &&
                                 messages.ValueKind == JsonValueKind.Array)
                             {
                                 var lastAssistantMessage = messages.EnumerateArray()
@@ -1349,16 +1358,61 @@ namespace SqlsugarService.Application.AI.KouZi_AI
 
                                 if (lastAssistantMessage.ValueKind != JsonValueKind.Undefined)
                                 {
-                                    return lastAssistantMessage.GetProperty("content").GetString() ?? "无响应内容";
+                                    var messageContent = lastAssistantMessage.GetProperty("content").GetString();
+                                    _logger.LogInformation($"从messages字段解析到内容，长度: {messageContent?.Length ?? 0}");
+                                    return messageContent ?? "无响应内容";
                                 }
                             }
-                            else
+
+                            // 方法2: 检查是否有直接的content字段
+                            if (dataElement.TryGetProperty("content", out var directContent))
                             {
-                                // 如果没有messages字段，可能是新的API响应格式，尝试其他字段
-                                _logger.LogWarning("响应中没有messages字段，可能是新的API格式");
-                                return "响应完成但格式不匹配";
+                                var contentStr = directContent.GetString();
+                                if (!string.IsNullOrEmpty(contentStr))
+                                {
+                                    _logger.LogInformation($"从直接content字段解析到内容，长度: {contentStr.Length}");
+                                    return contentStr;
+                                }
                             }
-                            return "响应完成但无内容";
+
+                            // 方法3: 检查是否有answer字段
+                            if (dataElement.TryGetProperty("answer", out var answerContent))
+                            {
+                                var answerStr = answerContent.GetString();
+                                if (!string.IsNullOrEmpty(answerStr))
+                                {
+                                    _logger.LogInformation($"从answer字段解析到内容，长度: {answerStr.Length}");
+                                    return answerStr;
+                                }
+                            }
+
+                            // 方法4: 检查是否有response字段
+                            if (dataElement.TryGetProperty("response", out var responseContent))
+                            {
+                                var responseStr = responseContent.GetString();
+                                if (!string.IsNullOrEmpty(responseStr))
+                                {
+                                    _logger.LogInformation($"从response字段解析到内容，长度: {responseStr.Length}");
+                                    return responseStr;
+                                }
+                            }
+
+                            // 方法5: 遍历data下的所有字段，寻找可能的内容字段
+                            foreach (var property in dataElement.EnumerateObject())
+                            {
+                                if (property.Value.ValueKind == JsonValueKind.String)
+                                {
+                                    var value = property.Value.GetString();
+                                    if (!string.IsNullOrEmpty(value) && value.Length > 10) // 假设有效内容长度大于10
+                                    {
+                                        _logger.LogInformation($"从字段 '{property.Name}' 解析到可能的内容，长度: {value.Length}");
+                                        return value;
+                                    }
+                                }
+                            }
+
+                            _logger.LogWarning("响应完成但未找到有效内容字段");
+                            return "响应完成但未找到有效内容";
                         }
                         else if (status == "failed")
                         {

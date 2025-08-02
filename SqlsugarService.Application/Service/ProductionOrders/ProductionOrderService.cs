@@ -630,5 +630,62 @@ namespace SqlsugarService.Application.Service.ProductionOrders
                 return ApiResult.Fail($"批量新增工单任务失败：{ex.Message}", ResultCode.Error);
             }
         }
+
+        /// <summary>
+        /// 修改生产工单状态
+        /// </summary>
+        /// <param name="dto">修改生产工单状态信息</param>
+        /// <returns>操作结果</returns>
+        public async Task<ApiResult> UpdateProductionOrderStatus(UpdateProductionOrderStatusDto dto)
+        {
+            try
+            {
+                // 1. 验证输入数据
+                if (dto == null)
+                {
+                    return ApiResult.Fail("修改数据不能为空", ResultCode.ValidationError);
+                }
+
+                if (string.IsNullOrWhiteSpace(dto.Status))
+                {
+                    return ApiResult.Fail("工单状态不能为空", ResultCode.ValidationError);
+                }
+
+                // 2. 验证生产工单是否存在
+                var existingOrder = await productionorderbase.AsQueryable()
+                    .Where(po => po.Id == dto.Id && !po.IsDeleted)
+                    .FirstAsync();
+
+                if (existingOrder == null)
+                {
+                    return ApiResult.Fail("生产工单不存在或已被删除", ResultCode.NotFound);
+                }
+
+                // 3. 验证状态值是否有效
+                var validStatuses = new[] { "待排产", "未开始", "进行中", "已完成", "已暂停", "已关闭" };
+                if (!validStatuses.Contains(dto.Status.Trim()))
+                {
+                    return ApiResult.Fail($"无效的工单状态：{dto.Status}。有效状态包括：{string.Join(", ", validStatuses)}", ResultCode.ValidationError);
+                }
+
+                // 4. 更新生产工单状态
+                existingOrder.Status = dto.Status.Trim();
+                existingOrder.UpdatedAt = DateTime.UtcNow;
+                existingOrder.UpdatedBy = dto.UpdatedBy?.Trim() ?? "system";
+
+                // 5. 保存到数据库
+                var result = await productionorderbase.UpdateAsync(existingOrder);
+                if (!result)
+                {
+                    return ApiResult.Fail("更新生产工单状态失败", ResultCode.Error);
+                }
+
+                return ApiResult.Success(ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult.Fail($"修改生产工单状态失败：{ex.Message}", ResultCode.Error);
+            }
+        }
     }
 }

@@ -54,5 +54,12 @@ namespace SqlsugarService.Application.IService.ProductionOrders
         /// <param name="dto">批量工单任务信息</param>
         /// <returns>操作结果</returns>
         Task<ApiResult> BatchAddWorkOrderTasks(BatchAddWorkOrderTaskDto dto);
+
+        /// <summary>
+        /// 修改生产工单状态
+        /// </summary>
+        /// <param name="dto">修改生产工单状态信息</param>
+        /// <returns>操作结果</returns>
+        Task<ApiResult> UpdateProductionOrderStatus(UpdateProductionOrderStatusDto dto);
     }
 }

@@ -880,6 +880,8 @@ namespace SqlsugarService.Application.Service.Plan
                 var order = sortedOrders[0];
                 order.PlanStartTime = productionPlan.PlanStartTime;
                 order.PlanEndTime = productionPlan.PlanEndTime;
+                order.ActualStartTime = productionPlan.PlanStartTime;
+                order.ActualEndTime = productionPlan.PlanEndTime;
                 return sortedOrders;
             }
 
@@ -891,6 +893,8 @@ namespace SqlsugarService.Application.Service.Plan
             {
                 order.PlanStartTime = currentTime;
                 order.PlanEndTime = currentTime.AddHours((double)durationPerOrder);
+                order.ActualStartTime = currentTime;
+                order.ActualEndTime = currentTime.AddHours((double)durationPerOrder);
                 currentTime = order.PlanEndTime;
             }
 

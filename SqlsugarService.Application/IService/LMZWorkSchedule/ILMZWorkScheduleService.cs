@@ -38,5 +38,11 @@ namespace SqlsugarService.Application.IService.LMZWorkSchedule
         /// <param name="queryDto">查询参数</param>
         /// <returns>分页的质检记录列表</returns>
         Task<ApiResult<PageResult<List<LMZWorkScheduleListDto>>>> LMZGetInspectionRecordsPagedAsync(LMZWorkScheduleQueryDto queryDto);
+
+        /// <summary>
+        /// 获取质检方案列表
+        /// </summary>
+        /// <returns>质检方案列表</returns>
+        Task<ApiResult<List<QualityInspectionDto>>> LMZGetQualityInspectionPlansAsync();
     }
 }

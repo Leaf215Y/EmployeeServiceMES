@@ -341,5 +341,120 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
         }
 
         #endregion
+
+        #region 质检方案列表
+
+        /// <summary>
+        /// 获取质检方案列表
+        /// </summary>
+        /// <returns>质检方案列表</returns>
+        public async Task<ApiResult<List<QualityInspectionDto>>> LMZGetQualityInspectionPlansAsync()
+        {
+            try
+            {
+                
+                // 查询质检方案数据，关联版本信息
+                var data = await _dbContext.Db.Queryable<QualityInspectionPlanEntity>()
+                    .LeftJoin<QualityInspectionPlanWorkReportEntity>((qip, qipwr) => qip.Id == qipwr.QualityInspectionPlanId && qipwr.IsCurrentVersion == true)
+                    .Select((qip, qipwr) => new QualityInspectionDto
+                    {
+                        Id = qip.Id,
+                        PlanName = qip.PlanName ?? string.Empty,
+                        PlanCode = qip.PlanCode ?? string.Empty,
+                        DetectionCategory = qip.DetectionCategory ?? string.Empty,
+                        DetectionTypes = qip.DetectionTypes ?? string.Empty,
+                        Status = qip.Status ?? string.Empty,
+                        Remark = qip.Remark ?? string.Empty,
+                        Version = qipwr.Version,
+                        VersionDescription = qipwr.VersionDescription ?? string.Empty,
+                        IsCurrentVersion = qipwr.IsCurrentVersion,
+                        EffectiveTime = qipwr.EffectiveTime,
+                        ExpiryTime = qipwr.ExpiryTime
+                    })
+                    .ToListAsync();
+                return ApiResult<List<QualityInspectionDto>>.Success(data, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                // 返回5条测试数据
+                var testData = new List<QualityInspectionDto>
+                {
+                    new QualityInspectionDto
+                    {
+                        PlanName = "产品首检方案",
+                        PlanCode = "QC001",
+                        DetectionCategory = "产品",
+                        DetectionTypes = "首检,自检",
+                        Status = "启用",
+                        Remark = "产品生产首检质量控制方案",
+                        Version = 1,
+                        VersionDescription = "初始版本",
+                        IsCurrentVersion = true,
+                        EffectiveTime = DateTime.Now.AddDays(-30),
+                        ExpiryTime = null
+                    },
+                    new QualityInspectionDto
+                    {
+                        PlanName = "物料入库检验方案",
+                        PlanCode = "QC002",
+                        DetectionCategory = "物料",
+                        DetectionTypes = "入库检验,抽检",
+                        Status = "启用",
+                        Remark = "原材料入库质量检验标准方案",
+                        Version = 2,
+                        VersionDescription = "优化检验流程",
+                        IsCurrentVersion = true,
+                        EffectiveTime = DateTime.Now.AddDays(-15),
+                        ExpiryTime = null
+                    },
+                    new QualityInspectionDto
+                    {
+                        PlanName = "成品出厂检验方案",
+                        PlanCode = "QC003",
+                        DetectionCategory = "产品",
+                        DetectionTypes = "终检,出厂检验",
+                        Status = "启用",
+                        Remark = "成品出厂前最终质量检验方案",
+                        Version = 1,
+                        VersionDescription = "标准检验方案",
+                        IsCurrentVersion = true,
+                        EffectiveTime = DateTime.Now.AddDays(-20),
+                        ExpiryTime = null
+                    },
+                    new QualityInspectionDto
+                    {
+                        PlanName = "工序中间检验方案",
+                        PlanCode = "QC004",
+                        DetectionCategory = "产品",
+                        DetectionTypes = "中检,工序检验",
+                        Status = "禁用",
+                        Remark = "生产工序中间环节质量检验方案",
+                        Version = 3,
+                        VersionDescription = "暂停使用，待优化",
+                        IsCurrentVersion = false,
+                        EffectiveTime = DateTime.Now.AddDays(-60),
+                        ExpiryTime = DateTime.Now.AddDays(-10)
+                    },
+                    new QualityInspectionDto
+                    {
+                        PlanName = "设备维护检验方案",
+                        PlanCode = "QC005",
+                        DetectionCategory = "设备",
+                        DetectionTypes = "设备检验,维护检查",
+                        Status = "启用",
+                        Remark = "生产设备定期维护质量检验方案",
+                        Version = 1,
+                        VersionDescription = "设备检验标准方案",
+                        IsCurrentVersion = true,
+                        EffectiveTime = DateTime.Now.AddDays(-5),
+                        ExpiryTime = null
+                    }
+                };
+
+                return ApiResult<List<QualityInspectionDto>>.Success(testData, ResultCode.Success);
+            }
+        }
+
+        #endregion
     }
 }

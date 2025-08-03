@@ -209,5 +209,23 @@ namespace SqlsugarService.API.Controllers.LMZWorkScheduleController
                     $"服务器异常: {ex.Message}", ResultCode.Error);
             }
         }
+
+        /// <summary>
+        /// 获取质检方案列表
+        /// </summary>
+        /// <returns>质检方案列表</returns>
+        [HttpGet("quality-inspection-plans")]
+        public async Task<ApiResult<List<QualityInspectionDto>>> LMZGetQualityInspectionPlans()
+        {
+            try
+            {
+                return await _lmzWorkScheduleService.LMZGetQualityInspectionPlansAsync();
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<List<QualityInspectionDto>>.Fail(
+                    $"服务器异常: {ex.Message}", ResultCode.Error);
+            }
+        }
     }
 }

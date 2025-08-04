@@ -285,7 +285,7 @@ namespace SqlsugarService.Application.Service.Plan
                     InspectionCode = inspectionCode,
                     InspectionName = workReportDto.InspectionName,
                     InspectionType = workReportDto.InspectionType,
-                    Status = "未质检", // 默认状态
+                    Status = "待检验", // 默认状态
                     ProductId = workReportDto.ProductId ?? Guid.Empty,
                     ProcessStepId = workReportDto.ProcessStepId ?? workOrderTask.ProcessStepId ?? Guid.Empty,
                     StationId = workReportDto.StationId ?? Guid.Empty,
@@ -323,7 +323,7 @@ namespace SqlsugarService.Application.Service.Plan
                 if (workOrderTask.ActualQuantity >= workOrderTask.PlanQuantity)
                 {
                     workOrderTask.ActualEndTime = workReportDto.ReportTime;
-                    workOrderTask.Status = "已完成";
+                    workOrderTask.Status = "已报工";
 
                     // 计算实际用时
                     if (workOrderTask.ActualStartTime.HasValue)

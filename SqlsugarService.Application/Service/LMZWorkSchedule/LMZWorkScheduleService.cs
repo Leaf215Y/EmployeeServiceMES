@@ -56,12 +56,12 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                         "每页大小必须在1-1000之间", ResultCode.ValidationError);
                 }
 
-                // 构建查询 - 关联工单任务表和质检表
                 var query = _dbContext.Db.Queryable<WorkOrderTaskEntity>()
-                    .LeftJoin<ProductionOrder>((wot, po) => wot.ProductionOrderId == po.Id)
-                    .LeftJoin<WorkReportInspectionEntity>((wot, po, wri) => wot.ProcessStepId == wri.ProcessStepId)
-                    .LeftJoin<Users>((wot, po, wri, u) => wri.InspectorId == u.Id)
-                    .Distinct();
+       .LeftJoin<ProductionOrder>((wot, po) => wot.Id == Guid.Empty)
+       .LeftJoin<WorkReportInspectionEntity>((wot, po, wri) => wot.ProcessStepId == wri.ProcessStepId)
+       .LeftJoin<Users>((wot, po, wri, u) => wri.InspectorId == u.Id)
+       .Where((wot, po, wri, u) => wot.Status == "已报工")
+       .Distinct();
 
                 // 添加过滤条件
                 if (!string.IsNullOrWhiteSpace(queryDto.OrderName))
@@ -304,8 +304,7 @@ namespace SqlsugarService.Application.Service.LMZWorkSchedule
                     .LeftJoin<WorkReportInspectionEntity>((wot, po, wri) => wot.ProcessStepId == wri.ProcessStepId)
                     .LeftJoin<Users>((wot, po, wri, u) => wri.InspectorId == u.Id)
                     .LeftJoin<QualityInspectionPlanWorkReportEntity>((wot, po, wri, u, qipwre) => wri.Id == qipwre.WorkReportInspectionId)
-                    .Where((wot, po, wri, u, qipwre) => wri.Status == "已质检")
-                    .Distinct(); // 只显示已质检状态
+                    .Where((wot, po, wri, u, qipwre) => wri.Status == "已质检"); // 只显示已质检状态
 
                 // 添加过滤条件
                 if (!string.IsNullOrWhiteSpace(queryDto.OrderName))

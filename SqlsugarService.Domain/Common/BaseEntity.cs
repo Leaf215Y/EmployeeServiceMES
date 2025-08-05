@@ -1,3 +1,5 @@
+using SqlSugar;
+
 namespace SqlsugarService.Domain.Common;
 
 /// <summary>
@@ -19,31 +21,38 @@ public abstract class BaseEntity
     /// <summary>
     /// 最后更新时间
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
     /// <summary>
     /// 创建者ID
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public string? CreatedBy { get; set; }
 
     /// <summary>
     /// 最后更新者ID
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public string? UpdatedBy { get; set; }
 
     /// <summary>
     /// 是否已删除（软删除标记）
     /// </summary>
+    /// <remarks>默认为false</remarks>
+    [SqlSugar.SugarColumn(DefaultValue = "false")]
     public bool IsDeleted { get; set; } = false;
 
     /// <summary>
     /// 删除时间
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public DateTime? DeletedAt { get; set; }=null;
 
     /// <summary>
     /// 删除者ID
     /// </summary>
+    [SqlSugar.SugarColumn(IsNullable = true)]
     public string? DeletedBy { get; set; } = string.Empty;
 
     /// <summary>

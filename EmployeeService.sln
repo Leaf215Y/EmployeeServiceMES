@@ -23,6 +23,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SqlsugarService.Domain", "S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SqlsugarService.Infrastructure", "SqlsugarService.Infrastructure\SqlsugarService.Infrastructure.csproj", "{6A5B0327-DA96-4653-B26A-00B051A12A43}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "McpService", "McpService", "{1D7C6A6A-DD99-40C4-8B02-7A9E7E555CF7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "McpApi", "McpApi\McpApi.csproj", "{CE749F57-F959-4F68-A752-B55F8F9BFB8A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -129,6 +133,18 @@ Global
 		{6A5B0327-DA96-4653-B26A-00B051A12A43}.Release|x64.Build.0 = Release|Any CPU
 		{6A5B0327-DA96-4653-B26A-00B051A12A43}.Release|x86.ActiveCfg = Release|Any CPU
 		{6A5B0327-DA96-4653-B26A-00B051A12A43}.Release|x86.Build.0 = Release|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Debug|x64.Build.0 = Debug|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Debug|x86.Build.0 = Debug|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Release|x64.ActiveCfg = Release|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Release|x64.Build.0 = Release|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Release|x86.ActiveCfg = Release|Any CPU
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -142,6 +158,7 @@ Global
 		{D7A178F1-7423-47B6-95E4-B1FA1E31D2FC} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{50B8C2CD-1D1B-4F93-AA84-32E7D5AD4D11} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{6A5B0327-DA96-4653-B26A-00B051A12A43} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{CE749F57-F959-4F68-A752-B55F8F9BFB8A} = {1D7C6A6A-DD99-40C4-8B02-7A9E7E555CF7}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A3262C9F-819B-44A7-8242-65C842E49DE5}

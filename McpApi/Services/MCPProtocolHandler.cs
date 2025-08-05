@@ -72,7 +72,7 @@ namespace McpApi.Services
         /// <summary>
         /// 处理初始化请求
         /// </summary>
-        private async Task<JsonRpcResponse> HandleInitializeAsync(JsonRpcRequest request)
+        private Task<JsonRpcResponse> HandleInitializeAsync(JsonRpcRequest request)
         {
             try
             {
@@ -81,7 +81,7 @@ namespace McpApi.Services
 
                 if (initRequest == null)
                 {
-                    return CreateErrorResponseObject(request.Id, -32602, "Invalid params");
+                    return Task.FromResult(CreateErrorResponseObject(request.Id, -32602, "Invalid params"));
                 }
 
                 _clientInfo = initRequest.ClientInfo;
@@ -105,16 +105,16 @@ namespace McpApi.Services
                     }
                 };
 
-                return new JsonRpcResponse
+                return Task.FromResult(new JsonRpcResponse
                 {
                     Id = request.Id,
                     Result = response
-                };
+                });
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "处理初始化请求失败");
-                return CreateErrorResponseObject(request.Id, -32603, "Initialize failed");
+                return Task.FromResult(CreateErrorResponseObject(request.Id, -32603, "Initialize failed"));
             }
         }
 

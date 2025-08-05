@@ -23,18 +23,17 @@ namespace McpApi.Services
             using var scope = _serviceProvider.CreateScope();
             var toolRegistry = scope.ServiceProvider.GetRequiredService<IToolRegistry>();
             var mesToolService = scope.ServiceProvider.GetRequiredService<MESToolService>();
+            var weatherService = scope.ServiceProvider.GetRequiredService<WeatherService>();
+            var weatherAnalysisService = scope.ServiceProvider.GetRequiredService<WeatherImpactAnalysisService>();
 
-            // 注册生产订单查询工具
+            // 注册MES工具
             await RegisterProductionOrderTool(toolRegistry, mesToolService);
-
-            // 注册物料库存查询工具
             await RegisterInventoryTool(toolRegistry, mesToolService);
-
-            // 注册BOM查询工具
             await RegisterBOMTool(toolRegistry, mesToolService);
-
-            // 注册生产报表工具
             await RegisterReportTool(toolRegistry, mesToolService);
+
+            // 注册天气工具
+            await RegisterWeatherTools(toolRegistry, weatherService, weatherAnalysisService);
 
             _logger.LogInformation("MCP工具初始化完成，共注册 {Count} 个工具", toolRegistry.GetToolCount());
         }
@@ -193,6 +192,136 @@ namespace McpApi.Services
             };
 
             await toolRegistry.RegisterToolAsync(tool, mesToolService.GenerateProductionReportAsync);
+        }
+
+        /// <summary>
+        /// 注册天气相关工具
+        /// </summary>
+        private async Task RegisterWeatherTools(IToolRegistry toolRegistry, WeatherService weatherService, WeatherImpactAnalysisService analysisService)
+        {
+            // 当前天气查询工具
+            var currentWeatherTool = new Tool
+            {
+                Name = "get_current_weather",
+                Description = "获取指定城市的当前天气信息，包括温度、湿度、风速、天气状况等",
+                InputSchema = new ToolInputSchema
+                {
+                    Type = "object",
+                    Properties = new Dictionary<string, PropertySchema>
+                    {
+                        ["city"] = new PropertySchema { Type = "string", Description = "城市名称，默认为北京" },
+                        ["countryCode"] = new PropertySchema { Type = "string", Description = "国家代码，默认为CN" }
+                    },
+                    Required = new List<string>()
+                }
+            };
+            await toolRegistry.RegisterToolAsync(currentWeatherTool, weatherService.GetCurrentWeatherAsync);
+
+            // 天气预报工具
+            var forecastTool = new Tool
+            {
+                Name = "get_weather_forecast",
+                Description = "获取指定城市的天气预报，支持1-5天的预报信息",
+                InputSchema = new ToolInputSchema
+                {
+                    Type = "object",
+                    Properties = new Dictionary<string, PropertySchema>
+                    {
+                        ["city"] = new PropertySchema { Type = "string", Description = "城市名称，默认为北京" },
+                        ["countryCode"] = new PropertySchema { Type = "string", Description = "国家代码，默认为CN" },
+                        ["days"] = new PropertySchema { Type = "string", Description = "预报天数，1-5天，默认为5天" }
+                    },
+                    Required = new List<string>()
+                }
+            };
+            await toolRegistry.RegisterToolAsync(forecastTool, weatherService.GetWeatherForecastAsync);
+
+            // 天气预警检查工具
+            var alertsTool = new Tool
+            {
+                Name = "check_weather_alerts",
+                Description = "检查指定城市的天气预警信息，识别可能影响生产的恶劣天气",
+                InputSchema = new ToolInputSchema
+                {
+                    Type = "object",
+                    Properties = new Dictionary<string, PropertySchema>
+                    {
+                        ["city"] = new PropertySchema { Type = "string", Description = "城市名称，默认为北京" },
+                        ["countryCode"] = new PropertySchema { Type = "string", Description = "国家代码，默认为CN" }
+                    },
+                    Required = new List<string>()
+                }
+            };
+            await toolRegistry.RegisterToolAsync(alertsTool, weatherService.CheckWeatherAlertsAsync);
+
+            // 天气影响分析工具
+            var impactAnalysisTool = new Tool
+            {
+                Name = "analyze_weather_impact",
+                Description = "分析天气对MES系统的影响，提供风险评估和应对建议",
+                InputSchema = new ToolInputSchema
+                {
+                    Type = "object",
+                    Properties = new Dictionary<string, PropertySchema>
+                    {
+                        ["city"] = new PropertySchema { Type = "string", Description = "城市名称，默认为北京" },
+                        ["analysisType"] = new PropertySchema
+                        {
+                            Type = "string",
+                            Description = "分析类型：comprehensive(综合分析)、production(生产影响)、safety(安全影响)",
+                            Enum = new List<string> { "comprehensive", "production", "safety", "equipment", "logistics" }
+                        }
+                    },
+                    Required = new List<string>()
+                }
+            };
+            await toolRegistry.RegisterToolAsync(impactAnalysisTool, analysisService.AnalyzeWeatherImpactAsync);
+
+            // 天气预警报告工具
+            var alertReportTool = new Tool
+            {
+                Name = "generate_weather_alert_report",
+                Description = "生成详细的天气预警报告，包含影响评估和应对措施",
+                InputSchema = new ToolInputSchema
+                {
+                    Type = "object",
+                    Properties = new Dictionary<string, PropertySchema>
+                    {
+                        ["city"] = new PropertySchema { Type = "string", Description = "城市名称，默认为北京" },
+                        ["severity"] = new PropertySchema
+                        {
+                            Type = "string",
+                            Description = "预警严重程度过滤：all(全部)、low(低级)、medium(中级)、high(高级)、critical(严重)",
+                            Enum = new List<string> { "all", "low", "medium", "high", "critical" }
+                        }
+                    },
+                    Required = new List<string>()
+                }
+            };
+            await toolRegistry.RegisterToolAsync(alertReportTool, analysisService.GenerateWeatherAlertReportAsync);
+
+            // 天气适应性建议工具
+            var adaptationAdviceTool = new Tool
+            {
+                Name = "get_weather_adaptation_advice",
+                Description = "根据天气预报提供生产适应性建议和调整方案",
+                InputSchema = new ToolInputSchema
+                {
+                    Type = "object",
+                    Properties = new Dictionary<string, PropertySchema>
+                    {
+                        ["city"] = new PropertySchema { Type = "string", Description = "城市名称，默认为北京" },
+                        ["timeHorizon"] = new PropertySchema
+                        {
+                            Type = "string",
+                            Description = "时间范围：24h(24小时)、48h(48小时)、72h(72小时)、week(一周)",
+                            Enum = new List<string> { "24h", "48h", "72h", "week" }
+                        }
+                    },
+                    Required = new List<string>()
+                }
+            };
+            await toolRegistry.RegisterToolAsync(adaptationAdviceTool, analysisService.GetWeatherAdaptationAdviceAsync);
         }
     }
 }

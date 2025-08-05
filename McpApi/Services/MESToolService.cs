@@ -19,56 +19,72 @@ namespace McpApi.Services
             _configuration = configuration;
 
             // 配置HTTP客户端
-            var baseUrl = _configuration["MESServices:BaseUrl"] ?? "http://localhost:5000";
+            var baseUrl = _configuration["MESServices:BaseUrl"] ?? "http://localhost:5001";
             _httpClient.BaseAddress = new Uri(baseUrl);
             _httpClient.Timeout = TimeSpan.FromSeconds(30);
+
+            // 配置认证头（如果需要）
+            var apiKey = _configuration["MESServices:ApiKey"];
+            if (!string.IsNullOrEmpty(apiKey))
+            {
+                _httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
+            }
         }
 
         /// <summary>
-        /// 查询生产订单 - 从LangChain移植
+        /// 查询生产订单 - 调用SqlsugarService API
         /// </summary>
         public async Task<MESToolResult> QueryProductionOrdersAsync(Dictionary<string, object> parameters)
         {
             try
             {
-                await Task.CompletedTask; // 保持异步方法签名
                 _logger.LogInformation("开始查询生产订单");
 
-                // 解析参数
-                var orderId = parameters.GetValueOrDefault("orderId")?.ToString();
-                var status = parameters.GetValueOrDefault("status")?.ToString();
-                var pageSize = int.Parse(parameters.GetValueOrDefault("pageSize")?.ToString() ?? "10");
-                var pageIndex = int.Parse(parameters.GetValueOrDefault("pageIndex")?.ToString() ?? "1");
-
-                // 构建查询参数
-                var queryParams = new List<string>();
-                if (!string.IsNullOrEmpty(orderId))
-                    queryParams.Add($"orderId={Uri.EscapeDataString(orderId)}");
-                if (!string.IsNullOrEmpty(status))
-                    queryParams.Add($"status={Uri.EscapeDataString(status)}");
-                queryParams.Add($"pageSize={pageSize}");
-                queryParams.Add($"pageIndex={pageIndex}");
-
-                var queryString = string.Join("&", queryParams);
-                var requestUrl = $"/api/production-orders?{queryString}";
-
-                // 模拟数据（实际应该调用真实的MES API）
-                var mockData = GenerateMockProductionOrders(orderId, status, pageSize);
-
-                _logger.LogInformation("生产订单查询完成，返回 {Count} 条记录", mockData.Count);
-
-                return new MESToolResult
+                // 构建MES工具执行请求
+                var toolRequest = new
                 {
-                    Success = true,
-                    Message = "查询成功",
-                    Data = new
-                    {
-                        orders = mockData,
-                        total = mockData.Count,
-                        pageIndex = pageIndex,
-                        pageSize = pageSize
-                    }
+                    ToolName = "query_production_orders",
+                    Parameters = parameters,
+                    UserId = "mcp_user",
+                    RequestId = Guid.NewGuid().ToString()
                 };
+
+                var requestJson = JsonSerializer.Serialize(toolRequest);
+                var content = new StringContent(requestJson, System.Text.Encoding.UTF8, "application/json");
+
+                // 调用SqlsugarService的MES工具执行API
+                var response = await _httpClient.PostAsync("/api/MESAssistant/execute-tool", content);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    var responseJson = await response.Content.ReadAsStringAsync();
+                    var apiResult = JsonSerializer.Deserialize<JsonElement>(responseJson);
+
+                    _logger.LogInformation("成功调用SqlsugarService获取生产订单数据");
+
+                    return new MESToolResult
+                    {
+                        Success = true,
+                        Message = "查询生产订单成功",
+                        Data = apiResult.GetProperty("result")
+                    };
+                }
+                else
+                {
+                    _logger.LogWarning("SqlsugarService API调用失败，状态码: {StatusCode}，使用模拟数据", response.StatusCode);
+                    var fallbackData = GenerateMockProductionOrders(
+                        parameters.GetValueOrDefault("orderId")?.ToString(),
+                        parameters.GetValueOrDefault("status")?.ToString(),
+                        int.Parse(parameters.GetValueOrDefault("pageSize")?.ToString() ?? "10")
+                    );
+
+                    return new MESToolResult
+                    {
+                        Success = true,
+                        Message = "查询生产订单成功（备用数据）",
+                        Data = new { orders = fallbackData, total = fallbackData.Count }
+                    };
+                }
             }
             catch (Exception ex)
             {
@@ -83,35 +99,59 @@ namespace McpApi.Services
         }
 
         /// <summary>
-        /// 查询物料库存 - 从LangChain移植
+        /// 查询物料库存 - 调用SqlsugarService API
         /// </summary>
         public async Task<MESToolResult> QueryMaterialInventoryAsync(Dictionary<string, object> parameters)
         {
             try
             {
-                await Task.CompletedTask; // 保持异步方法签名
                 _logger.LogInformation("开始查询物料库存");
 
-                var materialCode = parameters.GetValueOrDefault("materialCode")?.ToString();
-                var materialName = parameters.GetValueOrDefault("materialName")?.ToString();
-                var warehouseCode = parameters.GetValueOrDefault("warehouseCode")?.ToString();
-
-                // 模拟数据
-                var mockData = GenerateMockInventory(materialCode, materialName, warehouseCode);
-
-                _logger.LogInformation("物料库存查询完成，返回 {Count} 条记录", mockData.Count);
-
-                return new MESToolResult
+                // 构建MES工具执行请求
+                var toolRequest = new
                 {
-                    Success = true,
-                    Message = "查询成功",
-                    Data = new
-                    {
-                        inventory = mockData,
-                        total = mockData.Count,
-                        queryTime = DateTime.UtcNow
-                    }
+                    ToolName = "query_material_inventory",
+                    Parameters = parameters,
+                    UserId = "mcp_user",
+                    RequestId = Guid.NewGuid().ToString()
                 };
+
+                var requestJson = JsonSerializer.Serialize(toolRequest);
+                var content = new StringContent(requestJson, System.Text.Encoding.UTF8, "application/json");
+
+                // 调用SqlsugarService的MES工具执行API
+                var response = await _httpClient.PostAsync("/api/MESAssistant/execute-tool", content);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    var responseJson = await response.Content.ReadAsStringAsync();
+                    var apiResult = JsonSerializer.Deserialize<JsonElement>(responseJson);
+
+                    _logger.LogInformation("成功调用SqlsugarService获取物料库存数据");
+
+                    return new MESToolResult
+                    {
+                        Success = true,
+                        Message = "查询物料库存成功",
+                        Data = apiResult.GetProperty("result")
+                    };
+                }
+                else
+                {
+                    _logger.LogWarning("SqlsugarService API调用失败，状态码: {StatusCode}，使用模拟数据", response.StatusCode);
+                    var fallbackData = GenerateMockInventory(
+                        parameters.GetValueOrDefault("materialCode")?.ToString(),
+                        parameters.GetValueOrDefault("materialName")?.ToString(),
+                        parameters.GetValueOrDefault("warehouseCode")?.ToString()
+                    );
+
+                    return new MESToolResult
+                    {
+                        Success = true,
+                        Message = "查询物料库存成功（备用数据）",
+                        Data = new { inventory = fallbackData, total = fallbackData.Count }
+                    };
+                }
             }
             catch (Exception ex)
             {
@@ -159,6 +199,9 @@ namespace McpApi.Services
                 };
             }
         }
+
+
+
 
         /// <summary>
         /// 生成生产报表 - 从LangChain移植

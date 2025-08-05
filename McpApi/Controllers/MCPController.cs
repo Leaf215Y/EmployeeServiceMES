@@ -4,7 +4,7 @@ using McpApi.Services;
 namespace McpApi.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/mcp")]
     public class MCPController : ControllerBase
     {
         private readonly MCPProtocolHandler _protocolHandler;

@@ -24,7 +24,10 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddScoped<MCPProtocolHandler>();
 builder.Services.AddSingleton<IToolRegistry, ToolRegistry>();
 builder.Services.AddScoped<MESToolService>();
+builder.Services.AddScoped<WeatherService>();
+builder.Services.AddScoped<WeatherImpactAnalysisService>();
 builder.Services.AddHttpClient<MESToolService>();
+builder.Services.AddHttpClient<WeatherService>();
 
 // 注册工具初始化服务
 builder.Services.AddHostedService<ToolInitializationService>();

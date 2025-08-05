@@ -1,40 +1,52 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SqlSugar;
+using SqlsugarService.Application.IService;
 using SqlsugarService.Application.Service;
+using SqlsugarService.Application.Until;
 using SqlsugarService.Domain;
 
 namespace SqlsugarService.API.Controllers
 {
-    [Route("api/[controller]")]
+    /// <summary>
+    /// 用户管理
+    /// </summary>
+    [Route("api/[controller]/[action]")]
     [ApiController]
     public class UserController : ControllerBase
     {
-        private readonly UserService _userService;
+        private readonly IUserService _userService;
 
-        public UserController(UserService userService)
+        public UserController(IUserService userService)
         {
             _userService = userService;
         }
-
+        /// <summary>
+        /// 获取所有用户
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
-        public IActionResult Get()
+        public async Task<ApiResult<List<Users>>> GetUsers()
         {
-            var users = _userService.GetUsers();
-            return Ok(users);
+            return await _userService.GetUsers();
         }
-
-        [HttpPost]
-        public IActionResult Add([FromBody] Users user)
+        /// <summary>
+        /// 分页获取用户
+        /// </summary>
+        [HttpGet]
+        public async Task<ApiResult<PageResult<List<Users>>>> GetUserspage([FromQuery]Seach? seach)
         {
-            if (user == null)
-                return BadRequest("用户数据不能为空");
-
-            var success = _userService.AddUser(user);
-            if (success)
-                return Ok(new { message = "添加成功" });
-            else
-                return Conflict(new { message = "用户名或邮箱已存在" });
+            return await _userService.GetUserspage(seach);
+        }
+        /// <summary>
+        /// 添加用户
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public async Task<ApiResult> AddUser([FromBody] Users user)
+        {
+            return await _userService.AddUser(user);
         }
     }
 }

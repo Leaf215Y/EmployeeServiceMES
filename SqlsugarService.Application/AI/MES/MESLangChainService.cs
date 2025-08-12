@@ -34,7 +34,7 @@ namespace SqlsugarService.Application.AI.MES
         private readonly ILogger<MESLangChainService> _logger;
         private readonly IMESToolService _mesToolService;
         private readonly Kernel _kernel;
-        private readonly IChatCompletionService _chatCompletionService;
+        private readonly IChatCompletionService? _chatCompletionService;
         private readonly Dictionary<string, ChatHistory> _chatHistories = new();
 
         public MESLangChainService(
@@ -49,25 +49,42 @@ namespace SqlsugarService.Application.AI.MES
             // 初始化Semantic Kernel
             var builder = Kernel.CreateBuilder();
 
-            // 配置AI服务
-            var apiKey = _configuration["LangChain:ApiKey"] ?? throw new InvalidOperationException("LangChain:ApiKey 配置缺失");
+            // 配置AI服务（可选）
+            var apiKey = _configuration["LangChain:ApiKey"]; // 允许为空
             var endpoint = _configuration["LangChain:Endpoint"];
+            var modelName = _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo";
 
-            if (!string.IsNullOrEmpty(endpoint) && endpoint.Contains("azure"))
+            try
             {
-                var deploymentName = _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo";
-                builder.AddAzureOpenAIChatCompletion(deploymentName, endpoint, apiKey);
+                if (!string.IsNullOrWhiteSpace(apiKey))
+                {
+                    if (!string.IsNullOrEmpty(endpoint) && endpoint.Contains("azure"))
+                    {
+                        builder.AddAzureOpenAIChatCompletion(modelName, endpoint, apiKey);
+                    }
+                    else
+                    {
+                        builder.AddOpenAIChatCompletion(modelName, apiKey);
+                    }
+                    _kernel = builder.Build();
+                    _chatCompletionService = _kernel.GetRequiredService<IChatCompletionService>();
+                    _logger.LogInformation("MESLangChainService: 已启用SK聊天服务");
+                }
+                else
+                {
+                    _kernel = builder.Build();
+                    _chatCompletionService = null;
+                    _logger.LogWarning("MESLangChainService: 未配置 LangChain:ApiKey，跳过SK聊天服务，仅使用规则分析与工具调用");
+                }
             }
-            else
+            catch (Exception ex)
             {
-                builder.AddOpenAIChatCompletion(_configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo", apiKey);
+                _kernel = builder.Build();
+                _chatCompletionService = null;
+                _logger.LogError(ex, "MESLangChainService: 初始化SK失败，将仅使用规则分析与工具调用");
             }
-
             // 暂时不注册插件，使用简化版本
             // builder.Plugins.AddFromObject(new MESToolPlugin(_mesToolService, _logger));
-
-            _kernel = builder.Build();
-            _chatCompletionService = _kernel.GetRequiredService<IChatCompletionService>();
         }
 
         /// <summary>
@@ -88,30 +105,37 @@ namespace SqlsugarService.Application.AI.MES
                 // 添加用户消息
                 chatHistory.AddUserMessage(message);
 
-                // 创建执行设置
-                var executionSettings = new OpenAIPromptExecutionSettings
+                string? lmOutput = null;
+                if (_chatCompletionService != null)
                 {
-                    Temperature = float.Parse(_configuration["LangChain:Temperature"] ?? "0.7"),
-                    ModelId = _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo"
-                };
-
-                // 发送消息并获取回复
-                var result = await _chatCompletionService.GetChatMessageContentAsync(chatHistory, executionSettings);
-
-                // 保存AI回复到聊天历史
-                chatHistory.AddAssistantMessage(result.Content ?? string.Empty);
+                    // 创建执行设置
+                    var executionSettings = new OpenAIPromptExecutionSettings
+                    {
+                        Temperature = float.Parse(_configuration["LangChain:Temperature"] ?? "0.7"),
+                        ModelId = _configuration["LangChain:ModelName"] ?? "gpt-3.5-turbo"
+                    };
+                    // 发送消息并获取回复
+                    var result = await _chatCompletionService.GetChatMessageContentAsync(chatHistory, executionSettings);
+                    lmOutput = result.Content;
+                    // 保存AI回复到聊天历史
+                    chatHistory.AddAssistantMessage(lmOutput ?? string.Empty);
+                }
 
                 _logger.LogInformation("MES对话处理完成，用户: {UserId}", userId);
 
                 // 检查是否需要工具调用
                 var needsToolCall = await AnalyzeMessageForToolCall(message);
-                var finalMessage = result.Content ?? "抱歉，我无法处理您的请求。";
+                var finalMessage = lmOutput ?? "";
 
                 // 如果需要工具调用，执行相应的工具
                 if (needsToolCall.NeedsCall)
                 {
                     var toolResult = await ExecuteToolAsync(needsToolCall.ToolName, needsToolCall.Parameters);
                     finalMessage = FormatToolResponse(toolResult, message);
+                }
+                else if (string.IsNullOrWhiteSpace(finalMessage))
+                {
+                    finalMessage = "我可以帮你查询生产订单、物料库存、销售订单、BOM 和生成生产报表。请用自然语言描述你的需求，例如：查询本周生产订单、查询物料A001库存。";
                 }
 
                 return new MESChatResult
@@ -161,10 +185,26 @@ namespace SqlsugarService.Application.AI.MES
         {
             var lowerMessage = message.ToLower();
 
-            // 简单的关键词匹配
-            if (lowerMessage.Contains("查询") || lowerMessage.Contains("搜索") || lowerMessage.Contains("获取"))
+            // 同义词集合（可继续扩展）
+            var queryVerbs = new[] { "查询", "搜索", "获取", "查看", "检索", "查找" };
+            var productionSynonyms = new[] { "生产", "工单", "生产单", "生产计划" };
+            var salesOrderSynonyms = new[] { "销售订单", "销售", "销售单" };
+            var bomSynonyms = new[] { "bom", "物料清单" };
+
+            // 库存/物流相关同义词
+            var inventorySynonyms = new[]
             {
-                if (lowerMessage.Contains("订单") && lowerMessage.Contains("生产"))
+                "库存", "库存量", "库存信息", "在库", "存量", "余量", "剩余", "在途",
+                "wms", "warehouse", "仓库", "库位", "物流" // 物流常与余量/库存搭配
+            };
+
+            bool ContainsAny(string text, IEnumerable<string> keywords)
+                => keywords.Any(k => text.Contains(k, StringComparison.OrdinalIgnoreCase));
+
+            // 简单的关键词匹配（含扩展动词）
+            if (ContainsAny(lowerMessage, queryVerbs))
+            {
+                if (lowerMessage.Contains("订单") && ContainsAny(lowerMessage, productionSynonyms))
                 {
                     return new ToolCallAnalysis
                     {
@@ -173,7 +213,14 @@ namespace SqlsugarService.Application.AI.MES
                         Parameters = ExtractOrderParameters(message)
                     };
                 }
-                else if (lowerMessage.Contains("库存") || lowerMessage.Contains("物料"))
+                else if (
+                    // 直接命中库存相关词
+                    ContainsAny(lowerMessage, inventorySynonyms)
+                    // 或者出现“物流”且伴随“余量/剩余/库存”等词
+                    || (lowerMessage.Contains("物流") && (lowerMessage.Contains("余量") || lowerMessage.Contains("剩余") || lowerMessage.Contains("库存")))
+                    // 或者出现“物料”但未出现明显生产/销售上下文
+                    || (lowerMessage.Contains("物料") && !lowerMessage.Contains("销售") && !lowerMessage.Contains("订单"))
+                )
                 {
                     return new ToolCallAnalysis
                     {
@@ -182,7 +229,7 @@ namespace SqlsugarService.Application.AI.MES
                         Parameters = ExtractMaterialParameters(message)
                     };
                 }
-                else if (lowerMessage.Contains("销售") && lowerMessage.Contains("订单"))
+                else if (ContainsAny(lowerMessage, salesOrderSynonyms))
                 {
                     return new ToolCallAnalysis
                     {
@@ -191,7 +238,7 @@ namespace SqlsugarService.Application.AI.MES
                         Parameters = ExtractSalesParameters(message)
                     };
                 }
-                else if (lowerMessage.Contains("bom") || lowerMessage.Contains("物料清单"))
+                else if (ContainsAny(lowerMessage, bomSynonyms))
                 {
                     return new ToolCallAnalysis
                     {

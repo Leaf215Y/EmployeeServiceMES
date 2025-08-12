@@ -61,10 +61,19 @@ builder.Services.AddHttpClient("KouZiAI", (serviceProvider, client) =>
 
     client.BaseAddress = new Uri(apiBaseUrl);
 
-    // 如果配置了API Token，则添加认证头
-    if (!string.IsNullOrEmpty(apiToken) && apiToken != "YOUR_API_TOKEN_HERE")
+    // 如果配置了API Token，则添加认证头（兼容已包含 Bearer 前缀的写法）
+    client.DefaultRequestHeaders.Remove("Authorization");
+    if (!string.IsNullOrEmpty(apiToken))
     {
-        client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiToken}");
+        var tokenTrimmed = apiToken.Trim();
+        if (tokenTrimmed.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+        {
+            client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", tokenTrimmed);
+        }
+        else
+        {
+            client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", $"Bearer {tokenTrimmed}");
+        }
     }
     else
     {
@@ -76,8 +85,10 @@ builder.Services.AddHttpClient("KouZiAI", (serviceProvider, client) =>
     client.Timeout = TimeSpan.FromMinutes(timeoutMinutes);
 
     // 设置其他默认头部
-    client.DefaultRequestHeaders.Add("User-Agent", "SqlsugarService/1.0");
-    client.DefaultRequestHeaders.Add("Accept", "application/json");
+    client.DefaultRequestHeaders.Remove("User-Agent");
+    client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "SqlsugarService/1.0");
+    client.DefaultRequestHeaders.Remove("Accept");
+    client.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "application/json");
 });
 
 // 注意：不再需要为 Semantic Kernel 配置 HttpClient，它有自己的 HTTP 处理机制

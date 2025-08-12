@@ -83,7 +83,7 @@ namespace SqlsugarService.Domain.Materials
         public int? StockUpperLimit { get; set; }
 
         /// <summary>
-        /// 库存下线
+        /// 当前库存量
         /// </summary>
         public int? StockLowerLimit { get; set; }
 

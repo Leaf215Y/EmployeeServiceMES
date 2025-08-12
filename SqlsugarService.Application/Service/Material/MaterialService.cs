@@ -439,6 +439,56 @@ namespace SqlsugarService.Application.Service.Material
             }
         }
 
+        /// <summary>
+        /// 获取物料库存简表（包含剩余库存）
+        /// </summary>
+        public async Task<ApiResult<PageResult<List<MaterialInventoryDto>>>> GetMaterialInventoryListAsync(string? materialName = null, string? materialCode = null)
+        {
+            try
+            {
+                var query = _dbContext.Db.Queryable<MaterialEntity>();
+
+                if (!string.IsNullOrEmpty(materialName))
+                    query = query.Where(m => m.MaterialName.Contains(materialName));
+                if (!string.IsNullOrEmpty(materialCode))
+                    query = query.Where(m => m.MaterialNumber.Contains(materialCode));
+
+                var totalCount = await query.CountAsync();
+
+                var data = await query
+                    .LeftJoin<MaterialCategory>((m, c) => m.MaterialCategoryId == c.Id)
+                    .Select((m, c) => new MaterialInventoryDto
+                    {
+                        Id = m.Id,
+                        MaterialNumber = m.MaterialNumber!,
+                        MaterialName = m.MaterialName!,
+                        SpecificationModel = m.SpecificationModel,
+                        Unit = m.Unit,
+                        CurrentStock = m.StockLowerLimit, // 你的表字段注释为“当前库存量”
+                        MaterialCategoryName = c.Name,
+                        Status = m.Status
+                    })
+                    .OrderBy(m => m.MaterialNumber)
+                    .Take(100)
+                    .ToListAsync();
+
+                var pageResult = new PageResult<List<MaterialInventoryDto>>
+                {
+                    Data = data,
+                    TotalCount = totalCount,
+                    TotalPage = (int)Math.Ceiling(totalCount * 1.0 / 100)
+                };
+
+                return ApiResult<PageResult<List<MaterialInventoryDto>>>.Success(pageResult, ResultCode.Success);
+            }
+            catch (Exception ex)
+            {
+                return ApiResult<PageResult<List<MaterialInventoryDto>>>.Fail(
+                    $"获取物料库存失败: {ex.Message}",
+                    ResultCode.Error);
+            }
+        }
+
         #endregion
     }
 }

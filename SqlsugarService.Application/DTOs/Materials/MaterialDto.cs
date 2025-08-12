@@ -237,4 +237,22 @@ namespace SqlsugarService.Application.DTOs.Materials
         /// </summary>
         public string? Status { get; set; }
     }
+
+    /// <summary>
+    /// 物料库存简表 DTO
+    /// </summary>
+    public class MaterialInventoryDto
+    {
+        public Guid Id { get; set; }
+        public string MaterialNumber { get; set; } = string.Empty;
+        public string MaterialName { get; set; } = string.Empty;
+        public string? SpecificationModel { get; set; }
+        public string? Unit { get; set; }
+        /// <summary>
+        /// 剩余库存（当前库存量）
+        /// </summary>
+        public int? CurrentStock { get; set; }
+        public string? MaterialCategoryName { get; set; }
+        public string? Status { get; set; }
+    }
 } 

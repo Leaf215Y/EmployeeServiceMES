@@ -178,10 +178,10 @@ namespace SqlsugarService.API.Controllers
         /// <response code="400">请求参数无效</response>
         /// <response code="500">服务器内部错误</response>
         [HttpPost("chat-stream")]
-        [ProducesResponseType(typeof(List<KouZiAIStreamResponseDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(KouZiAIResponseDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<ActionResult<List<KouZiAIStreamResponseDto>>> ChatStreamAsync([FromBody] MESAssistantRequestDto request)
+        public async Task<ActionResult<KouZiAIResponseDto>> ChatStreamAsync([FromBody] MESAssistantRequestDto request)
         {
             try
             {
@@ -192,6 +192,218 @@ namespace SqlsugarService.API.Controllers
 
                 _logger.LogInformation($"收到MES助手流式对话请求，用户ID: {request.UserId}");
 
+                // 1) 先做一次轻量的工具触发判断，如果命中则直接查询数据库并返回合并内容
+                var lower = (request.Message ?? string.Empty).ToLower();
+                bool ContainsAny(string text, IEnumerable<string> keywords) => keywords.Any(k => text.Contains(k, StringComparison.OrdinalIgnoreCase));
+                var queryVerbs = new[] { "查询", "搜索", "获取", "查看", "检索", "查找" };
+                var inventorySynonyms = new[] { "库存", "库存量", "库存信息", "在库", "存量", "余量", "剩余", "在途", "wms", "warehouse", "仓库", "库位", "物流", "物料" };
+                var productionSynonyms = new[] { "生产", "工单", "生产单", "生产计划" };
+                var salesOrderSynonyms = new[] { "销售订单", "销售", "销售单" };
+                var bomSynonyms = new[] { "bom", "物料清单" };
+
+                async Task<object> ExecuteToolByHeuristicAsync()
+                {
+                    if (ContainsAny(lower, queryVerbs))
+                    {
+                        if (lower.Contains("订单") && ContainsAny(lower, productionSynonyms))
+                        {
+                            var r = await _mesToolService.QueryProductionOrdersAsync(new Dictionary<string, object>());
+                            return new { matched = true, tool = "production", result = r };
+                        }
+                        if (ContainsAny(lower, inventorySynonyms) || (lower.Contains("物流") && (lower.Contains("余量") || lower.Contains("剩余") || lower.Contains("库存"))))
+                        {
+                            // 提取物料编码/名称
+                            var text = request.Message ?? string.Empty;
+                            string? code = null;
+                            string? name = null;
+
+                            try
+                            {
+                                // 编码关键词后跟随的编码
+                                var codeKeywords = new[] { "物料编码", "物料编号", "编码", "编号", "料号" };
+                                foreach (var kw in codeKeywords)
+                                {
+                                    var idx = text.IndexOf(kw, StringComparison.OrdinalIgnoreCase);
+                                    if (idx >= 0)
+                                    {
+                                        var slice = text.Substring(idx + kw.Length);
+                                        var m = System.Text.RegularExpressions.Regex.Match(slice, "[A-Za-z0-9_-]{3,}");
+                                        if (m.Success)
+                                        {
+                                            code = m.Value;
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                // 引号中的名称（支持中文引号与英文引号）
+                                if (name == null)
+                                {
+                                    var m2 = System.Text.RegularExpressions.Regex.Match(text, "[\"“]([^\"”]{1,30})[\"”]");
+                                    if (m2.Success && m2.Groups.Count > 1)
+                                    {
+                                        name = m2.Groups[1].Value.Trim();
+                                    }
+                                }
+
+                                // 物料+名称+库存 的自然语义提取：取“物料”和“库”之间的片段
+                                if (name == null && text.Contains("物料") && (text.Contains("库存") || text.Contains("余量")))
+                                {
+                                    var start = text.IndexOf("物料", StringComparison.OrdinalIgnoreCase) + 2;
+                                    var end = text.IndexOf("库", StringComparison.OrdinalIgnoreCase);
+                                    if (start >= 2 && end > start)
+                                    {
+                                        var frag = text.Substring(start, end - start).Trim();
+                                        if (!string.IsNullOrWhiteSpace(frag) && frag.Length <= 30)
+                                        {
+                                            name = frag;
+                                        }
+                                    }
+                                }
+
+                                // 兼容“查询高强度合金钢库存”这样不含“物料/引号”的表达
+                                if (name == null)
+                                {
+                                    var stockIdx = text.IndexOf("库存", StringComparison.OrdinalIgnoreCase);
+                                    if (stockIdx < 0)
+                                        stockIdx = text.IndexOf("余量", StringComparison.OrdinalIgnoreCase);
+                                    if (stockIdx > 0)
+                                    {
+                                        var left = text.Substring(0, stockIdx);
+                                        // 取尾部片段并清洗常见功能词
+                                        var tail = left.Length > 20 ? left.Substring(left.Length - 20) : left;
+                                        tail = tail
+                                            .Replace("查询", string.Empty)
+                                            .Replace("获取", string.Empty)
+                                            .Replace("查看", string.Empty)
+                                            .Replace("搜索", string.Empty)
+                                            .Replace("一下", string.Empty)
+                                            .Replace("一下", string.Empty)
+                                            .Replace("所有", string.Empty)
+                                            .Replace("全部", string.Empty)
+                                            .Replace("的", string.Empty)
+                                            .Replace("请", string.Empty)
+                                            .Replace("帮我", string.Empty)
+                                            .Replace(":", string.Empty)
+                                            .Replace("：", string.Empty)
+                                            .Trim();
+                                        if (!string.IsNullOrWhiteSpace(tail) && tail.Length <= 30)
+                                        {
+                                            name = tail;
+                                        }
+                                    }
+                                }
+                            }
+                            catch { }
+
+                            var param = new Dictionary<string, object>();
+                            if (!string.IsNullOrWhiteSpace(code)) param["materialCode"] = code!;
+                            if (!string.IsNullOrWhiteSpace(name)) param["materialName"] = name!;
+
+                            var r = await _mesToolService.QueryMaterialInventoryAsync(param);
+                            return new { matched = true, tool = "inventory", result = r };
+                        }
+                        if (ContainsAny(lower, salesOrderSynonyms))
+                        {
+                            var r = await _mesToolService.QuerySalesOrdersAsync(new Dictionary<string, object>());
+                            return new { matched = true, tool = "sales", result = r };
+                        }
+                        if (ContainsAny(lower, bomSynonyms))
+                        {
+                            var r = await _mesToolService.QueryBOMInfoAsync(new Dictionary<string, object>());
+                            return new { matched = true, tool = "bom", result = r };
+                        }
+                    }
+                    return new { matched = false };
+                }
+
+                var heuristic = await ExecuteToolByHeuristicAsync();
+                var heuristicJson = System.Text.Json.JsonSerializer.Serialize(heuristic);
+                if (heuristicJson.Contains("\"matched\":true"))
+                {
+                    // 针对库存查询，精简为“物料名称 + 剩余库存”
+                    try
+                    {
+                        using var doc = System.Text.Json.JsonDocument.Parse(heuristicJson);
+                        var root = doc.RootElement;
+                        var tool = root.TryGetProperty("tool", out var toolProp) ? toolProp.GetString() : null;
+                        if (string.Equals(tool, "inventory", StringComparison.OrdinalIgnoreCase))
+                        {
+                            // result.data 是库存列表
+                            if (root.TryGetProperty("result", out var resultElem) &&
+                                resultElem.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                                resultElem.TryGetProperty("data", out var dataElem) &&
+                                dataElem.ValueKind == System.Text.Json.JsonValueKind.Array)
+                            {
+                                var lines = new List<string>();
+                                foreach (var item in dataElem.EnumerateArray())
+                                {
+                                    var name = item.TryGetProperty("materialName", out var n) ? n.GetString() : "-";
+                                    var stock = item.TryGetProperty("currentStock", out var s) ? (s.ValueKind == System.Text.Json.JsonValueKind.Number ? s.GetRawText() : s.ToString()) : "0";
+                                    lines.Add($"{name}：{stock}");
+                                }
+                                var content = lines.Count > 0
+                                    ? "以下为物料名称与剩余库存：\n" + string.Join("\n", lines)
+                                    : "未查询到物料库存数据。";
+
+                                return Ok(new KouZiAIResponseDto
+                                {
+                                    Success = true,
+                                    Content = content,
+                                    ConversationId = request.ConversationId ?? Guid.NewGuid().ToString(),
+                                    CreatedAt = DateTime.UtcNow
+                                });
+                            }
+                        }
+                        else if (string.Equals(tool, "production", StringComparison.OrdinalIgnoreCase))
+                        {
+                            // result.data 是生产订单/计划列表
+                            if (root.TryGetProperty("result", out var resultElem) &&
+                                resultElem.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                                resultElem.TryGetProperty("data", out var dataElem) &&
+                                dataElem.ValueKind == System.Text.Json.JsonValueKind.Array)
+                            {
+                                var lines = new List<string>();
+                                foreach (var item in dataElem.EnumerateArray())
+                                {
+                                    var planName = item.TryGetProperty("planName", out var p) ? p.ToString() : "-";
+                                    var productName = item.TryGetProperty("productName", out var prod) ? prod.ToString() : "-";
+                                    var planQty = item.TryGetProperty("planQuantity", out var pq) ? (pq.ValueKind == System.Text.Json.JsonValueKind.Number ? pq.GetRawText() : pq.ToString()) : "-";
+                                    var doneQty = item.TryGetProperty("completedQuantity", out var cq) ? (cq.ValueKind == System.Text.Json.JsonValueKind.Number ? cq.GetRawText() : cq.ToString()) : "0";
+                                    var status = item.TryGetProperty("status", out var st) ? st.ToString() : "-";
+                                    var start = item.TryGetProperty("startDate", out var sd) ? sd.ToString() : "-";
+                                    var end = item.TryGetProperty("endDate", out var ed) ? ed.ToString() : "-";
+                                    lines.Add($"{planName} | {productName} | 完成/计划：{doneQty}/{planQty} | 状态：{status} | 时间：{start} ~ {end}");
+                                }
+                                var header = "以下为生产订单简表：";
+                                var content = lines.Count > 0 ? header + "\n" + string.Join("\n", lines) : "未查询到生产订单。";
+
+                                return Ok(new KouZiAIResponseDto
+                                {
+                                    Success = true,
+                                    Content = content,
+                                    ConversationId = request.ConversationId ?? Guid.NewGuid().ToString(),
+                                    CreatedAt = DateTime.UtcNow
+                                });
+                            }
+                        }
+                    }
+                    catch (Exception parseEx)
+                    {
+                        _logger.LogWarning(parseEx, "格式化库存简表时出错，退回原始结果");
+                    }
+
+                    // 其它工具或解析失败，返回原始结果（文本化）
+                    return Ok(new KouZiAIResponseDto
+                    {
+                        Success = true,
+                        Content = $"根据您的请求，已为您查询到以下结果：\n\n{heuristicJson}",
+                        ConversationId = request.ConversationId ?? Guid.NewGuid().ToString(),
+                        CreatedAt = DateTime.UtcNow
+                    });
+                }
+
+                // 2) 未命中工具，则走扣子合并流式
                 var kouziRequest = new KouZiAIRequestDto
                 {
                     Content = request.Message,
@@ -201,24 +413,21 @@ namespace SqlsugarService.API.Controllers
                     AutoSaveHistory = true
                 };
 
-                var streamResponse = await _kouziAIService.SendStreamMessageAsync(kouziRequest);
+                // 使用合并内容的方法，规避某些环境下SSE事件缺少data字段的问题
+                var mergedResponse = await _kouziAIService.SendStreamMergedAsync(kouziRequest);
 
-                _logger.LogInformation($"MES助手流式对话完成，事件数: {streamResponse?.Count ?? 0}");
-                return Ok(streamResponse);
+                _logger.LogInformation("MES助手流式对话完成（合并版），成功: {Success}", mergedResponse.Success);
+                return Ok(mergedResponse);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "处理MES助手流式对话时发生错误");
                 return StatusCode(StatusCodes.Status500InternalServerError,
-                    new List<KouZiAIStreamResponseDto>
+                    new KouZiAIResponseDto
                     {
-                        new KouZiAIStreamResponseDto
-                        {
-                            Event = "error",
-                            Content = "服务暂时不可用，请稍后重试",
-                            IsCompleted = true,
-                            Timestamp = DateTime.UtcNow
-                        }
+                        Success = false,
+                        ErrorMessage = "服务暂时不可用，请稍后重试",
+                        CreatedAt = DateTime.UtcNow
                     });
             }
         }

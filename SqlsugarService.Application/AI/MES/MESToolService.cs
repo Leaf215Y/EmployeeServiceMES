@@ -189,18 +189,10 @@ namespace SqlsugarService.Application.AI.MES
                         materialName = name?.ToString();
                 }
 
-                // 调用物料服务查询数据
-                var materialsResult = await _materialService.GetMaterialListAsync();
+                // 调用物料服务查询数据（包含当前库存量字段）
+                var materialsResult = await _materialService.GetMaterialInventoryListAsync(materialName, materialCode);
 
-                // 过滤结果
-                var filteredMaterials = materialsResult.Data?.Data?.AsQueryable() ?? new List<MaterialSimpleDto>().AsQueryable();
-
-                if (!string.IsNullOrEmpty(materialCode))
-                    filteredMaterials = filteredMaterials.Where(m => m.MaterialNumber.Contains(materialCode));
-
-                if (!string.IsNullOrEmpty(materialName))
-                    filteredMaterials = filteredMaterials.Where(m => m.MaterialName.Contains(materialName));
-
+                var filteredMaterials = materialsResult.Data?.Data?.AsQueryable() ?? new List<MaterialInventoryDto>().AsQueryable();
                 var result = filteredMaterials.Take(50).ToList(); // 限制返回数量
 
                 _logger.LogInformation($"物料库存查询完成，共找到 {result.Count} 条记录");
@@ -216,11 +208,11 @@ namespace SqlsugarService.Application.AI.MES
                         materialName = material.MaterialName,
                         specification = material.SpecificationModel,
                         unit = material.Unit,
-                        currentStock = 100, // 模拟当前库存
-                        safetyStock = 50, // 模拟安全库存
+                        currentStock = material.CurrentStock ?? 0,
+                        safetyStock = (int?)null,
                         categoryName = material.MaterialCategoryName ?? "未分类",
                         status = material.Status ?? "正常",
-                        lastUpdated = DateTime.UtcNow.AddDays(-new Random().Next(1, 30))
+                        lastUpdated = (DateTime?)null
                     }),
                     total = result.Count,
                     queryTime = DateTime.UtcNow

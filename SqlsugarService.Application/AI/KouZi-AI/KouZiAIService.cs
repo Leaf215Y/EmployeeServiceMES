@@ -436,18 +436,77 @@ namespace SqlsugarService.Application.AI.KouZi_AI
                 _logger.LogInformation($"发送流式消息到扣子空间，内容: {request.Content}");
                 _logger.LogInformation($"请求体: {json}");
 
-                var response = await httpClient.PostAsync("/v3/chat", content);
+                // 使用 HttpRequestMessage 显式声明 SSE 接受类型，覆盖全局 Accept: application/json
+                using var httpRequest = new HttpRequestMessage(HttpMethod.Post, "/v3/chat")
+                {
+                    Content = content
+                };
+                httpRequest.Headers.Accept.Clear();
+                httpRequest.Headers.Accept.ParseAdd("text/event-stream");
+                httpRequest.Headers.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue { NoCache = true };
+
+                // 显式为该请求添加 Authorization 头，确保 Token 一定随请求发送
+                try
+                {
+                    var apiToken = _configuration["KouZiAI:ApiToken"]; // 配置来源同 Program.cs
+                    if (!string.IsNullOrWhiteSpace(apiToken))
+                    {
+                        var tokenTrimmed = apiToken.Trim();
+                        if (tokenTrimmed.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+                        {
+                            httpRequest.Headers.TryAddWithoutValidation("Authorization", tokenTrimmed);
+                        }
+                        else
+                        {
+                            httpRequest.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", tokenTrimmed);
+                        }
+
+                        // 记录已设置的认证头（仅显示部分，避免泄露）
+                        var masked = tokenTrimmed;
+                        if (masked.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+                        {
+                            masked = masked.Substring(7);
+                        }
+                        var preview = masked.Length > 12 ? masked.Substring(0, 6) + "***" + masked.Substring(masked.Length - 4) : "***";
+                        _logger.LogInformation("将携带 Authorization: Bearer {Preview} 调用 {Url}", preview, new Uri(httpClient.BaseAddress!, "/v3/chat"));
+                    }
+                    else
+                    {
+                        _logger.LogWarning("KouZiAI:ApiToken 未配置，无法在请求中携带认证头");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "为请求添加 Authorization 头时发生异常，将继续使用 HttpClient 的默认头");
+                }
+
+                // 为确保可流式读取，使用 ResponseHeadersRead
+                var response = await httpClient.SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead);
 
                 _logger.LogInformation($"API响应状态: {response.StatusCode}");
 
                 if (response.IsSuccessStatusCode)
                 {
-                    var responseContent = await response.Content.ReadAsStringAsync();
-                    _logger.LogInformation($"完整响应内容: {responseContent}");
+                    var contentType = response.Content.Headers.ContentType?.MediaType ?? string.Empty;
 
-                    // 检查响应是否为非流式格式（可能是直接的JSON响应）
-                    if (!string.IsNullOrEmpty(responseContent) && !responseContent.StartsWith("event:"))
-                    {
+                    // 如果不是 SSE，则读取一次性 JSON 内容
+                    if (!contentType.Contains("text/event-stream", StringComparison.OrdinalIgnoreCase))
+                {
+                    var responseContent = await response.Content.ReadAsStringAsync();
+                        _logger.LogInformation($"非SSE响应内容: {responseContent}");
+
+                        if (string.IsNullOrWhiteSpace(responseContent))
+                        {
+                            results.Add(new KouZiAIStreamResponseDto
+                            {
+                                Event = "error",
+                                Content = "空响应",
+                                IsCompleted = true,
+                                Timestamp = DateTime.UtcNow
+                            });
+                            return results;
+                        }
+
                         try
                         {
                             using var jsonDoc = JsonDocument.Parse(responseContent);
@@ -455,21 +514,20 @@ namespace SqlsugarService.Application.AI.KouZi_AI
 
                             if (root.TryGetProperty("data", out var dataElement))
                             {
-                                var chatId = dataElement.GetProperty("id").GetString();
-                                var conversationId = dataElement.GetProperty("conversation_id").GetString();
+                                var chatId = dataElement.TryGetProperty("id", out var idEl) ? idEl.GetString() : null;
+                                var conversationId = dataElement.TryGetProperty("conversation_id", out var convEl) ? convEl.GetString() : null;
 
-                                // 检查是否有直接的消息内容
-                                if (dataElement.TryGetProperty("messages", out var messagesElement) &&
-                                    messagesElement.ValueKind == JsonValueKind.Array)
+                                // 优先直接读取 messages 中的最后一条助手回答
+                                if (dataElement.TryGetProperty("messages", out var messagesElement) && messagesElement.ValueKind == JsonValueKind.Array)
                                 {
                                     var lastAssistantMessage = messagesElement.EnumerateArray()
-                                        .Where(m => m.GetProperty("role").GetString() == "assistant"
-                                                  && m.GetProperty("type").GetString() == "answer")
+                                        .Where(m => m.TryGetProperty("role", out var r) && r.GetString() == "assistant"
+                                                 && m.TryGetProperty("type", out var t) && t.GetString() == "answer")
                                         .LastOrDefault();
 
                                     if (lastAssistantMessage.ValueKind != JsonValueKind.Undefined)
                                     {
-                                        var messageContent = lastAssistantMessage.GetProperty("content").GetString() ?? "";
+                                        var messageContent = lastAssistantMessage.TryGetProperty("content", out var c) ? c.GetString() ?? string.Empty : string.Empty;
                                         results.Add(new KouZiAIStreamResponseDto
                                         {
                                             Event = "conversation.message.completed",
@@ -483,9 +541,9 @@ namespace SqlsugarService.Application.AI.KouZi_AI
                                     }
                                 }
 
-                                // 如果没有直接消息，需要轮询获取结果
+                                // 若无直接消息，则轮询
                                 _logger.LogInformation($"需要轮询获取结果，ChatId: {chatId}, ConversationId: {conversationId}");
-                                var finalContent = await WaitForCompletionAsync(httpClient, chatId, conversationId);
+                                var finalContent = await WaitForCompletionAsync(httpClient, chatId!, conversationId!);
 
                                 results.Add(new KouZiAIStreamResponseDto
                                 {
@@ -496,18 +554,42 @@ namespace SqlsugarService.Application.AI.KouZi_AI
                                     ChatId = chatId,
                                     Timestamp = DateTime.UtcNow
                                 });
+                                return results;
                             }
-                            else
+
+                            // 没有 data 字段时，尝试解析错误格式
+                            if (root.TryGetProperty("msg", out var msgEl))
                             {
-                                _logger.LogError($"响应格式错误：缺少data字段");
                                 results.Add(new KouZiAIStreamResponseDto
                                 {
                                     Event = "error",
-                                    Content = "响应格式错误：缺少data字段",
+                                    Content = msgEl.GetString() ?? "未知错误",
                                     IsCompleted = true,
                                     Timestamp = DateTime.UtcNow
                                 });
+                                return results;
                             }
+                            if (root.TryGetProperty("message", out var messageEl))
+                            {
+                                results.Add(new KouZiAIStreamResponseDto
+                                {
+                                    Event = "error",
+                                    Content = messageEl.GetString() ?? "未知错误",
+                                    IsCompleted = true,
+                                    Timestamp = DateTime.UtcNow
+                                });
+                                return results;
+                            }
+
+                            _logger.LogError("响应格式无法识别（既非SSE也无data/msg/message）");
+                            results.Add(new KouZiAIStreamResponseDto
+                            {
+                                Event = "error",
+                                Content = "响应格式错误：无法识别的返回",
+                                IsCompleted = true,
+                                Timestamp = DateTime.UtcNow
+                            });
+                            return results;
                         }
                         catch (JsonException jsonEx)
                         {
@@ -519,10 +601,10 @@ namespace SqlsugarService.Application.AI.KouZi_AI
                                 IsCompleted = true,
                                 Timestamp = DateTime.UtcNow
                             });
+                            return results;
                         }
                     }
-                    else
-                    {
+
                         // 处理真正的流式响应（SSE格式）
                         using var stream = await response.Content.ReadAsStreamAsync();
                         using var reader = new StreamReader(stream);
@@ -592,7 +674,6 @@ namespace SqlsugarService.Application.AI.KouZi_AI
                                     {
                                         _logger.LogWarning(jsonEx, $"忽略解析失败的流式数据: {data}");
                                         continue;
-                                    }
                                 }
                             }
                         }

@@ -22,5 +22,8 @@ namespace SqlsugarService.Application.IService.Material
 
         // 为 MES 工具服务添加的异步方法别名
         Task<ApiResult<PageResult<List<MaterialSimpleDto>>>> GetMaterialListAsync(string? materialName = null, string? materialCode = null);
+
+        // 为库存查询提供包含剩余库存（当前库存量）的简表
+        Task<ApiResult<PageResult<List<MaterialInventoryDto>>>> GetMaterialInventoryListAsync(string? materialName = null, string? materialCode = null);
     }
 }
